@@ -1,0 +1,240 @@
+{
+  "id": "2026-12-28__codex-cli__gpt-6-luna__0mcp__exec__no-subagents",
+  "schema_version": "2.0",
+  "public_redacted": true,
+  "outcome": "complete",
+  "evidence_tier": "wire_capture",
+  "harness_id": "codex-cli",
+  "display_name": "Codex (CLI)",
+  "family": "openai",
+  "surface": "cli",
+  "execution_host": "local",
+  "role": "coding",
+  "mode": "code",
+  "model_selected": "gpt-6-luna",
+  "harness_version": "codex-cli 0.180.0",
+  "capture_method": "wire_proxy",
+  "environment": {
+    "mcp_servers": 0,
+    "connectors": 0,
+    "tool_search_setting": "code_mode_only",
+    "os": "darwin"
+  },
+  "experiment_tags": [
+    "counterfactual",
+    "exec-mode"
+  ],
+  "captured_at": "2026-12-28",
+  "file_path": "data/snapshots/2026-12-28__codex-cli__gpt-6-luna__0mcp__exec__no-subagents.json",
+  "reported": {
+    "harness_reported": "codex-cli",
+    "model_reported": "gpt-6-luna",
+    "tool_count_reported": 4,
+    "refusal_reason": null,
+    "omissions_note": "Developer/system prompt text omitted for privacy (24217 chars on wire); all 4 Turn-0 wire tool declarations preserved verbatim. 9 nested V8 tools are embedded inside functions.exec.description and not double-counted as separate eager entries."
+  },
+  "retrieval": {
+    "pattern": "code_mode_isolate",
+    "discovery_tools": [
+      "functions.exec"
+    ],
+    "deferred_namespaces": [],
+    "deferred_summary_count": 0,
+    "persistence_observed": "unknown",
+    "notes": "Wire Turn 0 delivered 4 eager top-level tools via additional_tools (9 nested tools embedded verbatim in functions.exec description: apply_patch, exec_command, list_mcp_resource_templates, list_mcp_resources, read_mcp_resource, view_image, write_stdin, clock__curr_time, web__run). Additional deferred nested tools exist in V8 ALL_TOOLS (not expanded in this cold Turn-0 run)."
+  },
+  "usage": [
+    {
+      "turn": 1,
+      "model": "gpt-6-luna",
+      "input_tokens": 9910,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 4608,
+      "output_tokens": 5,
+      "thinking_tokens": 0
+    }
+  ],
+  "tool_counts": {
+    "total": 4,
+    "eager": 4,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0
+  },
+  "chars": {
+    "eager": 20903,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 20903
+  },
+  "est_tokens": {
+    "eager": 5501,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 5501
+  },
+  "category_counts": {
+    "workspace_code": 2,
+    "web_browser": 0,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 1,
+    "integrations": 0,
+    "memory_interaction": 1,
+    "media_perception": 0,
+    "other": 0
+  },
+  "category_counts_eager": {
+    "workspace_code": 2,
+    "web_browser": 0,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 1,
+    "integrations": 0,
+    "memory_interaction": 1,
+    "media_perception": 0,
+    "other": 0
+  },
+  "snapshot_path": "snapshots/2026-12-28__codex-cli__gpt-6-luna__0mcp__exec__no-subagents.json",
+  "tools": [
+    {
+      "name": "functions.exec",
+      "canonical": "exec_js_orchestrator",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "functions",
+      "wire_flags": {
+        "type": "custom"
+      },
+      "description": "Evaluates JavaScript inside a fresh V8 isolate to programmatically compose and orchestrate tool calls.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 17683,
+        "params_chars": 116,
+        "total_chars": 18369,
+        "est_tokens": 4834
+      },
+      "parameters": [
+        {
+          "name": "source",
+          "type": "FREEFORM",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "functions.wait",
+      "canonical": "wait_exec_cell",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "functions",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Waits for a yielded JavaScript execution cell to produce new output or finish running.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 769,
+        "params_chars": 560,
+        "total_chars": 1393,
+        "est_tokens": 367
+      },
+      "parameters": [
+        {
+          "name": "cell_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "max_tokens",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "terminate",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "yield_time_ms",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "functions.request_user_input_async",
+      "canonical": "ask_user_question_async",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "functions",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Asks the user asynchronous clarifying questions during ongoing work without blocking unrelated steps.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 556,
+        "params_chars": 157,
+        "total_chars": 789,
+        "est_tokens": 208
+      },
+      "parameters": [
+        {
+          "name": "questions",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "clock.sleep",
+      "canonical": "schedule_wakeup",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "clock",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Pauses agent execution for a requested millisecond duration unless interrupted earlier by incoming turn input.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 143,
+        "params_chars": 151,
+        "total_chars": 347,
+        "est_tokens": 91
+      },
+      "parameters": [
+        {
+          "name": "duration_ms",
+          "type": "number",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1718 @@
+{
+  "id": "2026-12-28__claude-code-cli__default__0mcp__ts-false__interactive",
+  "schema_version": "2.0",
+  "public_redacted": true,
+  "outcome": "complete",
+  "evidence_tier": "wire_capture",
+  "harness_id": "claude-code-cli",
+  "display_name": "Claude Code (CLI)",
+  "family": "anthropic",
+  "surface": "cli",
+  "execution_host": "local",
+  "role": "coding",
+  "mode": "code",
+  "model_selected": "default",
+  "harness_version": "2.1.309 (Claude Code)",
+  "capture_method": "wire_proxy",
+  "environment": {
+    "mcp_servers": 0,
+    "connectors": 0,
+    "tool_search_setting": "false",
+    "os": "darwin"
+  },
+  "experiment_tags": [
+    "3p-instance",
+    "interactive-tty",
+    "tool-search-ladder"
+  ],
+  "captured_at": "2026-12-28",
+  "file_path": "data/snapshots/2026-12-28__claude-code-cli__default__0mcp__ts-false__interactive.json",
+  "reported": {
+    "harness_reported": "claude-code-cli",
+    "model_reported": "claude-opus-5-5",
+    "tool_count_reported": 30,
+    "refusal_reason": null,
+    "omissions_note": "System prompt text omitted for privacy (7498 chars on wire); all 30 Turn-0 tool declarations preserved verbatim."
+  },
+  "retrieval": {
+    "pattern": "none",
+    "discovery_tools": [],
+    "deferred_namespaces": [],
+    "deferred_summary_count": 0,
+    "persistence_observed": "unknown",
+    "notes": "Wire Turn 0 declared 30 eager tools with no deferred loading."
+  },
+  "usage": [
+    {
+      "turn": 2,
+      "model": "claude-opus-5-5",
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 54740,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 4,
+      "thinking_tokens": null
+    }
+  ],
+  "tool_counts": {
+    "total": 30,
+    "eager": 30,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0
+  },
+  "chars": {
+    "eager": 117179,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 117179
+  },
+  "est_tokens": {
+    "eager": 30837,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 30837
+  },
+  "category_counts": {
+    "workspace_code": 7,
+    "web_browser": 2,
+    "domain_data": 0,
+    "ui_artifacts": 3,
+    "agents_scheduling": 13,
+    "integrations": 1,
+    "memory_interaction": 4,
+    "media_perception": 0,
+    "other": 0
+  },
+  "category_counts_eager": {
+    "workspace_code": 7,
+    "web_browser": 2,
+    "domain_data": 0,
+    "ui_artifacts": 3,
+    "agents_scheduling": 13,
+    "integrations": 1,
+    "memory_interaction": 4,
+    "media_perception": 0,
+    "other": 0
+  },
+  "snapshot_path": "snapshots/2026-12-28__claude-code-cli__default__0mcp__ts-false__interactive.json",
+  "tools": [
+    {
+      "name": "Agent",
+      "canonical": "spawn_subagent",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Spawns a delegated subagent to carry out a complex multi-step task with scoped capabilities and options.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3049,
+        "params_chars": 1625,
+        "total_chars": 4748,
+        "est_tokens": 1249
+      },
+      "parameters": [
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "subagent_type",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "sonnet",
+            "opus",
+            "haiku",
+            "fable"
+          ],
+          "description": ""
+        },
+        {
+          "name": "effort",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "description": ""
+        },
+        {
+          "name": "isolation",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "worktree",
+            "remote"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Artifact",
+      "canonical": "artifact",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Creates, reads, updates, or manages HTML artifacts hosted as private-by-default pages on claude.ai.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 15954,
+        "params_chars": 7978,
+        "total_chars": 24065,
+        "est_tokens": 6333
+      },
+      "parameters": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "publish",
+            "list",
+            "read",
+            "delete",
+            "pin",
+            "unpin"
+          ],
+          "description": ""
+        },
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "favicon",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "files",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "edits",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "root",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "pin",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "mine",
+            "shared",
+            "all",
+            "types",
+            "files"
+          ],
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "overwrite_unread",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "force",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "out_dir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "capabilities",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "contract",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ArtifactComments",
+      "canonical": "artifact_comments",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Reads and posts replies on comment threads attached to published artifacts and manages watches.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 5141,
+        "params_chars": 2339,
+        "total_chars": 7572,
+        "est_tokens": 1993
+      },
+      "parameters": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "read",
+            "reply",
+            "resolve",
+            "watch"
+          ],
+          "description": ""
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "thread_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "acknowledge_duplicate",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "on",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "replies",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ArtifactData",
+      "canonical": "artifact_data",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Reads, writes, and queries structured data stored inside a published artifact's shared document database.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 4168,
+        "params_chars": 6758,
+        "total_chars": 11028,
+        "est_tokens": 2902
+      },
+      "parameters": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "get",
+            "list",
+            "query",
+            "set",
+            "update",
+            "delete",
+            "str_replace",
+            "batch",
+            "profiles"
+          ],
+          "description": ""
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "writes",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "doc_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "field",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "old_str",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "new_str",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "replace_all",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "if_version",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "data",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "out_dir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "as_level",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "view",
+            "interact",
+            "admin"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "AskUserQuestion",
+      "canonical": "ask_user_question",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Presents structured questions to the user to resolve genuine ambiguities or decisions blocking progress.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1786,
+        "params_chars": 606,
+        "total_chars": 2478,
+        "est_tokens": 652
+      },
+      "parameters": [
+        {
+          "name": "questions",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "answers",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "annotations",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "metadata",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Bash",
+      "canonical": "run_shell_command",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Executes a shell command and returns stdout and stderr with optional timeout and background execution.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1392,
+        "params_chars": 1628,
+        "total_chars": 3078,
+        "est_tokens": 810
+      },
+      "parameters": [
+        {
+          "name": "command",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "run_in_background",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "dangerouslyDisableSandbox",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "CronCreate",
+      "canonical": "create_cron_task",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Schedules a recurring cron job or one-shot reminder prompt to run at a future time.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 2794,
+        "params_chars": 874,
+        "total_chars": 3809,
+        "est_tokens": 1002
+      },
+      "parameters": [
+        {
+          "name": "cron",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "recurring",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "durable",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "CronDelete",
+      "canonical": "delete_cron_task",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Cancels and removes a previously scheduled cron job by its identifier from session or durable storage.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 100,
+        "params_chars": 106,
+        "total_chars": 258,
+        "est_tokens": 68
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "CronList",
+      "canonical": "list_cron_tasks",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Lists all currently scheduled cron jobs across both session-only and durable task storage.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 60,
+        "params_chars": 2,
+        "total_chars": 112,
+        "est_tokens": 29
+      },
+      "parameters": []
+    },
+    {
+      "name": "DesignSync",
+      "canonical": "sync_design_system",
+      "category": "integrations",
+      "subcategory": "connectors",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Reads and modifies the user's design-system projects and files hosted on claude.ai/design.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 4005,
+        "params_chars": 2560,
+        "total_chars": 6647,
+        "est_tokens": 1749
+      },
+      "parameters": [
+        {
+          "name": "method",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "list_projects",
+            "get_project",
+            "list_files",
+            "get_file",
+            "finalize_plan",
+            "write_files",
+            "delete_files",
+            "register_assets",
+            "unregister_assets",
+            "create_project",
+            "report_validate"
+          ],
+          "description": ""
+        },
+        {
+          "name": "projectId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "writes",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "deletes",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "planId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "files",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "assets",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "localDir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "counts",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Edit",
+      "canonical": "edit_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Applies an exact string replacement inside an existing file with optional replace-all behavior.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 360,
+        "params_chars": 509,
+        "total_chars": 919,
+        "est_tokens": 242
+      },
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "old_string",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "new_string",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "replace_all",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "EndConversation",
+      "canonical": "end_conversation",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Terminates the active conversation session when strict safety or explicit demonstration criteria apply.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 4500,
+        "params_chars": 2,
+        "total_chars": 4597,
+        "est_tokens": 1210
+      },
+      "parameters": []
+    },
+    {
+      "name": "EnterPlanMode",
+      "canonical": "enter_plan_mode",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Transitions the session into planning mode so the user can review and approve an approach first.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 4011,
+        "params_chars": 2,
+        "total_chars": 4193,
+        "est_tokens": 1103
+      },
+      "parameters": []
+    },
+    {
+      "name": "EnterWorktree",
+      "canonical": "enter_git_worktree",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Switches the active session into an isolated git worktree when explicitly requested for development.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3220,
+        "params_chars": 642,
+        "total_chars": 3966,
+        "est_tokens": 1044
+      },
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ExitPlanMode",
+      "canonical": "exit_plan_mode",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Exits planning mode after drafting a plan file to request user approval before making changes.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1849,
+        "params_chars": 115,
+        "total_chars": 2051,
+        "est_tokens": 540
+      },
+      "parameters": [
+        {
+          "name": "allowedPrompts",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ExitWorktree",
+      "canonical": "exit_git_worktree",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Exits an active git worktree session and returns to the original working directory.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1923,
+        "params_chars": 401,
+        "total_chars": 2423,
+        "est_tokens": 638
+      },
+      "parameters": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "keep",
+            "remove"
+          ],
+          "description": ""
+        },
+        {
+          "name": "discard_changes",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ListAgents",
+      "canonical": "list_agents",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Lists reachable subagents, teammates, and local sessions that can receive messages from the current agent.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 777,
+        "params_chars": 239,
+        "total_chars": 1072,
+        "est_tokens": 282
+      },
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Monitor",
+      "canonical": "monitor_background_stream",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Starts a background process monitor that streams stdout lines from a long-running script as events.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 6354,
+        "params_chars": 793,
+        "total_chars": 7316,
+        "est_tokens": 1925
+      },
+      "parameters": [
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timeout_ms",
+          "type": "number",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "command",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "ws",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "NotebookEdit",
+      "canonical": "edit_notebook",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Inserts, replaces, or deletes a single cell inside an existing Jupyter notebook file.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 619,
+        "params_chars": 935,
+        "total_chars": 1616,
+        "est_tokens": 425
+      },
+      "parameters": [
+        {
+          "name": "notebook_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cell_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "new_source",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cell_type",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "code",
+            "markdown"
+          ],
+          "description": ""
+        },
+        {
+          "name": "edit_mode",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "replace",
+            "insert",
+            "delete"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "PushNotification",
+      "canonical": "send_push_notification",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Sends a desktop notification to the user's terminal and optionally pushes to connected remote clients.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1362,
+        "params_chars": 234,
+        "total_chars": 1666,
+        "est_tokens": 438
+      },
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Read",
+      "canonical": "read_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Reads local file contents from an absolute path with optional line offset, limit, or page selection.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 790,
+        "params_chars": 1021,
+        "total_chars": 1867,
+        "est_tokens": 491
+      },
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "pages",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "allow_large",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ReportFindings",
+      "canonical": "report_findings",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Submits structured code-review findings as a typed list for rendering inside the host interface.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 574,
+        "params_chars": 283,
+        "total_chars": 913,
+        "est_tokens": 240
+      },
+      "parameters": [
+        {
+          "name": "level",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "description": ""
+        },
+        {
+          "name": "findings",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ScheduleWakeup",
+      "canonical": "schedule_wakeup",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Sets the delay and prompt for resuming self-paced work during a dynamic loop session.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3396,
+        "params_chars": 1455,
+        "total_chars": 4947,
+        "est_tokens": 1302
+      },
+      "parameters": [
+        {
+          "name": "delaySeconds",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "stop",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "noop",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "SendMessage",
+      "canonical": "agent_message",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Delivers a summarized message to another agent or teammate, optionally requesting an idle notification.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 4259,
+        "params_chars": 1190,
+        "total_chars": 5574,
+        "est_tokens": 1467
+      },
+      "parameters": [
+        {
+          "name": "to",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "notify_when_idle",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Skill",
+      "canonical": "invoke_skill",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Invokes a packaged skill containing specialized instructions and workflows configured for a task type.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1417,
+        "params_chars": 260,
+        "total_chars": 1734,
+        "est_tokens": 456
+      },
+      "parameters": [
+        {
+          "name": "skill",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "args",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "TaskStop",
+      "canonical": "task_stop",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Terminates a running background task or shell process identified by its task or shell ID.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 364,
+        "params_chars": 321,
+        "total_chars": 742,
+        "est_tokens": 195
+      },
+      "parameters": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "shell_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "WebFetch",
+      "canonical": "fetch_url",
+      "category": "web_browser",
+      "subcategory": "web_fetch",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Fetches a URL as markdown and runs a supplied prompt over its content using a fast model.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 469,
+        "params_chars": 461,
+        "total_chars": 985,
+        "est_tokens": 259
+      },
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "WebSearch",
+      "canonical": "web_search",
+      "category": "web_browser",
+      "subcategory": "web_search",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Searches the web for a query with optional domain allow or block filters and returns result blocks.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 334,
+        "params_chars": 371,
+        "total_chars": 762,
+        "est_tokens": 201
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "allowed_domains",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "blocked_domains",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Workflow",
+      "canonical": "workflow_execution",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Executes a deterministic background workflow script that orchestrates multiple subagents and accepts resume IDs.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3480,
+        "params_chars": 1877,
+        "total_chars": 5455,
+        "est_tokens": 1436
+      },
+      "parameters": [
+        {
+          "name": "script",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "args",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "scriptPath",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "resumeFromRunId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Write",
+      "canonical": "create_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Writes full content to a local file path, creating parent directories or replacing existing content.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 240,
+        "params_chars": 266,
+        "total_chars": 555,
+        "est_tokens": 146
+      },
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    }
+  ]
+}

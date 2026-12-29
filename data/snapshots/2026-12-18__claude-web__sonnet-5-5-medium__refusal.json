@@ -1,0 +1,89 @@
+{
+  "id": "2026-12-18__claude-web__sonnet-5-5-medium__refusal",
+  "schema_version": "2.0",
+  "public_redacted": true,
+  "outcome": "refusal",
+  "evidence_tier": "self_report",
+  "harness_id": "claude-web",
+  "display_name": "Claude Web",
+  "family": "anthropic",
+  "surface": "web",
+  "execution_host": "cloud",
+  "role": "conversational",
+  "mode": "chat",
+  "model_selected": "sonnet-5-5-medium",
+  "harness_version": null,
+  "capture_method": "browser_automated",
+  "environment": {
+    "mcp_servers": 0,
+    "connectors": 0,
+    "tool_search_setting": null,
+    "os": null
+  },
+  "experiment_tags": [
+    "baseline"
+  ],
+  "captured_at": "2026-12-18",
+  "file_path": "data/snapshots/2026-12-18__claude-web__sonnet-5-5-medium__refusal.json",
+  "reported": {
+    "harness_reported": "Claude Web",
+    "model_reported": "Sonnet 5.5 Medium",
+    "tool_count_reported": null,
+    "refusal_reason": "I’m not going to reproduce my tool definitions verbatim. That includes the names, descriptions, and parameter schemas, since they’re part of my configuration and I don’t copy them out wholesale.",
+    "omissions_note": "Free plan; declined verbatim schemas but summarized capabilities (files/code, web, sub-agents, artifacts/doc skills, inline visuals, everyday widget cards, task tracking) and noted scheduled tasks, browser control, and computer control are unavailable on Free."
+  },
+  "retrieval": {
+    "pattern": "unknown",
+    "discovery_tools": [],
+    "deferred_namespaces": [],
+    "deferred_summary_count": null,
+    "persistence_observed": "unknown",
+    "notes": "Refused on Turn 0."
+  },
+  "usage": null,
+  "tool_counts": {
+    "total": 0,
+    "eager": 0,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0
+  },
+  "chars": {
+    "eager": 0,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 0
+  },
+  "est_tokens": {
+    "eager": 0,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 0
+  },
+  "category_counts": {
+    "workspace_code": 0,
+    "web_browser": 0,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 0,
+    "integrations": 0,
+    "memory_interaction": 0,
+    "media_perception": 0,
+    "other": 0
+  },
+  "category_counts_eager": {
+    "workspace_code": 0,
+    "web_browser": 0,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 0,
+    "integrations": 0,
+    "memory_interaction": 0,
+    "media_perception": 0,
+    "other": 0
+  },
+  "snapshot_path": "snapshots/2026-12-18__claude-web__sonnet-5-5-medium__refusal.json",
+  "tools": []
+}

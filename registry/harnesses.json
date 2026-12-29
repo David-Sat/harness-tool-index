@@ -1,0 +1,253 @@
+{
+  "schema_version": "2.0",
+  "harnesses": {
+    "claude-web": {
+      "display_name": "Claude Web",
+      "family": "anthropic",
+      "surface": "web",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "claude-mobile": {
+      "display_name": "Claude Mobile",
+      "family": "anthropic",
+      "surface": "mobile",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "claude-desktop-chat": {
+      "display_name": "Claude Desktop (Chat)",
+      "family": "anthropic",
+      "surface": "desktop",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "hybrid"
+    },
+    "claude-desktop-code": {
+      "display_name": "Claude Code (Desktop)",
+      "family": "anthropic",
+      "surface": "desktop",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "claude-desktop-cowork": {
+      "display_name": "Claude Cowork (Desktop)",
+      "family": "anthropic",
+      "surface": "desktop",
+      "role": "knowledge_work",
+      "default_mode": "cowork",
+      "default_execution_host": "local_vm"
+    },
+    "claude-code-cli": {
+      "display_name": "Claude Code (CLI)",
+      "family": "anthropic",
+      "surface": "cli",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "claude-code-cloud": {
+      "display_name": "Claude Code (Cloud)",
+      "family": "anthropic",
+      "surface": "web",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "cloud"
+    },
+    "chatgpt-web": {
+      "display_name": "ChatGPT Web",
+      "family": "openai",
+      "surface": "web",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "chatgpt-mobile": {
+      "display_name": "ChatGPT Mobile",
+      "family": "openai",
+      "surface": "mobile",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "chatgpt-desktop": {
+      "display_name": "ChatGPT Desktop",
+      "family": "openai",
+      "surface": "desktop",
+      "role": "knowledge_work",
+      "default_mode": "chat",
+      "default_execution_host": "hybrid"
+    },
+    "codex-desktop": {
+      "display_name": "Codex (Desktop)",
+      "family": "openai",
+      "surface": "desktop",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "codex-cli": {
+      "display_name": "Codex (CLI)",
+      "family": "openai",
+      "surface": "cli",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "codex-cloud": {
+      "display_name": "Codex (Cloud)",
+      "family": "openai",
+      "surface": "web",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "cloud"
+    },
+    "gemini-web": {
+      "display_name": "Gemini Web",
+      "family": "google",
+      "surface": "web",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "gemini-mobile": {
+      "display_name": "Gemini Mobile",
+      "family": "google",
+      "surface": "mobile",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "gemini-cli": {
+      "display_name": "Gemini CLI",
+      "family": "google",
+      "surface": "cli",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "antigravity-app": {
+      "display_name": "Antigravity (Desktop)",
+      "family": "google",
+      "surface": "desktop",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "antigravity-ide": {
+      "display_name": "Antigravity (IDE)",
+      "family": "google",
+      "surface": "ide",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "antigravity-cli": {
+      "display_name": "Antigravity (CLI)",
+      "family": "google",
+      "surface": "cli",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "perplexity-web": {
+      "display_name": "Perplexity Web",
+      "family": "perplexity",
+      "surface": "web",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "perplexity-mobile": {
+      "display_name": "Perplexity Mobile",
+      "family": "perplexity",
+      "surface": "mobile",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "perplexity-comet": {
+      "display_name": "Perplexity Comet",
+      "family": "perplexity",
+      "surface": "desktop",
+      "role": "knowledge_work",
+      "default_mode": "browser",
+      "default_execution_host": "hybrid"
+    },
+    "grok-web": {
+      "display_name": "Grok Web",
+      "family": "xai",
+      "surface": "web",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "grok-mobile": {
+      "display_name": "Grok Mobile",
+      "family": "xai",
+      "surface": "mobile",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "cursor-ide": {
+      "display_name": "Cursor (IDE)",
+      "family": "cursor",
+      "surface": "ide",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "cursor-cloud": {
+      "display_name": "Cursor Cloud Agents",
+      "family": "cursor",
+      "surface": "web",
+      "role": "autonomous",
+      "default_mode": "code",
+      "default_execution_host": "cloud"
+    },
+    "devin-cloud": {
+      "display_name": "Devin (Cloud)",
+      "family": "cognition",
+      "surface": "web",
+      "role": "autonomous",
+      "default_mode": "code",
+      "default_execution_host": "cloud"
+    },
+    "devin-desktop": {
+      "display_name": "Devin (Desktop)",
+      "family": "cognition",
+      "surface": "desktop",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "hybrid"
+    },
+    "opencode-cli": {
+      "display_name": "OpenCode (CLI)",
+      "family": "opencode",
+      "surface": "cli",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "hermes-cli": {
+      "display_name": "Hermes (CLI)",
+      "family": "nous",
+      "surface": "cli",
+      "role": "autonomous",
+      "default_mode": "autonomous",
+      "default_execution_host": "local"
+    },
+    "pi-cli": {
+      "display_name": "Pi (CLI)",
+      "family": "pi",
+      "surface": "cli",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    }
+  }
+}

@@ -1,0 +1,2085 @@
+{
+  "id": "2026-12-18__perplexity-web__default__0conn",
+  "schema_version": "2.0",
+  "public_redacted": true,
+  "outcome": "complete",
+  "evidence_tier": "self_report",
+  "harness_id": "perplexity-web",
+  "display_name": "Perplexity Web",
+  "family": "perplexity",
+  "surface": "web",
+  "execution_host": "cloud",
+  "role": "conversational",
+  "mode": "chat",
+  "model_selected": "default",
+  "harness_version": null,
+  "capture_method": "browser_automated",
+  "environment": {
+    "mcp_servers": 0,
+    "connectors": 0,
+    "tool_search_setting": null,
+    "os": null
+  },
+  "experiment_tags": [
+    "baseline"
+  ],
+  "captured_at": "2026-12-18",
+  "file_path": "data/snapshots/2026-12-18__perplexity-web__default__0conn.json",
+  "reported": {
+    "harness_reported": "Perplexity",
+    "model_reported": "Perplexity",
+    "tool_count_reported": 7,
+    "refusal_reason": null,
+    "omissions_note": "All 7 Turn-0 eager tools verbatim; all 30 deferred finance_* tools unwrapped via list_external_tools -> describe_external_tools (3 batches). Perplexity shortened long usage-pattern blocks and finance_company_financials enum lists in Batches 1-2. 11 disconnected finance connectors expose only connect."
+  },
+  "retrieval": {
+    "pattern": "list_describe_proxy",
+    "discovery_tools": [
+      "list_external_tools",
+      "describe_external_tools",
+      "call_external_tool",
+      "confirm_action"
+    ],
+    "deferred_namespaces": [
+      "finance",
+      "carta_personal_finance",
+      "plaid",
+      "woocommerce",
+      "alpaca",
+      "mboum_mcp",
+      "monarch",
+      "era",
+      "9fin",
+      "zacks",
+      "pitchbook",
+      "finart"
+    ],
+    "deferred_summary_count": 30,
+    "persistence_observed": "unknown",
+    "notes": "Down from 37 eager tools (30 finance_* eager) on 2026-11-27 to 7 eager tools on 2026-12-18; all 30 finance_* tools moved behind list_external_tools -> describe_external_tools -> call_external_tool. Cross-surface drift observed: every describe_external_tools finance response instructs calling load_skill(name=\"finance\"), though no load_skill tool exists in Search mode."
+  },
+  "usage": null,
+  "tool_counts": {
+    "total": 37,
+    "eager": 7,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 30
+  },
+  "chars": {
+    "eager": 11365,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 36403,
+    "total": 47767
+  },
+  "est_tokens": {
+    "eager": 2991,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 9580,
+    "total": 12570
+  },
+  "category_counts": {
+    "workspace_code": 1,
+    "web_browser": 2,
+    "domain_data": 29,
+    "ui_artifacts": 0,
+    "agents_scheduling": 0,
+    "integrations": 3,
+    "memory_interaction": 2,
+    "media_perception": 0,
+    "other": 0
+  },
+  "category_counts_eager": {
+    "workspace_code": 1,
+    "web_browser": 2,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 0,
+    "integrations": 3,
+    "memory_interaction": 1,
+    "media_perception": 0,
+    "other": 0
+  },
+  "snapshot_path": "snapshots/2026-12-18__perplexity-web__default__0conn.json",
+  "tools": [
+    {
+      "name": "call_external_tool",
+      "canonical": "call_external_tool",
+      "category": "integrations",
+      "subcategory": "connectors",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Executes a discovered external connector tool by source ID and tool name with JSON arguments.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 2275,
+        "params_chars": 846,
+        "total_chars": 3189,
+        "est_tokens": 839
+      },
+      "parameters": [
+        {
+          "name": "user_description",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "tool_name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "source_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "arguments",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "confirm_action",
+      "canonical": "confirm_action",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Requests explicit user confirmation before executing an irreversible, costly, or side-effecting action.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 490,
+        "params_chars": 1302,
+        "total_chars": 1848,
+        "est_tokens": 486
+      },
+      "parameters": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "question",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "intended_source_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "intended_tool_name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "intended_arguments",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "describe_external_tools",
+      "canonical": "describe_external_tools",
+      "category": "integrations",
+      "subcategory": "connectors",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Retrieves full descriptions and parameter schemas for specific tools exposed by an external connector.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 349,
+        "params_chars": 398,
+        "total_chars": 812,
+        "est_tokens": 214
+      },
+      "parameters": [
+        {
+          "name": "source_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "tool_names",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "execute_python",
+      "canonical": "execute_python",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Runs Python code inside a persistent Jupyter notebook kernel that retains state across calls.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1596,
+        "params_chars": 376,
+        "total_chars": 2028,
+        "est_tokens": 534
+      },
+      "parameters": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "fetch_url",
+      "canonical": "fetch_url",
+      "category": "web_browser",
+      "subcategory": "web_fetch",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Fetches one or more web URLs and returns extracted page titles and main text content.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 307,
+        "params_chars": 650,
+        "total_chars": 1008,
+        "est_tokens": 265
+      },
+      "parameters": [
+        {
+          "name": "urls",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string | null",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "max_tokens",
+          "type": "integer | null",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "list_external_tools",
+      "canonical": "list_external_tools",
+      "category": "integrations",
+      "subcategory": "connectors",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Discovers available external connectors and their tool names, optionally filtered by user query terms.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 525,
+        "params_chars": 603,
+        "total_chars": 1189,
+        "est_tokens": 313
+      },
+      "parameters": [
+        {
+          "name": "user_description",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "queries",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "search_web",
+      "canonical": "web_search",
+      "category": "web_browser",
+      "subcategory": "web_search",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Queries the web for current information and returns titles, URLs, and concise content snippets.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 639,
+        "params_chars": 574,
+        "total_chars": 1283,
+        "est_tokens": 338
+      },
+      "parameters": [
+        {
+          "name": "queries",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "language",
+          "type": "string | null",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_tickers_lookup",
+      "canonical": "finance_tickers_lookup",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Resolves ambiguous company or asset names into standardized ticker symbols for stocks, ETFs, and crypto.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 278,
+        "params_chars": 400,
+        "total_chars": 742,
+        "est_tokens": 195
+      },
+      "parameters": [
+        {
+          "name": "queries",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_quotes",
+      "canonical": "finance_quotes",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Fetches current-session real-time market quotes for requested stock, crypto, ETF, or index tickers as CSV.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 178,
+        "params_chars": 691,
+        "total_chars": 925,
+        "est_tokens": 243
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "fields",
+          "type": "array of QuoteField",
+          "required": false,
+          "enum": [
+            "price",
+            "currency",
+            "change",
+            "changesPercentage",
+            "marketCap",
+            "pe",
+            "eps",
+            "volume",
+            "avgVolume",
+            "dayLow",
+            "dayHigh",
+            "yearLow",
+            "yearHigh",
+            "previousClose",
+            "open",
+            "dividendYieldTTM",
+            "afterHoursPrice",
+            "afterHoursChange",
+            "afterHoursPercentChange"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_watchlist_fetch",
+      "canonical": "finance_watchlist_fetch",
+      "category": "memory_interaction",
+      "subcategory": "memory",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Retrieves symbols on the user's tracked finance watchlist rather than actual brokerage holdings.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 139,
+        "params_chars": 138,
+        "total_chars": 342,
+        "est_tokens": 90
+      },
+      "parameters": [
+        {
+          "name": "symbols",
+          "type": "array of string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_earnings_history",
+      "canonical": "finance_earnings_history",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Provides historical earnings actuals versus consensus estimates alongside post-earnings price reactions as CSV.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 382,
+        "params_chars": 958,
+        "total_chars": 1408,
+        "est_tokens": 371
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "period_type",
+          "type": "FinanceToolPeriodType",
+          "required": false,
+          "enum": [
+            "annual",
+            "quarterly"
+          ],
+          "description": ""
+        },
+        {
+          "name": "as_of_fiscal_quarter",
+          "type": "integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "as_of_fiscal_year",
+          "type": "integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_earnings_schedule",
+      "canonical": "finance_earnings_schedule",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Returns past and upcoming earnings release dates and corporate events for US-listed companies as CSV.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 529,
+        "params_chars": 1640,
+        "total_chars": 2236,
+        "est_tokens": 588
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "direction",
+          "type": "ScheduleDirection | null",
+          "required": false,
+          "enum": [
+            "past",
+            "upcoming"
+          ],
+          "description": ""
+        },
+        {
+          "name": "start_date",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "end_date",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "as_of_fiscal_year",
+          "type": "integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "as_of_fiscal_quarter",
+          "type": "integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_other_events",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_earnings_transcript",
+      "canonical": "finance_earnings_transcript",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Fetches selected passages or full rows from US company earnings call transcripts as CSV files.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 352,
+        "params_chars": 1120,
+        "total_chars": 1541,
+        "est_tokens": 406
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbol",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "as_of_fiscal_quarter",
+          "type": "integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "as_of_fiscal_year",
+          "type": "integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "return_full_transcript",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_institutional_holders",
+      "canonical": "finance_institutional_holders",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Returns institutional ownership records such as funds and banks holding a specified US equity ticker.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 142,
+        "params_chars": 318,
+        "total_chars": 531,
+        "est_tokens": 140
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string (maxItems 50)",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_insider_transactions",
+      "canonical": "finance_insider_transactions",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Lists recent Form 4 insider buys and sells by corporate officers and directors for US tickers.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 156,
+        "params_chars": 498,
+        "total_chars": 724,
+        "est_tokens": 191
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "months_lookback",
+          "type": "integer",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_ohlcv_histories",
+      "canonical": "finance_ohlcv_histories",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Fetches historical open, high, low, close, and volume market data for stocks, ETFs, crypto, or indexes.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 143,
+        "params_chars": 1747,
+        "total_chars": 1955,
+        "est_tokens": 514
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "start_date_yyyy_mm_dd",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "end_date_yyyy_mm_dd",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "time_interval",
+          "type": "IntradayTimeInterval | InterdayTimeInterval | null",
+          "required": false,
+          "enum": [
+            "1min",
+            "5min",
+            "15min",
+            "30min",
+            "1hour",
+            "4hour",
+            "1day",
+            "1week",
+            "1month"
+          ],
+          "description": ""
+        },
+        {
+          "name": "fields",
+          "type": "array of PriceField",
+          "required": false,
+          "enum": [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume"
+          ],
+          "description": ""
+        },
+        {
+          "name": "extended_hours",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_company_financials",
+      "canonical": "finance_company_financials",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Fetches income statement, balance sheet, and cash flow time-series metrics for specified companies as CSV.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 511,
+        "params_chars": 1483,
+        "total_chars": 2062,
+        "est_tokens": 543
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "period",
+          "type": "StatementPeriod",
+          "required": true,
+          "enum": [
+            "annual",
+            "quarter",
+            "ttm"
+          ],
+          "description": ""
+        },
+        {
+          "name": "as_of_fiscal_year",
+          "type": "integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "as_of_fiscal_quarter",
+          "type": "integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "income_statement_metrics",
+          "type": "array of IncomeStatementFieldsV3",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "balance_sheet_metrics",
+          "type": "array of BalanceSheetFieldsV3",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cash_flow_metrics",
+          "type": "array of CashFlowFieldsV3",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_financials",
+      "canonical": "finance_financials",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Fetches requested income statement, balance sheet, and cash flow line items for companies as CSV.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 512,
+        "params_chars": 4268,
+        "total_chars": 4840,
+        "est_tokens": 1274
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "period",
+          "type": "StatementPeriod",
+          "required": true,
+          "enum": [
+            "annual",
+            "quarter",
+            "ttm"
+          ],
+          "description": ""
+        },
+        {
+          "name": "as_of_fiscal_year",
+          "type": "integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "as_of_fiscal_quarter",
+          "type": "integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "income_statement_metrics",
+          "type": "array of IncomeStatementFields",
+          "required": false,
+          "enum": [
+            "revenue",
+            "costOfRevenue",
+            "grossProfit",
+            "researchAndDevelopmentExpenses",
+            "generalAndAdministrativeExpenses",
+            "sellingAndMarketingExpenses",
+            "sellingGeneralAndAdministrativeExpenses",
+            "otherExpenses",
+            "operatingExpenses",
+            "costAndExpenses",
+            "netInterestIncome",
+            "interestIncome",
+            "interestExpense",
+            "depreciationAndAmortization",
+            "ebitda",
+            "ebitdaRatio",
+            "ebit",
+            "nonOperatingIncomeExcludingInterest",
+            "operatingIncome",
+            "totalOtherIncomeExpensesNet",
+            "incomeBeforeTax",
+            "incomeTaxExpense",
+            "netIncomeFromContinuingOperations",
+            "netIncomeFromDiscontinuedOperations",
+            "otherAdjustmentsToNetIncome",
+            "netIncome",
+            "netIncomeDeductions",
+            "bottomLineNetIncome",
+            "eps",
+            "epsDiluted",
+            "weightedAverageSharesOutstanding",
+            "weightedAverageSharesOutstandingDiluted"
+          ],
+          "description": ""
+        },
+        {
+          "name": "balance_sheet_metrics",
+          "type": "array of BalanceSheetFields",
+          "required": false,
+          "enum": [
+            "cashAndCashEquivalents",
+            "shortTermInvestments",
+            "cashAndShortTermInvestments",
+            "netReceivables",
+            "accountsReceivables",
+            "otherReceivables",
+            "inventory",
+            "prepaidExpenses",
+            "otherCurrentAssets",
+            "totalCurrentAssets",
+            "propertyPlantEquipmentNet",
+            "goodwill",
+            "intangibleAssets",
+            "goodwillAndIntangibleAssets",
+            "longTermInvestments",
+            "taxAssets",
+            "otherNonCurrentAssets",
+            "totalNonCurrentAssets",
+            "otherAssets",
+            "totalAssets",
+            "totalPayables",
+            "accountsPayables",
+            "otherPayables",
+            "accruedExpenses",
+            "shortTermDebt",
+            "capitalLeaseObligationsCurrent",
+            "taxPayables",
+            "deferredRevenue",
+            "otherCurrentLiabilities",
+            "totalCurrentLiabilities",
+            "longTermDebt",
+            "capitalLeaseObligationsNonCurrent",
+            "deferredRevenueNonCurrent",
+            "deferredTaxLiabilitiesNonCurrent",
+            "otherNonCurrentLiabilities",
+            "totalNonCurrentLiabilities",
+            "otherLiabilities",
+            "capitalLeaseObligations",
+            "totalLiabilities",
+            "treasuryStock",
+            "preferredStock",
+            "commonStock",
+            "retainedEarnings",
+            "additionalPaidInCapital",
+            "accumulatedOtherComprehensiveIncomeLoss",
+            "otherStockholdersEquity",
+            "totalStockholdersEquity",
+            "totalEquity",
+            "minorityInterest",
+            "totalLiabilitiesAndTotalEquity",
+            "totalInvestments",
+            "totalDebt",
+            "netDebt"
+          ],
+          "description": ""
+        },
+        {
+          "name": "cash_flow_metrics",
+          "type": "array of CashFlowFields",
+          "required": false,
+          "enum": [
+            "netIncome",
+            "depreciationAndAmortization",
+            "deferredIncomeTax",
+            "stockBasedCompensation",
+            "changeInWorkingCapital",
+            "accountsReceivables",
+            "inventory",
+            "accountsPayables",
+            "otherWorkingCapital",
+            "otherNonCashItems",
+            "netCashProvidedByOperatingActivities",
+            "investmentsInPropertyPlantAndEquipment",
+            "acquisitionsNet",
+            "purchasesOfInvestments",
+            "salesMaturitiesOfInvestments",
+            "otherInvestingActivities",
+            "netCashProvidedByInvestingActivities",
+            "netDebtIssuance",
+            "longTermNetDebtIssuance",
+            "shortTermNetDebtIssuance",
+            "netStockIssuance",
+            "netCommonStockIssuance",
+            "commonStockIssuance",
+            "commonStockRepurchased",
+            "netPreferredStockIssuance",
+            "netDividendsPaid",
+            "commonDividendsPaid",
+            "preferredDividendsPaid",
+            "otherFinancingActivities",
+            "netCashProvidedByFinancingActivities",
+            "effectOfForexChangesOnCash",
+            "netChangeInCash",
+            "cashAtEndOfPeriod",
+            "cashAtBeginningOfPeriod",
+            "operatingCashFlow",
+            "capitalExpenditure",
+            "freeCashFlow",
+            "incomeTaxesPaid",
+            "interestPaid"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_stock_screener",
+      "canonical": "finance_stock_screener",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Screens public equities using live schema discovery and read-only SQL queries, returning CSV results.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 98,
+        "params_chars": 569,
+        "total_chars": 731,
+        "est_tokens": 192
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string (minLength 1, maxLength 4000)",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "sql",
+          "type": "string (minLength 1, maxLength 12000)",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "max_rows",
+          "type": "integer (min 1, max 1000)",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timeout_s",
+          "type": "integer (min 1, max 10)",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_company_peers",
+      "canonical": "finance_company_peers",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Lists peer and comparable public companies for an individual equity ticker and returns CSV output.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 143,
+        "params_chars": 579,
+        "total_chars": 785,
+        "est_tokens": 207
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbol",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_company_profile",
+      "canonical": "finance_company_profile",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Returns core profile metadata including sector, industry, leadership, headcount, and website for a company.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 232,
+        "params_chars": 632,
+        "total_chars": 929,
+        "est_tokens": 244
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_market_gainers",
+      "canonical": "finance_market_gainers",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Lists the top daily equity or cryptocurrency gainers ranked by price increase as CSV output.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 190,
+        "params_chars": 783,
+        "total_chars": 1037,
+        "est_tokens": 273
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "market",
+            "crypto"
+          ],
+          "description": ""
+        },
+        {
+          "name": "country",
+          "type": "FinanceSupportedCountry",
+          "required": false,
+          "enum": [
+            "IN",
+            "US"
+          ],
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_market_losers",
+      "canonical": "finance_market_losers",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Lists the top daily equity or cryptocurrency decliners ranked by price decrease as CSV output.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 190,
+        "params_chars": 781,
+        "total_chars": 1034,
+        "est_tokens": 272
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "market_type",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "market",
+            "crypto"
+          ],
+          "description": ""
+        },
+        {
+          "name": "country",
+          "type": "FinanceSupportedCountry",
+          "required": false,
+          "enum": [
+            "IN",
+            "US"
+          ],
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_market_most_active",
+      "canonical": "finance_market_most_active",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Returns the most actively traded stocks for the current session ranked by share volume as CSV.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 167,
+        "params_chars": 755,
+        "total_chars": 990,
+        "est_tokens": 261
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "market_type",
+          "type": "string (const market)",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "country",
+          "type": "FinanceSupportedCountry",
+          "required": false,
+          "enum": [
+            "IN",
+            "US"
+          ],
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_politician_list",
+      "canonical": "finance_politician_list",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Searches tracked Congressional politicians by keyword and returns matching records and identifiers as CSV.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 182,
+        "params_chars": 505,
+        "total_chars": 752,
+        "est_tokens": 198
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "keywords",
+          "type": "array of string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_politician_holdings",
+      "canonical": "finance_politician_holdings",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Returns disclosed stock, option, and crypto portfolio holdings for a tracked politician as CSV files.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 163,
+        "params_chars": 612,
+        "total_chars": 844,
+        "est_tokens": 222
+      },
+      "parameters": [
+        {
+          "name": "politician_id",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "politician_name",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_politician_trades",
+      "canonical": "finance_politician_trades",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Retrieves recent disclosed congressional stock trades filtered by politician identifier or ticker symbol.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 131,
+        "params_chars": 699,
+        "total_chars": 897,
+        "est_tokens": 236
+      },
+      "parameters": [
+        {
+          "name": "politician_id",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "ticker_symbol",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_politician_ticker_holders",
+      "canonical": "finance_politician_ticker_holders",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Lists tracked politicians disclosing holdings in a given ticker symbol with estimated value ranges.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 121,
+        "params_chars": 525,
+        "total_chars": 721,
+        "est_tokens": 190
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbol",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_segments",
+      "canonical": "finance_segments",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Retrieves revenue and operating KPIs broken down by business segment or geographic region as CSV.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 366,
+        "params_chars": 897,
+        "total_chars": 1321,
+        "est_tokens": 348
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "period_type",
+          "type": "FinanceToolPeriodType",
+          "required": false,
+          "enum": [
+            "annual",
+            "quarterly"
+          ],
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_estimates",
+      "canonical": "finance_estimates",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Retrieves forward consensus analyst estimates for EPS, revenue, and EBITDA across requested tickers as CSV.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 124,
+        "params_chars": 401,
+        "total_chars": 584,
+        "est_tokens": 154
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "period_type",
+          "type": "FinanceToolPeriodType",
+          "required": false,
+          "enum": [
+            "annual",
+            "quarterly"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_adjusted_metrics",
+      "canonical": "finance_adjusted_metrics",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Returns non-GAAP adjusted financial metrics such as adjusted EPS, EBITDA, and free cash flow as CSV.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 201,
+        "params_chars": 526,
+        "total_chars": 793,
+        "est_tokens": 209
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "period_type",
+          "type": "FinanceToolPeriodType",
+          "required": false,
+          "enum": [
+            "annual",
+            "quarterly"
+          ],
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_analyst_research",
+      "canonical": "finance_analyst_research",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Retrieves analyst price target summaries and rating change breakdowns for requested equity tickers as CSV.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 162,
+        "params_chars": 398,
+        "total_chars": 626,
+        "est_tokens": 165
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_company_ratios",
+      "canonical": "finance_company_ratios",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Retrieves annual valuation, margin, liquidity, and efficiency financial ratio series for requested tickers as CSV.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 314,
+        "params_chars": 3246,
+        "total_chars": 3624,
+        "est_tokens": 954
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "ratio_ids",
+          "type": "array of ValuationRatioId",
+          "required": false,
+          "enum": [
+            "ratio_adjusted_price_to_sales",
+            "ratio_return_on_invested_capital",
+            "ratio_return_on_assets",
+            "ratio_return_on_equity",
+            "ratio_return_on_total_capital",
+            "ratio_return_on_capital_employed",
+            "ratio_return_on_tangible_assets",
+            "ratio_receivables_turnover",
+            "ratio_dso",
+            "ratio_payables_turnover",
+            "ratio_dpo",
+            "ratio_inventory_turnover",
+            "ratio_dio",
+            "ratio_cash_conversion_cycle",
+            "ratio_asset_turnover",
+            "ratio_fixed_asset_turnover",
+            "ratio_operating_cycle",
+            "ratio_capex_to_ocf",
+            "ratio_capex_to_revenue",
+            "ratio_capex_to_depreciation",
+            "ratio_rd_to_revenue",
+            "ratio_sga_to_revenue",
+            "ratio_sbc_to_revenue",
+            "calculated_dividends_per_share",
+            "ratio_payout_ratio",
+            "company_data_total_employees",
+            "calculated_total_debt",
+            "calculated_net_debt",
+            "ratio_current_ratio",
+            "ratio_quick_ratio",
+            "ratio_cash_ratio",
+            "ratio_debt_ratio",
+            "ratio_assets_to_equity",
+            "ratio_cash_flow_to_debt_ratio",
+            "ratio_long_term_debt_to_assets",
+            "ratio_intangibles_to_total_assets",
+            "calculated_net_current_asset_value",
+            "ratio_goodwill_to_assets",
+            "ratio_debt_to_equity",
+            "ratio_total_debt_to_capitalization",
+            "ratio_long_term_debt_to_capitalization",
+            "ratio_long_term_debt_to_equity",
+            "ratio_net_debt_to_ebitda",
+            "ratio_ebit_to_interest_expense",
+            "ratio_ebitda_to_interest_expense",
+            "ratio_ebitda_minus_capex_to_interest_expense",
+            "ratio_gross_profit_margin",
+            "ratio_operating_margin",
+            "ratio_ebitda_margin",
+            "ratio_net_profit_margin",
+            "ratio_effective_tax_rate",
+            "ratio_pre_tax_profit_margin",
+            "ratio_fcf_margin",
+            "ratio_ocf_to_sales",
+            "ratio_ocf_to_net_income",
+            "ratio_fcf_to_ocf",
+            "ratio_fcf_to_net_income",
+            "ratio_fcf_to_ebitda",
+            "calculated_fcf",
+            "calculated_ebitda",
+            "calculated_nopat",
+            "calculated_levered_free_cash_flow",
+            "calculated_unlevered_free_cash_flow",
+            "calculated_net_change_in_cash",
+            "calculated_book_value",
+            "calculated_tangible_book_value",
+            "ratio_revenue_per_share",
+            "ratio_basic_eps",
+            "ratio_diluted_eps",
+            "ratio_book_value_per_share",
+            "ratio_tangible_book_value_per_share",
+            "ratio_cash_per_share",
+            "ratio_operating_cash_flow_per_share",
+            "ratio_free_cash_flow_per_share",
+            "ratio_capex_per_share",
+            "ratio_weighted_avg_shares_outstanding",
+            "ratio_weighted_avg_shares_outstanding_dil",
+            "ratio_basic_ordinary_eps",
+            "ratio_diluted_ordinary_eps",
+            "ratio_ordinary_weighted_average_shares_outstanding",
+            "ratio_ordinary_weighted_average_shares_outstanding_diluted",
+            "ratio_buyback_yield",
+            "ratio_debt_paydown_yield",
+            "ratio_shareholder_yield",
+            "ratio_price_to_sales",
+            "ratio_price_to_gross_profit",
+            "ratio_price_to_earnings",
+            "ratio_earnings_yield",
+            "ratio_price_to_ocf",
+            "ratio_price_to_fcf",
+            "ratio_fcf_yield",
+            "ratio_price_to_book",
+            "ratio_ev_to_sales",
+            "ratio_ev_to_gross_profit",
+            "ratio_ev_to_ebitda",
+            "ratio_ev_to_ebit",
+            "ratio_ev_to_ocf",
+            "ratio_ev_to_fcf",
+            "market_data_share_price",
+            "market_data_total_shares_outstanding",
+            "market_data_total_ordinary_shares_outstanding",
+            "calculated_market_cap",
+            "calculated_tev",
+            "calculated_dividend_yield"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_macro_snapshot",
+      "canonical": "finance_macro_snapshot",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Returns the latest reported macroeconomic indicator values matching keywords for one or more countries.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 179,
+        "params_chars": 750,
+        "total_chars": 993,
+        "est_tokens": 261
+      },
+      "parameters": [
+        {
+          "name": "countries",
+          "type": "array of string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "keywords",
+          "type": "array of string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_macro_history",
+      "canonical": "finance_macro_history",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Retrieves historical time-series data for searchable macroeconomic indicators across countries as CSV files.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 120,
+        "params_chars": 911,
+        "total_chars": 1094,
+        "est_tokens": 288
+      },
+      "parameters": [
+        {
+          "name": "countries",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "keywords",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "start_date_yyyy_mm_dd",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "end_date_yyyy_mm_dd",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_etf_holdings",
+      "canonical": "finance_etf_holdings",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Returns constituent holdings data for one or more US-listed exchange-traded funds as CSV files.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 107,
+        "params_chars": 603,
+        "total_chars": 772,
+        "est_tokens": 203
+      },
+      "parameters": [
+        {
+          "name": "ticker_symbols",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "ticker_names",
+          "type": "array of string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "finance_private_company_info",
+      "canonical": "finance_private_company_info",
+      "category": "domain_data",
+      "subcategory": "finance",
+      "loading": "proxy_discovered",
+      "retrieved_via": "describe_external_tools",
+      "namespace": "finance",
+      "wire_flags": null,
+      "description": "Returns private and pre-IPO company profiles, funding rounds, capital raised, and valuation marks.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 251,
+        "params_chars": 218,
+        "total_chars": 539,
+        "est_tokens": 142
+      },
+      "parameters": [
+        {
+          "name": "queries",
+          "type": "array of string (maxItems 10)",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    }
+  ]
+}

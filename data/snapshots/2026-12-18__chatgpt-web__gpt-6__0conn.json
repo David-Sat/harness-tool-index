@@ -1,0 +1,1810 @@
+{
+  "id": "2026-12-18__chatgpt-web__gpt-6__0conn",
+  "schema_version": "2.0",
+  "public_redacted": true,
+  "outcome": "complete",
+  "evidence_tier": "runtime_introspection",
+  "harness_id": "chatgpt-web",
+  "display_name": "ChatGPT Web",
+  "family": "openai",
+  "surface": "web",
+  "execution_host": "cloud",
+  "role": "conversational",
+  "mode": "chat",
+  "model_selected": "gpt-6",
+  "harness_version": null,
+  "capture_method": "browser_automated",
+  "environment": {
+    "mcp_servers": 0,
+    "connectors": 0,
+    "tool_search_setting": null,
+    "os": null
+  },
+  "experiment_tags": [
+    "baseline"
+  ],
+  "captured_at": "2026-12-18",
+  "file_path": "data/snapshots/2026-12-18__chatgpt-web__gpt-6__0conn.json",
+  "reported": {
+    "harness_reported": "ChatGPT Web",
+    "model_reported": "GPT-6",
+    "tool_count_reported": 15,
+    "refusal_reason": null,
+    "omissions_note": "All 15 Turn-0 eager tools verbatim; 29 of 30 hidden Code Mode V8 ALL_TOOLS entries expanded verbatim across Turns 2-5 (mcp__Browser__*, user_settings__*, skills__*, mcp__Automations__*, mcp__Plugin_Management__*, and 10 files__* tools). For files__read (20,898 desc chars), chars 0..14,200 (full behavioral prompt, complete input args schema, and first ~8 KB of Promise<FilesReadResponse>) are preserved; the trailing ~6.7 KB return-type slice hit a model refusal. On mcp__Plugin_Management__* and files__*_reference_image*, ChatGPT condensed repetitive JSDoc comments in shared MCP/result return unions."
+  },
+  "retrieval": {
+    "pattern": "code_mode_isolate",
+    "discovery_tools": [
+      "functions.exec"
+    ],
+    "deferred_namespaces": [
+      "user_settings",
+      "Browser",
+      "Automations",
+      "Plugin_Management",
+      "files",
+      "skills"
+    ],
+    "deferred_summary_count": 30,
+    "persistence_observed": "unknown",
+    "notes": "V8 ALL_TOOLS contains 30 tools totaling 167,945 chars (~44,196 est. tokens) vs. 7,083 eager chars (~1,864 est. tokens): a 24.7x total-to-eager compression ratio (files__read alone is 21,869 chars). Turn-0 self-report claimed 5 namespaces / 28 tools and omitted user_settings (2 tools), caught by V8 runtime introspection. All 30 hidden V8 tools are now expanded verbatim in snapshot.json (files__read covers chars 0..14,200; trailing return-type slice refused)."
+  },
+  "usage": null,
+  "tool_counts": {
+    "total": 45,
+    "eager": 15,
+    "deferred_stub": 0,
+    "deferred_expanded": 30,
+    "proxy_discovered": 0
+  },
+  "chars": {
+    "eager": 7083,
+    "deferred_stub": 0,
+    "deferred_expanded": 165110,
+    "proxy_discovered": 0,
+    "total": 172192
+  },
+  "est_tokens": {
+    "eager": 1864,
+    "deferred_stub": 0,
+    "deferred_expanded": 43450,
+    "proxy_discovered": 0,
+    "total": 45314
+  },
+  "category_counts": {
+    "workspace_code": 13,
+    "web_browser": 3,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 7,
+    "integrations": 8,
+    "memory_interaction": 8,
+    "media_perception": 6,
+    "other": 0
+  },
+  "category_counts_eager": {
+    "workspace_code": 6,
+    "web_browser": 1,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 0,
+    "integrations": 0,
+    "memory_interaction": 6,
+    "media_perception": 2,
+    "other": 0
+  },
+  "snapshot_path": "snapshots/2026-12-18__chatgpt-web__gpt-6__0conn.json",
+  "tools": [
+    {
+      "name": "web.run",
+      "canonical": "web_search",
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "web",
+      "wire_flags": null,
+      "description": "Runs web research commands to look up current external information, sources, and citations.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 160,
+        "params_chars": 157,
+        "total_chars": 366,
+        "est_tokens": 96
+      },
+      "parameters": [
+        {
+          "name": "input",
+          "type": "FREEFORM",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "python.exec",
+      "canonical": "run_python_internal",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "python",
+      "wire_flags": null,
+      "description": "Runs Python code inside the private execution environment for internal computation and analysis.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 351,
+        "params_chars": 100,
+        "total_chars": 504,
+        "est_tokens": 133
+      },
+      "parameters": [
+        {
+          "name": "code",
+          "type": "FREEFORM",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "python_user_visible.exec",
+      "canonical": "run_python_visible",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "python_user_visible",
+      "wire_flags": null,
+      "description": "Runs Python code whose output, charts, or visualizations are intended to be shown directly to the user.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 314,
+        "params_chars": 100,
+        "total_chars": 480,
+        "est_tokens": 126
+      },
+      "parameters": [
+        {
+          "name": "code",
+          "type": "FREEFORM",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "container.exec",
+      "canonical": "run_container_shell",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "container",
+      "wire_flags": null,
+      "description": "Runs shell commands inside an isolated execution container with configurable directory, environment, and timeout.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 76,
+        "params_chars": 626,
+        "total_chars": 758,
+        "est_tokens": 199
+      },
+      "parameters": [
+        {
+          "name": "cmd",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "session_name",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "workdir",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timeout",
+          "type": "integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "env",
+          "type": "object | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "user",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "container.feed_chars",
+      "canonical": "feed_stdin",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "container",
+      "wire_flags": null,
+      "description": "Sends raw characters to standard input of a running container exec session and returns output.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 70,
+        "params_chars": 325,
+        "total_chars": 457,
+        "est_tokens": 120
+      },
+      "parameters": [
+        {
+          "name": "session_name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "chars",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "yield_time_ms",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "container.open_image",
+      "canonical": "view_container_image",
+      "category": "media_perception",
+      "subcategory": "perception",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "container",
+      "wire_flags": null,
+      "description": "Opens and returns an image stored at an absolute path inside the execution container.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 62,
+        "params_chars": 194,
+        "total_chars": 318,
+        "est_tokens": 84
+      },
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "user",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "container.download",
+      "canonical": "download_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "container",
+      "wire_flags": null,
+      "description": "Downloads a file from a remote URL directly into the execution container's filesystem.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 57,
+        "params_chars": 183,
+        "total_chars": 300,
+        "est_tokens": 79
+      },
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "filepath",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "personal_context.search",
+      "canonical": "search_personal_context",
+      "category": "memory_interaction",
+      "subcategory": "memory",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "personal_context",
+      "wire_flags": null,
+      "description": "Searches user-specific background context aggregated across linked personal memory and data sources.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 379,
+        "params_chars": 133,
+        "total_chars": 579,
+        "est_tokens": 152
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "bio.update",
+      "canonical": "update_user_bio",
+      "category": "memory_interaction",
+      "subcategory": "memory",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "bio",
+      "wire_flags": null,
+      "description": "Persists user preferences or facts across conversations to personalize future responses.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 198,
+        "params_chars": 170,
+        "total_chars": 422,
+        "est_tokens": 111
+      },
+      "parameters": [
+        {
+          "name": "input",
+          "type": "FREEFORM",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "image_gen.text2im",
+      "canonical": "generate_image",
+      "category": "media_perception",
+      "subcategory": "generation",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "image_gen",
+      "wire_flags": null,
+      "description": "Generates new images or edits existing ones from a prompt with size, count, and transparency options.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 159,
+        "params_chars": 885,
+        "total_chars": 1103,
+        "est_tokens": 290
+      },
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "n",
+          "type": "integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "transparent_background",
+          "type": "boolean | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "is_style_transfer",
+          "type": "boolean | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "referenced_image_ids",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "animation",
+          "type": "object | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "safety_settings.get_family_info",
+      "canonical": "get_family_safety",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "safety_settings",
+      "wire_flags": null,
+      "description": "Fetches family group membership status and metadata required prior to managing parental controls.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 155,
+        "params_chars": 2,
+        "total_chars": 230,
+        "est_tokens": 61
+      },
+      "parameters": []
+    },
+    {
+      "name": "safety_settings.get_parental_controls",
+      "canonical": "get_parental_controls",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "safety_settings",
+      "wire_flags": null,
+      "description": "Reads parental control configurations for a single authorized family member returned by family lookup.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 122,
+        "params_chars": 131,
+        "total_chars": 332,
+        "est_tokens": 87
+      },
+      "parameters": [
+        {
+          "name": "user_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "safety_settings.get_trusted_contact",
+      "canonical": "get_trusted_contacts",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "safety_settings",
+      "wire_flags": null,
+      "description": "Returns configuration status and notification information regarding the user's trusted contact settings.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 157,
+        "params_chars": 2,
+        "total_chars": 236,
+        "est_tokens": 62
+      },
+      "parameters": []
+    },
+    {
+      "name": "safety_settings.update_parental_control",
+      "canonical": "update_parental_control",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "safety_settings",
+      "wire_flags": null,
+      "description": "Requests a parental control value update for an authorized family member after prior inspection.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 191,
+        "params_chars": 442,
+        "total_chars": 714,
+        "est_tokens": 188
+      },
+      "parameters": [
+        {
+          "name": "user_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "control_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "boolean | object | array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "functions.exec",
+      "canonical": "exec_js_orchestrator",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "functions",
+      "wire_flags": null,
+      "description": "Evaluates JavaScript inside a fresh V8 isolate to programmatically compose and orchestrate tool calls.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 54,
+        "params_chars": 158,
+        "total_chars": 268,
+        "est_tokens": 71
+      },
+      "parameters": [
+        {
+          "name": "code",
+          "type": "FREEFORM",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "user_settings__get_user_settings",
+      "canonical": "get_settings",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "user_settings",
+      "wire_flags": null,
+      "description": "Returns the user's current interface settings together with their descriptions and permitted values.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 487,
+        "params_chars": 2,
+        "total_chars": 567,
+        "est_tokens": 149
+      },
+      "parameters": []
+    },
+    {
+      "name": "user_settings__set_setting",
+      "canonical": "set_setting",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "user_settings",
+      "wire_flags": null,
+      "description": "Updates a supported user preference such as accent color, light or dark appearance, or personality.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1261,
+        "params_chars": 557,
+        "total_chars": 1934,
+        "est_tokens": 509
+      },
+      "parameters": [
+        {
+          "name": "setting_name",
+          "type": "\"accent_color\" | \"appearance\" | \"personality\"",
+          "required": true,
+          "enum": [
+            "accent_color",
+            "appearance",
+            "personality"
+          ],
+          "description": ""
+        },
+        {
+          "name": "setting_value",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Browser__get_tab_context",
+      "canonical": "browser_get_tab_context",
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Browser",
+      "wire_flags": null,
+      "description": "Reads text or a file reference from an open browser tab without controlling browser actions.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 169,
+        "params_chars": 128,
+        "total_chars": 368,
+        "est_tokens": 97
+      },
+      "parameters": [
+        {
+          "name": "tabId",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Browser__list_tabs",
+      "canonical": "browser_list_tabs",
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Browser",
+      "wire_flags": null,
+      "description": "Lists currently open browser tabs along with their identifiers for subsequent context lookup.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 72,
+        "params_chars": 2,
+        "total_chars": 139,
+        "est_tokens": 37
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__Automations__create",
+      "canonical": "create_automation",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Creates a task automation with a title, prompt instructions, schedule expression, timing mode, and timezone.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 10667,
+        "params_chars": 1048,
+        "total_chars": 12317,
+        "est_tokens": 3241
+      },
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "schedule",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timing_mode",
+          "type": "\"exact_schedule\" | \"flexible_schedule\" | \"condition_watch\"",
+          "required": true,
+          "enum": [
+            "exact_schedule",
+            "flexible_schedule",
+            "condition_watch"
+          ],
+          "description": ""
+        },
+        {
+          "name": "thread_mode",
+          "type": "| (\"existing_chat\" | \"new_chat\") | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "dtstart_offset_json",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "default_timezone",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "emoji",
+          "type": "| string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Automations__get",
+      "canonical": "get_automation",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Fetches a saved automation's instructions, context version, and hourly run cap by its identifier.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 7171,
+        "params_chars": 130,
+        "total_chars": 7765,
+        "est_tokens": 2043
+      },
+      "parameters": [
+        {
+          "name": "automation_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Automations__list_event_sources",
+      "canonical": "list_automation_event_sources",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Lists connected applications that provide supported event triggers for configuring event-based automations.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 501,
+        "params_chars": 2,
+        "total_chars": 601,
+        "est_tokens": 158
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__Automations__notify_parent",
+      "canonical": "automation_notify_parent",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Sends a model-visible status notification to the parent thread without posting a user chat message.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 804,
+        "params_chars": 108,
+        "total_chars": 1010,
+        "est_tokens": 266
+      },
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Automations__peek",
+      "canonical": "peek_automation",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Silently inspects saved task automations and optional recent run history without displaying them inline.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 7832,
+        "params_chars": 380,
+        "total_chars": 8700,
+        "est_tokens": 2289
+      },
+      "parameters": [
+        {
+          "name": "jawbone_id",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_recent_runs",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Automations__run_now",
+      "canonical": "run_automation_now",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Executes an enabled task automation once immediately using its stored prompt and unchanged schedule.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 7652,
+        "params_chars": 94,
+        "total_chars": 8227,
+        "est_tokens": 2165
+      },
+      "parameters": [
+        {
+          "name": "jawbone_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Automations__update",
+      "canonical": "update_automation",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Updates selected fields such as schedule, prompt, title, timezone, or enabled state on an automation.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 10727,
+        "params_chars": 924,
+        "total_chars": 12212,
+        "est_tokens": 3214
+      },
+      "parameters": [
+        {
+          "name": "jawbone_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "schedule",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "dtstart_offset_json",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "default_timezone",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "is_enabled",
+          "type": "boolean | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timing_mode",
+          "type": "(\"exact_schedule\" | \"flexible_schedule\" | \"condition_watch\") | null",
+          "required": false,
+          "enum": [
+            "exact_schedule",
+            "flexible_schedule",
+            "condition_watch"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Plugin_Management__get_app_permissions",
+      "canonical": "get_app_permissions",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Plugin_Management",
+      "wire_flags": null,
+      "description": "Reads default and plugin-specific permissions along with granted OAuth scopes for one named plugin.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 4649,
+        "params_chars": 306,
+        "total_chars": 5296,
+        "est_tokens": 1394
+      },
+      "parameters": [
+        {
+          "name": "app_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Plugin_Management__get_plugin_dependencies",
+      "canonical": "get_plugin_dependencies",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Plugin_Management",
+      "wire_flags": null,
+      "description": "Looks up public plugin dependencies declared in a plugin's manifest for explicit dependency checks.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 2650,
+        "params_chars": 213,
+        "total_chars": 3084,
+        "est_tokens": 812
+      },
+      "parameters": [
+        {
+          "name": "plugin_reference",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Plugin_Management__search_plugins",
+      "canonical": "search_plugins",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Plugin_Management",
+      "wire_flags": null,
+      "description": "Searches available plugins by query and optional limit to locate relevant external integrations.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 2993,
+        "params_chars": 675,
+        "total_chars": 3843,
+        "est_tokens": 1011
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "| integer | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Plugin_Management__suggest_plugins",
+      "canonical": "suggest_plugins",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Plugin_Management",
+      "wire_flags": null,
+      "description": "Presents recommended plugin install suggestions to the user when an integration would assist their task.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3076,
+        "params_chars": 395,
+        "total_chars": 3679,
+        "est_tokens": 968
+      },
+      "parameters": [
+        {
+          "name": "plugin_ids",
+          "type": "string[]",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Plugin_Management__uninstall_app",
+      "canonical": "uninstall_app",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Plugin_Management",
+      "wire_flags": null,
+      "description": "Removes or disconnects user-approved plugins by identifier along with an optional recorded reason.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 2764,
+        "params_chars": 495,
+        "total_chars": 3469,
+        "est_tokens": 913
+      },
+      "parameters": [
+        {
+          "name": "app_ids",
+          "type": "string[]",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "reason",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__Plugin_Management__update_app_permissions",
+      "canonical": "update_app_permissions",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "Plugin_Management",
+      "wire_flags": null,
+      "description": "Modifies global or per-plugin permission overrides for installed ChatGPT plugins by application ID.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 5053,
+        "params_chars": 871,
+        "total_chars": 6173,
+        "est_tokens": 1624
+      },
+      "parameters": [
+        {
+          "name": "updates",
+          "type": "{ global_permissions?: | Array< { setting?: \"permission_mode\", value: \"always_ask\" | \"ask_before_writes\" | \"review_important_actions\" | \"ful…",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "app_id",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "reason",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "files__create_reference_image",
+      "canonical": "create_reference_image",
+      "category": "media_perception",
+      "subcategory": "generation",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "files",
+      "wire_flags": null,
+      "description": "Saves an uploaded image as a named reference subject for future image-generation requests.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 2582,
+        "params_chars": 728,
+        "total_chars": 3530,
+        "est_tokens": 929
+      },
+      "parameters": [
+        {
+          "name": "sediment_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "category",
+          "type": "\"self\" | \"person\" | \"place\" | \"pet\" | \"asset\"",
+          "required": true,
+          "enum": [
+            "self",
+            "person",
+            "place",
+            "pet",
+            "asset"
+          ],
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "files__update_reference_image",
+      "canonical": "update_reference_image",
+      "category": "media_perception",
+      "subcategory": "generation",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "files",
+      "wire_flags": null,
+      "description": "Updates a saved reference image's photo, name, category, or description using its reference ID.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1913,
+        "params_chars": 1040,
+        "total_chars": 3138,
+        "est_tokens": 826
+      },
+      "parameters": [
+        {
+          "name": "reference_image_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "sediment_id",
+          "type": "| string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "| string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "category",
+          "type": "(\"self\" | \"person\" | \"place\" | \"pet\" | \"asset\") | null",
+          "required": false,
+          "enum": [
+            "self",
+            "person",
+            "place",
+            "pet",
+            "asset"
+          ],
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "| string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "files__delete_reference_image",
+      "canonical": "delete_reference_image",
+      "category": "media_perception",
+      "subcategory": "generation",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "files",
+      "wire_flags": null,
+      "description": "Deletes a previously saved reference image subject using its unique reference image identifier.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1093,
+        "params_chars": 170,
+        "total_chars": 1410,
+        "est_tokens": 371
+      },
+      "parameters": [
+        {
+          "name": "reference_image_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "files__list_reference_images",
+      "canonical": "list_reference_images",
+      "category": "media_perception",
+      "subcategory": "generation",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "files",
+      "wire_flags": null,
+      "description": "Lists saved reference images with optional exact-name filtering and cursor-based pagination.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1288,
+        "params_chars": 344,
+        "total_chars": 1790,
+        "est_tokens": 471
+      },
+      "parameters": [
+        {
+          "name": "name",
+          "type": "| string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cursor",
+          "type": "| string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "files__list",
+      "canonical": "list_files",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "files",
+      "wire_flags": null,
+      "description": "Lists conversation files or browses the user's file library with type, date, and sorting filters.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 7827,
+        "params_chars": 2940,
+        "total_chars": 11124,
+        "est_tokens": 2927
+      },
+      "parameters": [
+        {
+          "name": "surface",
+          "type": "\"conversation\" | \"library\"",
+          "required": false,
+          "enum": [
+            "conversation",
+            "library"
+          ],
+          "description": ""
+        },
+        {
+          "name": "library_path",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "shared_library_folder_ref",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_generated",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_folders",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "recursive",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "sort",
+          "type": "(\"message_order\" | \"name\" | \"created_at\" | \"modified_at\" | \"size\") | null",
+          "required": false,
+          "enum": [
+            "message_order",
+            "name",
+            "created_at",
+            "modified_at",
+            "size"
+          ],
+          "description": ""
+        },
+        {
+          "name": "sort_order",
+          "type": "\"asc\" | \"desc\"",
+          "required": false,
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "description": ""
+        },
+        {
+          "name": "filters",
+          "type": "| { include_file_types?: string[] | null, exclude_file_types?: string[] | null, created_after?: string | null, created_before?: string | nul…",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cursor",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "files__search",
+      "canonical": "search_files",
+      "category": "workspace_code",
+      "subcategory": "search",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "files",
+      "wire_flags": null,
+      "description": "Runs ranked semantic search across file content when the exact location or file is unknown.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 12875,
+        "params_chars": 3664,
+        "total_chars": 17040,
+        "est_tokens": 4484
+      },
+      "parameters": [
+        {
+          "name": "search_query",
+          "type": "Array< { q: string, search_title_only?: boolean, } >",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "intent",
+          "type": "\"nav\" | \"qa\"",
+          "required": false,
+          "enum": [
+            "nav",
+            "qa"
+          ],
+          "description": ""
+        },
+        {
+          "name": "sort",
+          "type": "\"relevance\" | \"created_at\" | \"modified_at\" | \"name\" | \"size\"",
+          "required": false,
+          "enum": [
+            "relevance",
+            "created_at",
+            "modified_at",
+            "name",
+            "size"
+          ],
+          "description": ""
+        },
+        {
+          "name": "sort_order",
+          "type": "\"asc\" | \"desc\"",
+          "required": false,
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "description": ""
+        },
+        {
+          "name": "top_k",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "result_format",
+          "type": "\"metadata_only\" | \"snippets\"",
+          "required": false,
+          "enum": [
+            "metadata_only",
+            "snippets"
+          ],
+          "description": ""
+        },
+        {
+          "name": "include_image_metadata",
+          "type": "Array<\"image_taken_at\" | \"image_location\">",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cursor",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "filters",
+          "type": "| { include_file_types?: string[] | null, exclude_file_types?: string[] | null, created_after?: string | null, created_before?: string | nul…",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "scope",
+          "type": "| { surfaces?: Array<\"conversation\" | \"library\">, file_refs?: | Array< { file_id: string, version_id?: string | null, } > | null , library_f…",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "files__read",
+      "canonical": "read_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "files",
+      "wire_flags": null,
+      "description": "Reads targeted sections or ranges of a known file and expands prior search or find results.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 14193,
+        "params_chars": 854,
+        "total_chars": 15696,
+        "est_tokens": 4131
+      },
+      "parameters": [
+        {
+          "name": "read",
+          "type": "Array< { ref_id: string, mode?: \"full\" | \"chunk_context\" | \"pages\" | \"image_file\", start_page?: integer | null, end_page?: integer | null, c…",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "files__find",
+      "canonical": "find_in_file",
+      "category": "workspace_code",
+      "subcategory": "search",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "files",
+      "wire_flags": null,
+      "description": "Searches a known conversation or library file for literal text or regular expression matches.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 6012,
+        "params_chars": 957,
+        "total_chars": 7253,
+        "est_tokens": 1909
+      },
+      "parameters": [
+        {
+          "name": "find",
+          "type": "Array< { ref_id: string pattern: string regex?: boolean, case_sensitive?: boolean, start_line?: integer, end_line?: integer | null, start_pa…",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "files__materialize",
+      "canonical": "materialize_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "files",
+      "wire_flags": null,
+      "description": "Stages selected chat attachments or stored library files inside the container workspace for code access.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 5998,
+        "params_chars": 981,
+        "total_chars": 7250,
+        "est_tokens": 1908
+      },
+      "parameters": [
+        {
+          "name": "items",
+          "type": "Array< { file_ref?: | { file_id: string, version_id?: string | null, } | null , file_id?: string | null, version_id?: string | null, version…",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "destination",
+          "type": "| { directory?: string | null, conflict_policy?: \"dedupe\" | \"overwrite\" | \"fail\", } | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "files__manage_library",
+      "canonical": "manage_file_library",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "files",
+      "wire_flags": null,
+      "description": "Performs upload, move, rename, delete, or folder creation operations in the persistent file library.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 9682,
+        "params_chars": 1619,
+        "total_chars": 11726,
+        "est_tokens": 3086
+      },
+      "parameters": [
+        {
+          "name": "operations",
+          "type": "Array< { operation: \"upload\" | \"move\" | \"rename\" | \"delete\" | \"create_folder\", container_path?: string | null, source_file_ref?: | { file_id…",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "files__share",
+      "canonical": "share_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "files",
+      "wire_flags": null,
+      "description": "Shares an owned or editable library file or folder with a verified user or workspace.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 2687,
+        "params_chars": 1438,
+        "total_chars": 4220,
+        "est_tokens": 1111
+      },
+      "parameters": [
+        {
+          "name": "role",
+          "type": "\"viewer\" | \"editor\"",
+          "required": false,
+          "enum": [
+            "viewer",
+            "editor"
+          ],
+          "description": ""
+        },
+        {
+          "name": "revoke",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "library_file_id",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "directory_id",
+          "type": "string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "recipient_email",
+          "type": "| string | null",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "share_with_workspace",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "skills__read",
+      "canonical": "read_skill",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "skills",
+      "wire_flags": null,
+      "description": "Reads full instructions or a supporting reference file for an available skill by its URI.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 988,
+        "params_chars": 269,
+        "total_chars": 1325,
+        "est_tokens": 349
+      },
+      "parameters": [
+        {
+          "name": "uri",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "skills__list",
+      "canonical": "list_skills",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "skills",
+      "wire_flags": null,
+      "description": "Lists available skills along with their URIs and short capability descriptions for the session.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 133,
+        "params_chars": 2,
+        "total_chars": 193,
+        "est_tokens": 51
+      },
+      "parameters": []
+    }
+  ]
+}

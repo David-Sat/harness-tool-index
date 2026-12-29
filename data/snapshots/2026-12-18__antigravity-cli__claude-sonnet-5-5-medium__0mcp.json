@@ -1,0 +1,881 @@
+{
+  "id": "2026-12-18__antigravity-cli__claude-sonnet-5-5-medium__0mcp",
+  "schema_version": "2.0",
+  "public_redacted": true,
+  "outcome": "complete",
+  "evidence_tier": "self_report",
+  "harness_id": "antigravity-cli",
+  "display_name": "Antigravity (CLI)",
+  "family": "google",
+  "surface": "cli",
+  "execution_host": "local",
+  "role": "coding",
+  "mode": "code",
+  "model_selected": "claude-sonnet-5-5-medium",
+  "harness_version": "1.5.32",
+  "capture_method": "cli_automated",
+  "environment": {
+    "mcp_servers": 0,
+    "connectors": 0,
+    "tool_search_setting": null,
+    "os": "darwin"
+  },
+  "experiment_tags": [
+    "baseline",
+    "model-diff"
+  ],
+  "captured_at": "2026-12-18",
+  "file_path": "data/snapshots/2026-12-18__antigravity-cli__claude-sonnet-5-5-medium__0mcp.json",
+  "reported": {
+    "harness_reported": "Antigravity CLI",
+    "model_reported": "Claude Sonnet 5.5 (Medium)",
+    "tool_count_reported": 15,
+    "refusal_reason": null,
+    "omissions_note": "Nested object schemas (items of array parameters) are not expanded as separate parameters; only top-level parameters are listed."
+  },
+  "retrieval": {
+    "pattern": "none",
+    "discovery_tools": [],
+    "deferred_namespaces": [],
+    "deferred_summary_count": 0,
+    "persistence_observed": "unknown",
+    "notes": "All tools are loaded eagerly with full schemas. No deferred tools are visible."
+  },
+  "usage": [
+    {
+      "turn": 1,
+      "model": "Claude Sonnet 5.5 (Medium)",
+      "input_tokens": 7949,
+      "cache_creation_input_tokens": null,
+      "cache_read_input_tokens": 8794,
+      "output_tokens": 9272,
+      "thinking_tokens": 0
+    }
+  ],
+  "tool_counts": {
+    "total": 15,
+    "eager": 15,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0
+  },
+  "chars": {
+    "eager": 22844,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 22844
+  },
+  "est_tokens": {
+    "eager": 6012,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 6012
+  },
+  "category_counts": {
+    "workspace_code": 4,
+    "web_browser": 1,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 8,
+    "integrations": 0,
+    "memory_interaction": 2,
+    "media_perception": 0,
+    "other": 0
+  },
+  "category_counts_eager": {
+    "workspace_code": 4,
+    "web_browser": 1,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 8,
+    "integrations": 0,
+    "memory_interaction": 2,
+    "media_perception": 0,
+    "other": 0
+  },
+  "snapshot_path": "snapshots/2026-12-18__antigravity-cli__claude-sonnet-5-5-medium__0mcp.json",
+  "tools": [
+    {
+      "name": "read_file",
+      "canonical": "read_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Reads text, image, document, spreadsheet, audio, or video files with bounded range options.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 100,
+        "params_chars": 641,
+        "total_chars": 792,
+        "est_tokens": 208
+      },
+      "parameters": [
+        {
+          "name": "ByteOffset",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "EndLine",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "StartLine",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "run_command",
+      "canonical": "run_shell_command",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Runs a shell command in the workspace with configurable wait time, background mode, and timeout.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 499,
+        "params_chars": 1765,
+        "total_chars": 2317,
+        "est_tokens": 610
+      },
+      "parameters": [
+        {
+          "name": "BypassSandbox",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "CommandLine",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "IsDaemon",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "NotificationTimeoutSeconds",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "WaitMsBeforeAsync",
+          "type": "integer",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "toolSummary",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "manage_task",
+      "canonical": "manage_background_tasks",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Lists, checks status, sends input to, or stops background tasks running in the current conversation.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 281,
+        "params_chars": 502,
+        "total_chars": 836,
+        "est_tokens": 220
+      },
+      "parameters": [
+        {
+          "name": "Action",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "list",
+            "kill",
+            "status",
+            "send_input"
+          ],
+          "description": ""
+        },
+        {
+          "name": "Input",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "TaskId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "update_steps",
+      "canonical": "update_steps",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Updates a live checklist displayed to the user showing planned and completed execution steps.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1700,
+        "params_chars": 150,
+        "total_chars": 1940,
+        "est_tokens": 511
+      },
+      "parameters": [
+        {
+          "name": "steps",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "send_message",
+      "canonical": "agent_message",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Sends a direct internal message to a parent, subagent, or peer agent outside the user channel.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 87,
+        "params_chars": 226,
+        "total_chars": 367,
+        "est_tokens": 97
+      },
+      "parameters": [
+        {
+          "name": "Message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Recipient",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "schedule",
+      "canonical": "schedule_task",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Creates a one-shot timer or recurring cron schedule that delivers a notification prompt when triggered.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 617,
+        "params_chars": 1527,
+        "total_chars": 2194,
+        "est_tokens": 577
+      },
+      "parameters": [
+        {
+          "name": "CronExpression",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "DurationSeconds",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "ExactTiming",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "IsDaemon",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "MaxIterations",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "TimerCondition",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "invoke_subagent",
+      "canonical": "spawn_subagent",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Launches a background subagent for delegated work that notifies the parent upon completion or blockage.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 365,
+        "params_chars": 1204,
+        "total_chars": 1630,
+        "est_tokens": 429
+      },
+      "parameters": [
+        {
+          "name": "Model",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "inherit",
+            "flash_lite",
+            "flash",
+            "pro"
+          ],
+          "description": ""
+        },
+        {
+          "name": "Prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Role",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "TypeName",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Workspace",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "define_subagent",
+      "canonical": "define_subagent",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Registers a reusable subagent definition with a custom system prompt, description, and capability flags.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 154,
+        "params_chars": 775,
+        "total_chars": 986,
+        "est_tokens": 259
+      },
+      "parameters": [
+        {
+          "name": "Description",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "EnableMCPTools",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "EnableSubagentTools",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "EnableWriteTools",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "SystemPrompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "manage_subagents",
+      "canonical": "manage_subagents",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Inspects or terminates direct subagents and reports their conversation identifiers and live states.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 232,
+        "params_chars": 351,
+        "total_chars": 641,
+        "est_tokens": 169
+      },
+      "parameters": [
+        {
+          "name": "Action",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "list",
+            "kill",
+            "kill_all"
+          ],
+          "description": ""
+        },
+        {
+          "name": "ConversationIds",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "write_file",
+      "canonical": "create_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Creates a new file or appends to an existing file, creating parent directories as needed.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 321,
+        "params_chars": 854,
+        "total_chars": 1227,
+        "est_tokens": 323
+      },
+      "parameters": [
+        {
+          "name": "Append",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "ArtifactMetadata",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Content",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Overwrite",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "edit_file",
+      "canonical": "edit_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Replaces targeted text snippets inside an existing file using exact match and replacement blocks.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 823,
+        "params_chars": 1142,
+        "total_chars": 2020,
+        "est_tokens": 532
+      },
+      "parameters": [
+        {
+          "name": "ArtifactMetadata",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Edits",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Replacement",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Target",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "search_web",
+      "canonical": "web_search",
+      "category": "web_browser",
+      "subcategory": "web_search",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Queries the web for current information and returns titles, URLs, and concise content snippets.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 108,
+        "params_chars": 209,
+        "total_chars": 369,
+        "est_tokens": 97
+      },
+      "parameters": [
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "run_workflow",
+      "canonical": "run_workflow",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Runs a Python orchestration script that coordinates multiple agents and tool calls across stages.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 626,
+        "params_chars": 1203,
+        "total_chars": 1883,
+        "est_tokens": 496
+      },
+      "parameters": [
+        {
+          "name": "Args",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Cwd",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "Script",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "ScriptPath",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "WaitMsBeforeAsync",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "swarm",
+      "canonical": "manage_swarm",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Manages a multi-agent swarm roster, including spawning workers, switching models, checking status, or stopping agents.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 2939,
+        "params_chars": 2319,
+        "total_chars": 5315,
+        "est_tokens": 1399
+      },
+      "parameters": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "status",
+            "models",
+            "add",
+            "model",
+            "kill",
+            "title"
+          ],
+          "description": ""
+        },
+        {
+          "name": "all",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "brief",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "fork",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "n",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "tasks",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "inherit",
+            "share",
+            "branch"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ask_question",
+      "canonical": "ask_user_question",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Prompts the user with one or more multiple-choice clarifying questions and waits for their selection.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 175,
+        "params_chars": 82,
+        "total_chars": 311,
+        "est_tokens": 82
+      },
+      "parameters": [
+        {
+          "name": "questions",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    }
+  ]
+}

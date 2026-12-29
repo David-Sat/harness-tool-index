@@ -1,0 +1,1110 @@
+{
+  "id": "2026-12-28__codex-cli__gpt-5.6-terra__2mcp__exec__v8-trace",
+  "schema_version": "2.0",
+  "public_redacted": true,
+  "outcome": "complete",
+  "evidence_tier": "wire_capture",
+  "harness_id": "codex-cli",
+  "display_name": "Codex (CLI)",
+  "family": "openai",
+  "surface": "cli",
+  "execution_host": "local",
+  "role": "coding",
+  "mode": "code",
+  "model_selected": "gpt-5.6-terra",
+  "harness_version": "codex-cli 0.180.0",
+  "capture_method": "wire_proxy",
+  "environment": {
+    "mcp_servers": 2,
+    "connectors": 0,
+    "tool_search_setting": "code_mode_only",
+    "os": "darwin"
+  },
+  "experiment_tags": [
+    "user-default",
+    "mcp-split",
+    "exec-mode",
+    "v8-introspection"
+  ],
+  "captured_at": "2026-12-28",
+  "file_path": "data/snapshots/2026-12-28__codex-cli__gpt-5.6-terra__2mcp__exec__v8-trace.json",
+  "reported": {
+    "harness_reported": "codex-cli",
+    "model_reported": "gpt-5.6-terra",
+    "tool_count_reported": 11,
+    "refusal_reason": null,
+    "omissions_note": "Developer/system prompt text omitted for privacy (29060 chars on wire); all 11 Turn-0 wire tool declarations preserved verbatim. 8 nested V8 tools are embedded inside functions.exec.description and not double-counted as separate eager entries. 32 deferred V8 ALL_TOOLS declarations captured verbatim from wire custom_tool_call_output."
+  },
+  "retrieval": {
+    "pattern": "code_mode_isolate",
+    "discovery_tools": [
+      "functions.exec"
+    ],
+    "deferred_namespaces": [
+      "codex_apps:codex_document_control",
+      "codex_apps:pets",
+      "codex_apps:plugin_management",
+      "codex_apps:safety_settings",
+      "goals",
+      "message_user",
+      "node_repl"
+    ],
+    "deferred_summary_count": 32,
+    "persistence_observed": "append_only",
+    "notes": "Wire Turn 0 delivered 11 eager top-level tools via additional_tools (8 nested tools embedded verbatim in functions.exec description: apply_patch, exec_command, list_mcp_resource_templates, list_mcp_resources, read_mcp_resource, view_image, write_stdin, web__run). V8 ALL_TOOLS runtime introspection exposed 40 nested tools total: 8 already embedded in functions.exec and 32 deferred tools (34,809 chars / ~9,160 est. tok) omitted from Turn-0 wire description. Wire additional_tools remained byte-identical across 2 turns."
+  },
+  "usage": [
+    {
+      "turn": 1,
+      "model": "gpt-5.6-terra",
+      "input_tokens": 13157,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 4864,
+      "output_tokens": 47,
+      "thinking_tokens": 14
+    },
+    {
+      "turn": 2,
+      "model": "gpt-5.6-terra",
+      "input_tokens": 24333,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13154,
+      "output_tokens": 5,
+      "thinking_tokens": 0
+    }
+  ],
+  "tool_counts": {
+    "total": 43,
+    "eager": 11,
+    "deferred_stub": 0,
+    "deferred_expanded": 32,
+    "proxy_discovered": 0
+  },
+  "chars": {
+    "eager": 30583,
+    "deferred_stub": 0,
+    "deferred_expanded": 34809,
+    "proxy_discovered": 0,
+    "total": 65391
+  },
+  "est_tokens": {
+    "eager": 8048,
+    "deferred_stub": 0,
+    "deferred_expanded": 9160,
+    "proxy_discovered": 0,
+    "total": 17208
+  },
+  "category_counts": {
+    "workspace_code": 7,
+    "web_browser": 0,
+    "domain_data": 0,
+    "ui_artifacts": 14,
+    "agents_scheduling": 10,
+    "integrations": 6,
+    "memory_interaction": 6,
+    "media_perception": 0,
+    "other": 0
+  },
+  "category_counts_eager": {
+    "workspace_code": 4,
+    "web_browser": 0,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 7,
+    "integrations": 0,
+    "memory_interaction": 0,
+    "media_perception": 0,
+    "other": 0
+  },
+  "snapshot_path": "snapshots/2026-12-28__codex-cli__gpt-5.6-terra__2mcp__exec__v8-trace.json",
+  "tools": [
+    {
+      "name": "functions.exec",
+      "canonical": "exec_js_orchestrator",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "functions",
+      "wire_flags": {
+        "type": "custom"
+      },
+      "description": "Evaluates JavaScript inside a fresh V8 isolate to programmatically compose and orchestrate tool calls.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 17392,
+        "params_chars": 116,
+        "total_chars": 18064,
+        "est_tokens": 4754
+      },
+      "parameters": [
+        {
+          "name": "source",
+          "type": "FREEFORM",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "functions.wait",
+      "canonical": "wait_exec_cell",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "functions",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Waits for a yielded JavaScript execution cell to produce new output or finish running.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 769,
+        "params_chars": 560,
+        "total_chars": 1393,
+        "est_tokens": 367
+      },
+      "parameters": [
+        {
+          "name": "cell_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "max_tokens",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "terminate",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "yield_time_ms",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "functions.list_agent_models",
+      "canonical": "list_agent_models",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "functions",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Lists models available for spawning agents along with supported reasoning efforts and default settings.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 145,
+        "params_chars": 2,
+        "total_chars": 216,
+        "est_tokens": 57
+      },
+      "parameters": []
+    },
+    {
+      "name": "collaboration.followup_task",
+      "canonical": "subagent_followup",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "collaboration",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Sends a follow-up task message to an existing non-root agent and triggers a turn if idle.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 232,
+        "params_chars": 280,
+        "total_chars": 581,
+        "est_tokens": 153
+      },
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "collaboration.interrupt_agent",
+      "canonical": "subagent_interrupt",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "collaboration",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Interrupts an agent's active turn if running and returns its previous execution status.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 136,
+        "params_chars": 144,
+        "total_chars": 351,
+        "est_tokens": 92
+      },
+      "parameters": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "collaboration.list_agents",
+      "canonical": "subagent_list",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "collaboration",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Lists live agents in the current thread tree, optionally filtered by a task-path prefix.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 88,
+        "params_chars": 165,
+        "total_chars": 320,
+        "est_tokens": 84
+      },
+      "parameters": [
+        {
+          "name": "path_prefix",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "collaboration.send_message",
+      "canonical": "subagent_message",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "collaboration",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Delivers a message directly to an existing agent without starting a new execution turn.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 105,
+        "params_chars": 264,
+        "total_chars": 437,
+        "est_tokens": 115
+      },
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "collaboration.spawn_agent",
+      "canonical": "subagent_spawn",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "collaboration",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Creates a child agent for a subtask with optional model, reasoning effort, and forked turn history.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1130,
+        "params_chars": 816,
+        "total_chars": 2028,
+        "est_tokens": 534
+      },
+      "parameters": [
+        {
+          "name": "fork_turns",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "reasoning_effort",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "task_name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "collaboration.wait_agent",
+      "canonical": "subagent_wait",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "collaboration",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Waits for a mailbox update, queued message, or final status notification from any live agent.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 383,
+        "params_chars": 152,
+        "total_chars": 601,
+        "est_tokens": 158
+      },
+      "parameters": [
+        {
+          "name": "timeout_ms",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__cua_repl.js",
+      "canonical": "os_computer_use",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "cua_repl",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Controls native desktop apps or browsers via persistent JavaScript UI inspection and interaction.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 5452,
+        "params_chars": 600,
+        "total_chars": 6223,
+        "est_tokens": 1638
+      },
+      "parameters": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timeout_ms",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__cua_repl.js_reset",
+      "canonical": "reset_computer_use_repl",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "cua_repl",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Resets the persistent desktop automation JavaScript session and clears all retained variable bindings.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 291,
+        "params_chars": 2,
+        "total_chars": 357,
+        "est_tokens": 94
+      },
+      "parameters": []
+    },
+    {
+      "name": "goals__create_goal",
+      "canonical": "create_goal",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "goals",
+      "wire_flags": null,
+      "description": "Creates a tracked execution goal when explicitly requested by user or system instructions.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 687,
+        "params_chars": 2,
+        "total_chars": 762,
+        "est_tokens": 201
+      },
+      "parameters": []
+    },
+    {
+      "name": "goals__get_goal",
+      "canonical": "get_goal",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "goals",
+      "wire_flags": null,
+      "description": "Returns the active thread goal along with its status, elapsed time, and token budget usage.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 258,
+        "params_chars": 2,
+        "total_chars": 324,
+        "est_tokens": 85
+      },
+      "parameters": []
+    },
+    {
+      "name": "goals__update_goal",
+      "canonical": "update_goal",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "goals",
+      "wire_flags": null,
+      "description": "Updates the current thread goal's state, including pausing it when explicitly instructed by the user.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 2102,
+        "params_chars": 2,
+        "total_chars": 2189,
+        "est_tokens": 576
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__codex_document_control_execute_document_command",
+      "canonical": "execute_document_command",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:codex_document_control",
+      "wire_flags": null,
+      "description": "Runs a supported surface-specific command against a connected document editing session.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 2135,
+        "params_chars": 2,
+        "total_chars": 2259,
+        "est_tokens": 594
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__codex_document_control_get_document_tool_schemas",
+      "canonical": "get_document_tool_schemas",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:codex_document_control",
+      "wire_flags": null,
+      "description": "Fetches exact parameter schemas for commands supported by a selected document editing session.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1675,
+        "params_chars": 2,
+        "total_chars": 1809,
+        "est_tokens": 476
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__codex_document_control_list_document_sessions",
+      "canonical": "list_document_sessions",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:codex_document_control",
+      "wire_flags": null,
+      "description": "Lists connected document editing sessions along with the surface-specific tools each supports.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1335,
+        "params_chars": 2,
+        "total_chars": 1459,
+        "est_tokens": 384
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__pets_adopt",
+      "canonical": "pets_adopt",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:pets",
+      "wire_flags": null,
+      "description": "Adopts a shared custom pet as a new owned copy using an opaque share identifier.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 521,
+        "params_chars": 2,
+        "total_chars": 599,
+        "est_tokens": 158
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__pets_create_pet",
+      "canonical": "pets_create_pet",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:pets",
+      "wire_flags": null,
+      "description": "Creates a custom pet from a completed sprite-sheet upload session with moderation checks.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 661,
+        "params_chars": 2,
+        "total_chars": 744,
+        "est_tokens": 196
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__pets_delete_pet",
+      "canonical": "pets_delete_pet",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:pets",
+      "wire_flags": null,
+      "description": "Removes a user-created pet together with its stored sprite asset after explicit confirmation.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 492,
+        "params_chars": 2,
+        "total_chars": 575,
+        "est_tokens": 151
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__pets_get_pet_download_link",
+      "canonical": "pets_get_pet_download_link",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:pets",
+      "wire_flags": null,
+      "description": "Returns a download URL for a built-in or owned custom pet's sprite sheet asset.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 448,
+        "params_chars": 2,
+        "total_chars": 542,
+        "est_tokens": 143
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__pets_list_pets",
+      "canonical": "pets_list_pets",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:pets",
+      "wire_flags": null,
+      "description": "Lists built-in and owned pet metadata plus the active pet ID with paginated results.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 568,
+        "params_chars": 2,
+        "total_chars": 650,
+        "est_tokens": 171
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__pets_prepare_pet_upload",
+      "canonical": "pets_prepare_pet_upload",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:pets",
+      "wire_flags": null,
+      "description": "Prepares a sprite-sheet upload session after validating the local PNG or WebP asset file.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 809,
+        "params_chars": 2,
+        "total_chars": 903,
+        "est_tokens": 238
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__pets_select_pet",
+      "canonical": "pets_select_pet",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:pets",
+      "wire_flags": null,
+      "description": "Activates a chosen default or custom pet by identifier, or switches off the active pet.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 440,
+        "params_chars": 2,
+        "total_chars": 523,
+        "est_tokens": 138
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__pets_share_pet",
+      "canonical": "pets_share_pet",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:pets",
+      "wire_flags": null,
+      "description": "Shares an owned custom pet with a confirmed audience via a public or enterprise link.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 612,
+        "params_chars": 2,
+        "total_chars": 694,
+        "est_tokens": 183
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__pets_unshare_pet",
+      "canonical": "pets_unshare_pet",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:pets",
+      "wire_flags": null,
+      "description": "Revokes sharing for an owned custom pet and invalidates its existing share link URL.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 494,
+        "params_chars": 2,
+        "total_chars": 578,
+        "est_tokens": 152
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__pets_update_pet",
+      "canonical": "pets_update_pet",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:pets",
+      "wire_flags": null,
+      "description": "Updates metadata or sprite assets on an owned custom pet while preserving omitted fields.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 781,
+        "params_chars": 2,
+        "total_chars": 868,
+        "est_tokens": 228
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__pets_validate_pet_spritesheet",
+      "canonical": "pets_validate_pet_spritesheet",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:pets",
+      "wire_flags": null,
+      "description": "Validates a local PNG or WebP sprite sheet file before creating or updating a custom pet.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 804,
+        "params_chars": 2,
+        "total_chars": 904,
+        "est_tokens": 238
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__plugin_management_get_app_permissions",
+      "canonical": "get_app_permissions",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:plugin_management",
+      "wire_flags": null,
+      "description": "Inspects default and override permissions plus granted OAuth scopes for a specified plugin.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1119,
+        "params_chars": 2,
+        "total_chars": 1227,
+        "est_tokens": 323
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__plugin_management_get_plugin_dependencies",
+      "canonical": "get_plugin_dependencies",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:plugin_management",
+      "wire_flags": null,
+      "description": "Resolves canonical public plugin dependencies declared inside a given plugin's application manifest.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1010,
+        "params_chars": 2,
+        "total_chars": 1122,
+        "est_tokens": 295
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__plugin_management_search_plugins",
+      "canonical": "search_plugins",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:plugin_management",
+      "wire_flags": null,
+      "description": "Searches the plugin directory for matching integrations and metadata relevant to a user query.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 799,
+        "params_chars": 2,
+        "total_chars": 904,
+        "est_tokens": 238
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__plugin_management_suggest_plugins",
+      "canonical": "suggest_plugins",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:plugin_management",
+      "wire_flags": null,
+      "description": "Displays an inline plugin installation prompt card in the conversation for recommended integrations.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 663,
+        "params_chars": 2,
+        "total_chars": 773,
+        "est_tokens": 203
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__plugin_management_uninstall_app",
+      "canonical": "uninstall_app",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:plugin_management",
+      "wire_flags": null,
+      "description": "Uninstalls or disconnects one or more explicitly approved plugins from the user's account.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1089,
+        "params_chars": 2,
+        "total_chars": 1193,
+        "est_tokens": 314
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__plugin_management_update_app_permissions",
+      "canonical": "update_app_permissions",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:plugin_management",
+      "wire_flags": null,
+      "description": "Updates global or plugin-specific permission settings for ChatGPT plugins with an optional reason.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3523,
+        "params_chars": 2,
+        "total_chars": 3675,
+        "est_tokens": 967
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__safety_settings_get_family_info",
+      "canonical": "get_family_safety",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:safety_settings",
+      "wire_flags": null,
+      "description": "Returns family group status and product information needed before checking parental control settings.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 954,
+        "params_chars": 2,
+        "total_chars": 1073,
+        "est_tokens": 282
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__safety_settings_get_parental_controls",
+      "canonical": "get_parental_controls",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:safety_settings",
+      "wire_flags": null,
+      "description": "Reads parental control settings for a specific family member identified by a prior family lookup.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1161,
+        "params_chars": 2,
+        "total_chars": 1283,
+        "est_tokens": 338
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__safety_settings_get_trusted_contact",
+      "canonical": "get_trusted_contacts",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:safety_settings",
+      "wire_flags": null,
+      "description": "Retrieves setup status, privacy details, and notification information for the user's trusted contact.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 782,
+        "params_chars": 2,
+        "total_chars": 893,
+        "est_tokens": 235
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__safety_settings_prepare_parental_control_update",
+      "canonical": "prepare_parental_control_update",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:safety_settings",
+      "wire_flags": null,
+      "description": "Validates a proposed parental-control change and produces an approval summary and operation ID.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1193,
+        "params_chars": 2,
+        "total_chars": 1319,
+        "est_tokens": 347
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__codex_apps__safety_settings_update_parental_control",
+      "canonical": "update_parental_control",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "codex_apps:safety_settings",
+      "wire_flags": null,
+      "description": "Applies a prepared parental-control modification after explicit approval of its confirmation summary.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1347,
+        "params_chars": 2,
+        "total_chars": 1471,
+        "est_tokens": 387
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__node_repl__js",
+      "canonical": "node_repl_js",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "node_repl",
+      "wire_flags": null,
+      "description": "Executes JavaScript with top-level await in a persistent Node.js REPL session.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1282,
+        "params_chars": 2,
+        "total_chars": 1360,
+        "est_tokens": 358
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__node_repl__js_add_node_module_dir",
+      "canonical": "node_repl_add_module_dir",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "node_repl",
+      "wire_flags": null,
+      "description": "Adds an absolute node_modules directory path so installed packages become available for imports.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 518,
+        "params_chars": 2,
+        "total_chars": 610,
+        "est_tokens": 161
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__node_repl__js_reset",
+      "canonical": "node_repl_reset",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "node_repl",
+      "wire_flags": null,
+      "description": "Clears all variable bindings and resets the persistent Node.js REPL session state.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 345,
+        "params_chars": 2,
+        "total_chars": 420,
+        "est_tokens": 111
+      },
+      "parameters": []
+    },
+    {
+      "name": "message_user__request_user_input",
+      "canonical": "ask_user_question",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "deferred_expanded",
+      "retrieved_via": "functions.exec",
+      "namespace": "message_user",
+      "wire_flags": null,
+      "description": "Prompts the user for up to three brief clarifying answers while operating in planning mode.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 965,
+        "params_chars": 2,
+        "total_chars": 1071,
+        "est_tokens": 282
+      },
+      "parameters": []
+    }
+  ]
+}

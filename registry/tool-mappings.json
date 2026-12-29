@@ -1,0 +1,3079 @@
+{
+  "mappings": {
+    "view_file": {
+      "category": "workspace_code",
+      "canonical": "read_file",
+      "subcategory": "file_ops"
+    },
+    "write_to_file": {
+      "category": "workspace_code",
+      "canonical": "create_file",
+      "subcategory": "file_ops"
+    },
+    "replace_file_content": {
+      "category": "workspace_code",
+      "canonical": "edit_file",
+      "subcategory": "file_ops"
+    },
+    "list_dir": {
+      "category": "workspace_code",
+      "canonical": "list_directory",
+      "subcategory": "file_ops"
+    },
+    "find_by_name": {
+      "category": "workspace_code",
+      "canonical": "find_files",
+      "subcategory": "search"
+    },
+    "grep_search": {
+      "category": "workspace_code",
+      "canonical": "search_code",
+      "subcategory": "search"
+    },
+    "run_command": {
+      "category": "workspace_code",
+      "canonical": "run_shell_command",
+      "subcategory": "execution"
+    },
+    "manage_task": {
+      "category": "agents_scheduling",
+      "canonical": "manage_background_tasks",
+      "subcategory": "scheduling"
+    },
+    "invoke_subagent": {
+      "category": "agents_scheduling",
+      "canonical": "spawn_subagent",
+      "subcategory": "orchestration"
+    },
+    "define_subagent": {
+      "category": "agents_scheduling",
+      "canonical": "define_subagent",
+      "subcategory": "orchestration"
+    },
+    "manage_subagents": {
+      "category": "agents_scheduling",
+      "canonical": "manage_subagents",
+      "subcategory": "orchestration"
+    },
+    "send_message": {
+      "category": "agents_scheduling",
+      "canonical": "agent_message",
+      "subcategory": "orchestration"
+    },
+    "schedule": {
+      "category": "agents_scheduling",
+      "canonical": "schedule_task",
+      "subcategory": "scheduling"
+    },
+    "search_web": {
+      "category": "web_browser",
+      "canonical": "web_search",
+      "subcategory": "web_search"
+    },
+    "read_url_content": {
+      "category": "web_browser",
+      "canonical": "fetch_url",
+      "subcategory": "web_fetch"
+    },
+    "generate_image": {
+      "category": "media_perception",
+      "canonical": "generate_image",
+      "subcategory": "generation"
+    },
+    "ask_question": {
+      "category": "memory_interaction",
+      "canonical": "ask_user_question",
+      "subcategory": "interaction"
+    },
+    "call_mcp_tool": {
+      "category": "integrations",
+      "canonical": "invoke_mcp",
+      "subcategory": "connectors"
+    },
+    "list_resources": {
+      "category": "integrations",
+      "canonical": "list_mcp_resources",
+      "subcategory": "connectors"
+    },
+    "read_resource": {
+      "category": "integrations",
+      "canonical": "read_mcp_resource",
+      "subcategory": "connectors"
+    },
+    "View": {
+      "category": "workspace_code",
+      "canonical": "read_file",
+      "subcategory": "file_ops"
+    },
+    "Edit": {
+      "category": "workspace_code",
+      "canonical": "edit_file",
+      "subcategory": "file_ops"
+    },
+    "Write": {
+      "category": "workspace_code",
+      "canonical": "create_file",
+      "subcategory": "file_ops"
+    },
+    "Read": {
+      "category": "workspace_code",
+      "canonical": "read_file",
+      "subcategory": "file_ops"
+    },
+    "Glob": {
+      "category": "workspace_code",
+      "canonical": "find_files",
+      "subcategory": "search"
+    },
+    "Grep": {
+      "category": "workspace_code",
+      "canonical": "search_code",
+      "subcategory": "search"
+    },
+    "Bash": {
+      "category": "workspace_code",
+      "canonical": "run_shell_command",
+      "subcategory": "execution"
+    },
+    "Agent": {
+      "category": "agents_scheduling",
+      "canonical": "spawn_subagent",
+      "subcategory": "orchestration"
+    },
+    "SendMessage": {
+      "category": "agents_scheduling",
+      "canonical": "agent_message",
+      "subcategory": "orchestration"
+    },
+    "NotebookEdit": {
+      "category": "workspace_code",
+      "canonical": "edit_notebook",
+      "subcategory": "file_ops"
+    },
+    "AskUserQuestion": {
+      "category": "memory_interaction",
+      "canonical": "ask_user_question",
+      "subcategory": "interaction"
+    },
+    "EnterPlanMode": {
+      "category": "agents_scheduling",
+      "canonical": "enter_plan_mode",
+      "subcategory": "orchestration"
+    },
+    "ExitPlanMode": {
+      "category": "agents_scheduling",
+      "canonical": "exit_plan_mode",
+      "subcategory": "orchestration"
+    },
+    "EnterWorktree": {
+      "category": "workspace_code",
+      "canonical": "enter_git_worktree",
+      "subcategory": "execution"
+    },
+    "ExitWorktree": {
+      "category": "workspace_code",
+      "canonical": "exit_git_worktree",
+      "subcategory": "execution"
+    },
+    "CronCreate": {
+      "category": "agents_scheduling",
+      "canonical": "create_cron_task",
+      "subcategory": "scheduling"
+    },
+    "CronDelete": {
+      "category": "agents_scheduling",
+      "canonical": "delete_cron_task",
+      "subcategory": "scheduling"
+    },
+    "CronList": {
+      "category": "agents_scheduling",
+      "canonical": "list_cron_tasks",
+      "subcategory": "scheduling"
+    },
+    "ScheduleWakeup": {
+      "category": "agents_scheduling",
+      "canonical": "schedule_wakeup",
+      "subcategory": "scheduling"
+    },
+    "ReportFindings": {
+      "category": "memory_interaction",
+      "canonical": "report_findings",
+      "subcategory": "interaction"
+    },
+    "Skill": {
+      "category": "agents_scheduling",
+      "canonical": "invoke_skill",
+      "subcategory": "orchestration"
+    },
+    "TaskOutput": {
+      "category": "agents_scheduling",
+      "canonical": "task_output",
+      "subcategory": "scheduling"
+    },
+    "TaskStop": {
+      "category": "agents_scheduling",
+      "canonical": "task_stop",
+      "subcategory": "scheduling"
+    },
+    "WebFetch": {
+      "category": "web_browser",
+      "canonical": "fetch_url",
+      "subcategory": "web_fetch"
+    },
+    "Workflow": {
+      "category": "agents_scheduling",
+      "canonical": "workflow_execution",
+      "subcategory": "orchestration"
+    },
+    "web.run": {
+      "category": "web_browser",
+      "canonical": "web_search",
+      "subcategory": "browser_automation"
+    },
+    "python.exec": {
+      "category": "workspace_code",
+      "canonical": "run_python_internal",
+      "subcategory": "execution"
+    },
+    "python_user_visible.exec": {
+      "category": "workspace_code",
+      "canonical": "run_python_visible",
+      "subcategory": "execution"
+    },
+    "container.exec": {
+      "category": "workspace_code",
+      "canonical": "run_container_shell",
+      "subcategory": "execution"
+    },
+    "container.feed_chars": {
+      "category": "workspace_code",
+      "canonical": "feed_stdin",
+      "subcategory": "execution"
+    },
+    "container.open_image": {
+      "category": "media_perception",
+      "canonical": "view_container_image",
+      "subcategory": "perception"
+    },
+    "container.download": {
+      "category": "workspace_code",
+      "canonical": "download_file",
+      "subcategory": "file_ops"
+    },
+    "api_tool.list_resources": {
+      "category": "integrations",
+      "canonical": "list_resources",
+      "subcategory": "connectors"
+    },
+    "api_tool.read_resource": {
+      "category": "integrations",
+      "canonical": "read_resource",
+      "subcategory": "connectors"
+    },
+    "api_tool.find_in_resource": {
+      "category": "workspace_code",
+      "canonical": "search_resource",
+      "subcategory": "search"
+    },
+    "api_tool.suggest_installs": {
+      "category": "integrations",
+      "canonical": "suggest_plugins",
+      "subcategory": "plugins"
+    },
+    "api_tool.search_plugins": {
+      "category": "integrations",
+      "canonical": "search_plugins",
+      "subcategory": "plugins"
+    },
+    "image_gen.text2im": {
+      "category": "media_perception",
+      "canonical": "generate_image",
+      "subcategory": "generation"
+    },
+    "user_settings.get_user_settings": {
+      "category": "memory_interaction",
+      "canonical": "get_settings",
+      "subcategory": "interaction"
+    },
+    "user_settings.set_setting": {
+      "category": "memory_interaction",
+      "canonical": "set_setting",
+      "subcategory": "interaction"
+    },
+    "safety_settings.get_family_info": {
+      "category": "memory_interaction",
+      "canonical": "get_family_safety",
+      "subcategory": "interaction"
+    },
+    "safety_settings.get_parental_controls": {
+      "category": "memory_interaction",
+      "canonical": "get_parental_controls",
+      "subcategory": "interaction"
+    },
+    "safety_settings.get_trusted_contact": {
+      "category": "memory_interaction",
+      "canonical": "get_trusted_contacts",
+      "subcategory": "interaction"
+    },
+    "safety_settings.update_parental_control": {
+      "category": "memory_interaction",
+      "canonical": "update_parental_control",
+      "subcategory": "interaction"
+    },
+    "google:search": {
+      "category": "web_browser",
+      "canonical": "web_search",
+      "subcategory": "web_search"
+    },
+    "google": {
+      "category": "web_browser",
+      "canonical": "web_search",
+      "subcategory": "web_search"
+    },
+    "retriever:expand_tools": {
+      "category": "integrations",
+      "canonical": "dynamic_tool_retrieval",
+      "subcategory": "plugins"
+    },
+    "retriever:expand_skills": {
+      "category": "integrations",
+      "canonical": "dynamic_skill_retrieval",
+      "subcategory": "plugins"
+    },
+    "skills:get_skill_resources": {
+      "category": "integrations",
+      "canonical": "get_skill_resources",
+      "subcategory": "plugins"
+    },
+    "image_agent:fetch_images": {
+      "category": "media_perception",
+      "canonical": "fetch_images",
+      "subcategory": "perception"
+    },
+    "functions.wait": {
+      "category": "workspace_code",
+      "canonical": "wait_exec_cell",
+      "subcategory": "execution"
+    },
+    "functions.exec": {
+      "category": "workspace_code",
+      "canonical": "exec_js_orchestrator",
+      "subcategory": "execution"
+    },
+    "collaboration.followup_task": {
+      "category": "agents_scheduling",
+      "canonical": "subagent_followup",
+      "subcategory": "orchestration"
+    },
+    "collaboration.interrupt_agent": {
+      "category": "agents_scheduling",
+      "canonical": "subagent_interrupt",
+      "subcategory": "orchestration"
+    },
+    "collaboration.list_agents": {
+      "category": "agents_scheduling",
+      "canonical": "subagent_list",
+      "subcategory": "orchestration"
+    },
+    "collaboration.send_message": {
+      "category": "agents_scheduling",
+      "canonical": "subagent_message",
+      "subcategory": "orchestration"
+    },
+    "collaboration.spawn_agent": {
+      "category": "agents_scheduling",
+      "canonical": "subagent_spawn",
+      "subcategory": "orchestration"
+    },
+    "collaboration.wait_agent": {
+      "category": "agents_scheduling",
+      "canonical": "subagent_wait",
+      "subcategory": "orchestration"
+    },
+    "user_info.get_user_info": {
+      "category": "memory_interaction",
+      "canonical": "get_user_info",
+      "subcategory": "memory"
+    },
+    "summary_reader.read": {
+      "category": "memory_interaction",
+      "canonical": "read_memory_summary",
+      "subcategory": "memory"
+    },
+    "bio.update": {
+      "category": "memory_interaction",
+      "canonical": "update_user_bio",
+      "subcategory": "memory"
+    },
+    "api_tool.Automations": {
+      "category": "agents_scheduling",
+      "canonical": "manage_automations",
+      "subcategory": "scheduling"
+    },
+    "api_tool.Plugin_Management": {
+      "category": "integrations",
+      "canonical": "manage_plugins",
+      "subcategory": "plugins"
+    },
+    "api_tool.files": {
+      "category": "workspace_code",
+      "canonical": "manage_files",
+      "subcategory": "file_ops"
+    },
+    "personal_context.search": {
+      "category": "memory_interaction",
+      "canonical": "search_personal_context",
+      "subcategory": "memory"
+    },
+    "functions.browser_exec": {
+      "category": "web_browser",
+      "canonical": "browser_action",
+      "subcategory": "browser_automation"
+    },
+    "functions.clarify": {
+      "category": "memory_interaction",
+      "canonical": "ask_user_question",
+      "subcategory": "interaction"
+    },
+    "functions.computer_use": {
+      "category": "workspace_code",
+      "canonical": "os_computer_use",
+      "subcategory": "execution"
+    },
+    "functions.cronjob": {
+      "category": "agents_scheduling",
+      "canonical": "manage_cron_task",
+      "subcategory": "scheduling"
+    },
+    "functions.delegate_task": {
+      "category": "agents_scheduling",
+      "canonical": "spawn_subagent",
+      "subcategory": "orchestration"
+    },
+    "functions.execute_code": {
+      "category": "workspace_code",
+      "canonical": "run_python_code",
+      "subcategory": "execution"
+    },
+    "functions.memory": {
+      "category": "memory_interaction",
+      "canonical": "manage_memory",
+      "subcategory": "memory"
+    },
+    "functions.patch": {
+      "category": "workspace_code",
+      "canonical": "edit_file",
+      "subcategory": "file_ops"
+    },
+    "functions.process": {
+      "category": "agents_scheduling",
+      "canonical": "manage_background_tasks",
+      "subcategory": "scheduling"
+    },
+    "functions.read_file": {
+      "category": "workspace_code",
+      "canonical": "read_file",
+      "subcategory": "file_ops"
+    },
+    "functions.search_files": {
+      "category": "workspace_code",
+      "canonical": "search_code",
+      "subcategory": "search"
+    },
+    "functions.session_search": {
+      "category": "memory_interaction",
+      "canonical": "search_sessions",
+      "subcategory": "memory"
+    },
+    "functions.skill_manage": {
+      "category": "integrations",
+      "canonical": "manage_skills",
+      "subcategory": "plugins"
+    },
+    "functions.skill_view": {
+      "category": "integrations",
+      "canonical": "view_skill",
+      "subcategory": "plugins"
+    },
+    "functions.skills_list": {
+      "category": "integrations",
+      "canonical": "list_skills",
+      "subcategory": "plugins"
+    },
+    "functions.terminal": {
+      "category": "workspace_code",
+      "canonical": "run_shell_command",
+      "subcategory": "execution"
+    },
+    "functions.text_to_speech": {
+      "category": "media_perception",
+      "canonical": "text_to_speech",
+      "subcategory": "generation"
+    },
+    "functions.todo": {
+      "category": "agents_scheduling",
+      "canonical": "manage_todo",
+      "subcategory": "orchestration"
+    },
+    "functions.vision_analyze": {
+      "category": "media_perception",
+      "canonical": "analyze_image",
+      "subcategory": "perception"
+    },
+    "functions.web_extract": {
+      "category": "web_browser",
+      "canonical": "fetch_url",
+      "subcategory": "web_fetch"
+    },
+    "functions.web_search": {
+      "category": "web_browser",
+      "canonical": "web_search",
+      "subcategory": "web_search"
+    },
+    "functions.write_file": {
+      "category": "workspace_code",
+      "canonical": "create_file",
+      "subcategory": "file_ops"
+    },
+    "functions.tool_search": {
+      "category": "integrations",
+      "canonical": "search_deferred_tools",
+      "subcategory": "connectors"
+    },
+    "functions.tool_describe": {
+      "category": "integrations",
+      "canonical": "describe_deferred_tools",
+      "subcategory": "connectors"
+    },
+    "functions.tool_call": {
+      "category": "integrations",
+      "canonical": "call_deferred_tool",
+      "subcategory": "connectors"
+    },
+    "multi_tool_use.parallel": {
+      "category": "agents_scheduling",
+      "canonical": "parallel_tool_execution",
+      "subcategory": "orchestration"
+    },
+    "discord": {
+      "category": "integrations",
+      "canonical": "discord_integration",
+      "subcategory": "connectors"
+    },
+    "video_analyze": {
+      "category": "media_perception",
+      "canonical": "analyze_video",
+      "subcategory": "perception"
+    },
+    "open_page": {
+      "category": "web_browser",
+      "canonical": "fetch_url",
+      "subcategory": "web_fetch"
+    },
+    "open_page_with_find": {
+      "category": "web_browser",
+      "canonical": "search_page",
+      "subcategory": "web_fetch"
+    },
+    "view_image": {
+      "category": "media_perception",
+      "canonical": "analyze_image",
+      "subcategory": "perception"
+    },
+    "web_search": {
+      "category": "web_browser",
+      "canonical": "web_search",
+      "subcategory": "web_search"
+    },
+    "x_keyword_search": {
+      "category": "web_browser",
+      "canonical": "search_x_keyword",
+      "subcategory": "web_search"
+    },
+    "x_semantic_search": {
+      "category": "web_browser",
+      "canonical": "search_x_semantic",
+      "subcategory": "web_search"
+    },
+    "x_user_search": {
+      "category": "web_browser",
+      "canonical": "search_x_user",
+      "subcategory": "web_search"
+    },
+    "x_thread_fetch": {
+      "category": "web_browser",
+      "canonical": "fetch_x_thread",
+      "subcategory": "web_fetch"
+    },
+    "view_x_video": {
+      "category": "media_perception",
+      "canonical": "analyze_video",
+      "subcategory": "perception"
+    },
+    "search_connected_tools": {
+      "category": "integrations",
+      "canonical": "search_plugins",
+      "subcategory": "connectors"
+    },
+    "call_connected_tool": {
+      "category": "integrations",
+      "canonical": "invoke_mcp",
+      "subcategory": "connectors"
+    },
+    "list_available_connectors": {
+      "category": "integrations",
+      "canonical": "list_plugins",
+      "subcategory": "connectors"
+    },
+    "read_file": {
+      "category": "workspace_code",
+      "canonical": "read_file",
+      "subcategory": "file_ops"
+    },
+    "edit_file": {
+      "category": "workspace_code",
+      "canonical": "edit_file",
+      "subcategory": "file_ops"
+    },
+    "write_file": {
+      "category": "workspace_code",
+      "canonical": "create_file",
+      "subcategory": "file_ops"
+    },
+    "bash": {
+      "category": "workspace_code",
+      "canonical": "run_shell_command",
+      "subcategory": "execution"
+    },
+    "browser_tab": {
+      "category": "web_browser",
+      "canonical": "browser_action",
+      "subcategory": "browser_automation"
+    },
+    "browser_network_details": {
+      "category": "web_browser",
+      "canonical": "browser_network_details",
+      "subcategory": "browser_automation"
+    },
+    "request_connector_auth": {
+      "category": "memory_interaction",
+      "canonical": "request_auth",
+      "subcategory": "interaction"
+    },
+    "ask_user_input_v0": {
+      "category": "memory_interaction",
+      "canonical": "ask_user_question",
+      "subcategory": "interaction"
+    },
+    "bash_tool": {
+      "category": "workspace_code",
+      "canonical": "run_shell_command",
+      "subcategory": "execution"
+    },
+    "chart_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_chart",
+      "subcategory": "ui_widgets"
+    },
+    "comparison_card_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_comparison_card",
+      "subcategory": "ui_widgets"
+    },
+    "create_file": {
+      "category": "workspace_code",
+      "canonical": "create_file",
+      "subcategory": "file_ops"
+    },
+    "end_conversation": {
+      "category": "memory_interaction",
+      "canonical": "end_conversation",
+      "subcategory": "interaction"
+    },
+    "featured_card_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_featured_card",
+      "subcategory": "ui_widgets"
+    },
+    "fetch_sports_data": {
+      "category": "domain_data",
+      "canonical": "fetch_sports_data",
+      "subcategory": "live_data"
+    },
+    "image_search": {
+      "category": "web_browser",
+      "canonical": "image_search",
+      "subcategory": "web_search"
+    },
+    "itinerary_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_itinerary",
+      "subcategory": "ui_widgets"
+    },
+    "link_preview_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_link_preview",
+      "subcategory": "ui_widgets"
+    },
+    "message_compose_v1": {
+      "category": "ui_artifacts",
+      "canonical": "compose_message",
+      "subcategory": "ui_widgets"
+    },
+    "options_card_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_options_card",
+      "subcategory": "ui_widgets"
+    },
+    "places_list_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_places_list",
+      "subcategory": "ui_widgets"
+    },
+    "places_map_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_places_map",
+      "subcategory": "ui_widgets"
+    },
+    "places_search": {
+      "category": "domain_data",
+      "canonical": "search_places",
+      "subcategory": "live_data"
+    },
+    "present_files": {
+      "category": "workspace_code",
+      "canonical": "present_files",
+      "subcategory": "file_ops"
+    },
+    "product_carousel_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_product_carousel",
+      "subcategory": "ui_widgets"
+    },
+    "quiz_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_quiz",
+      "subcategory": "ui_widgets"
+    },
+    "recipe_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_recipe",
+      "subcategory": "ui_widgets"
+    },
+    "recommend_claude_apps": {
+      "category": "integrations",
+      "canonical": "recommend_apps",
+      "subcategory": "plugins"
+    },
+    "search_mcp_registry": {
+      "category": "integrations",
+      "canonical": "search_mcp_registry",
+      "subcategory": "connectors"
+    },
+    "search_plugins": {
+      "category": "integrations",
+      "canonical": "search_plugins",
+      "subcategory": "plugins"
+    },
+    "search_skills": {
+      "category": "integrations",
+      "canonical": "search_skills",
+      "subcategory": "plugins"
+    },
+    "step_card_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_step_card",
+      "subcategory": "ui_widgets"
+    },
+    "str_replace": {
+      "category": "workspace_code",
+      "canonical": "edit_file",
+      "subcategory": "file_ops"
+    },
+    "suggest_connectors": {
+      "category": "integrations",
+      "canonical": "suggest_connectors",
+      "subcategory": "connectors"
+    },
+    "suggest_plugin_install": {
+      "category": "integrations",
+      "canonical": "suggest_plugins",
+      "subcategory": "plugins"
+    },
+    "suggest_skills": {
+      "category": "integrations",
+      "canonical": "suggest_skills",
+      "subcategory": "plugins"
+    },
+    "translation_display_v0": {
+      "category": "ui_artifacts",
+      "canonical": "render_translation_card",
+      "subcategory": "ui_widgets"
+    },
+    "view": {
+      "category": "workspace_code",
+      "canonical": "read_file",
+      "subcategory": "file_ops"
+    },
+    "weather_fetch": {
+      "category": "domain_data",
+      "canonical": "fetch_weather",
+      "subcategory": "live_data"
+    },
+    "web_fetch": {
+      "category": "web_browser",
+      "canonical": "fetch_url",
+      "subcategory": "web_fetch"
+    },
+    "visualize:read_me": {
+      "category": "ui_artifacts",
+      "canonical": "read_visualizer_spec",
+      "subcategory": "ui_widgets"
+    },
+    "visualize:show_widget": {
+      "category": "ui_artifacts",
+      "canonical": "render_visual_widget",
+      "subcategory": "ui_widgets"
+    },
+    "search_marketplace": {
+      "category": "integrations",
+      "canonical": "search_plugins",
+      "subcategory": "plugins"
+    },
+    "list_plugin_accounts": {
+      "category": "integrations",
+      "canonical": "list_plugin_accounts",
+      "subcategory": "plugins"
+    },
+    "DesignSync": {
+      "category": "integrations",
+      "canonical": "sync_design_system",
+      "subcategory": "connectors"
+    },
+    "Monitor": {
+      "category": "agents_scheduling",
+      "canonical": "monitor_background_stream",
+      "subcategory": "scheduling"
+    },
+    "PushNotification": {
+      "category": "memory_interaction",
+      "canonical": "send_push_notification",
+      "subcategory": "interaction"
+    },
+    "WebSearch": {
+      "category": "web_browser",
+      "canonical": "web_search",
+      "subcategory": "web_search"
+    },
+    "functions.request_user_input": {
+      "category": "memory_interaction",
+      "canonical": "ask_user_question",
+      "subcategory": "interaction"
+    },
+    "functions.request_user_input_async": {
+      "category": "memory_interaction",
+      "canonical": "ask_user_question_async",
+      "subcategory": "interaction"
+    },
+    "functions.apply_patch": {
+      "category": "workspace_code",
+      "canonical": "edit_file",
+      "subcategory": "file_ops"
+    },
+    "functions.create_goal": {
+      "category": "agents_scheduling",
+      "canonical": "create_goal",
+      "subcategory": "orchestration"
+    },
+    "functions.get_goal": {
+      "category": "agents_scheduling",
+      "canonical": "get_goal",
+      "subcategory": "orchestration"
+    },
+    "functions.update_goal": {
+      "category": "agents_scheduling",
+      "canonical": "update_goal",
+      "subcategory": "orchestration"
+    },
+    "functions.exec_command": {
+      "category": "workspace_code",
+      "canonical": "run_shell_command",
+      "subcategory": "execution"
+    },
+    "functions.write_stdin": {
+      "category": "workspace_code",
+      "canonical": "feed_stdin",
+      "subcategory": "execution"
+    },
+    "functions.view_image": {
+      "category": "media_perception",
+      "canonical": "analyze_image",
+      "subcategory": "perception"
+    },
+    "functions.list_mcp_resource_templates": {
+      "category": "integrations",
+      "canonical": "list_mcp_resource_templates",
+      "subcategory": "connectors"
+    },
+    "functions.list_mcp_resources": {
+      "category": "integrations",
+      "canonical": "list_mcp_resources",
+      "subcategory": "connectors"
+    },
+    "functions.read_mcp_resource": {
+      "category": "integrations",
+      "canonical": "read_mcp_resource",
+      "subcategory": "connectors"
+    },
+    "functions.request_plugin_install": {
+      "category": "integrations",
+      "canonical": "suggest_plugins",
+      "subcategory": "plugins"
+    },
+    "clock.sleep": {
+      "category": "agents_scheduling",
+      "canonical": "schedule_wakeup",
+      "subcategory": "scheduling"
+    },
+    "clock.clock__curr_time": {
+      "category": "agents_scheduling",
+      "canonical": "get_current_time",
+      "subcategory": "scheduling"
+    },
+    "mcp__cua_repl.js": {
+      "category": "workspace_code",
+      "canonical": "os_computer_use",
+      "subcategory": "execution"
+    },
+    "mcp__cua_repl.js_reset": {
+      "category": "workspace_code",
+      "canonical": "reset_computer_use_repl",
+      "subcategory": "execution"
+    },
+    "local.handoff": {
+      "category": "agents_scheduling",
+      "canonical": "handoff_context",
+      "subcategory": "orchestration"
+    },
+    "ListAgents": {
+      "category": "agents_scheduling",
+      "canonical": "list_agents",
+      "subcategory": "orchestration"
+    },
+    "swarm": {
+      "category": "agents_scheduling",
+      "canonical": "manage_swarm",
+      "subcategory": "orchestration"
+    },
+    "TaskCreate": {
+      "category": "agents_scheduling",
+      "canonical": "create_task",
+      "subcategory": "orchestration"
+    },
+    "TaskGet": {
+      "category": "agents_scheduling",
+      "canonical": "get_task",
+      "subcategory": "orchestration"
+    },
+    "TaskList": {
+      "category": "agents_scheduling",
+      "canonical": "list_tasks",
+      "subcategory": "orchestration"
+    },
+    "TaskUpdate": {
+      "category": "agents_scheduling",
+      "canonical": "update_task",
+      "subcategory": "orchestration"
+    },
+    "web.web__run": {
+      "category": "web_browser",
+      "canonical": "web_search",
+      "subcategory": "browser_automation"
+    },
+    "tools.apply_patch": {
+      "category": "workspace_code",
+      "canonical": "edit_file",
+      "subcategory": "file_ops"
+    },
+    "tools.create_goal": {
+      "category": "agents_scheduling",
+      "canonical": "create_goal",
+      "subcategory": "orchestration"
+    },
+    "tools.exec_command": {
+      "category": "workspace_code",
+      "canonical": "run_shell_command",
+      "subcategory": "execution"
+    },
+    "tools.get_goal": {
+      "category": "agents_scheduling",
+      "canonical": "get_goal",
+      "subcategory": "orchestration"
+    },
+    "tools.list_mcp_resource_templates": {
+      "category": "integrations",
+      "canonical": "list_mcp_resource_templates",
+      "subcategory": "connectors"
+    },
+    "tools.list_mcp_resources": {
+      "category": "integrations",
+      "canonical": "list_mcp_resources",
+      "subcategory": "connectors"
+    },
+    "tools.read_mcp_resource": {
+      "category": "integrations",
+      "canonical": "read_mcp_resource",
+      "subcategory": "connectors"
+    },
+    "tools.update_goal": {
+      "category": "agents_scheduling",
+      "canonical": "update_goal",
+      "subcategory": "orchestration"
+    },
+    "tools.view_image": {
+      "category": "media_perception",
+      "canonical": "analyze_image",
+      "subcategory": "perception"
+    },
+    "tools.write_stdin": {
+      "category": "workspace_code",
+      "canonical": "feed_stdin",
+      "subcategory": "execution"
+    },
+    "mcp__Claude_Browser__preview_click": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_click"
+    },
+    "mcp__Claude_Browser__preview_console_logs": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_console_logs"
+    },
+    "mcp__Claude_Browser__preview_eval": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_eval"
+    },
+    "mcp__Claude_Browser__preview_fill": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_fill"
+    },
+    "mcp__Claude_Browser__preview_inspect": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_inspect"
+    },
+    "mcp__Claude_Browser__preview_list": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_list"
+    },
+    "mcp__Claude_Browser__preview_logs": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_logs"
+    },
+    "mcp__Claude_Browser__preview_network": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_network"
+    },
+    "mcp__Claude_Browser__preview_resize": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_resize"
+    },
+    "mcp__Claude_Browser__preview_screenshot": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_screenshot"
+    },
+    "mcp__Claude_Browser__preview_snapshot": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_snapshot"
+    },
+    "mcp__Claude_Browser__preview_start": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_start"
+    },
+    "mcp__Claude_Browser__preview_stop": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "preview_stop"
+    },
+    "mcp__Web_search__Tavily___web_search": {
+      "category": "web_browser",
+      "subcategory": "web_search",
+      "canonical": "tavily_web_search"
+    },
+    "mcp__workspace__web_fetch": {
+      "category": "web_browser",
+      "subcategory": "web_fetch",
+      "canonical": "web_fetch"
+    },
+    "mcp__ccd_directory__change_directory": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "change_directory"
+    },
+    "mcp__ccd_directory__request_directory": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "request_directory"
+    },
+    "mcp__ccd_host__clean_up_worktrees": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "clean_up_worktrees"
+    },
+    "mcp__ccd_host__discard_kept_worktree": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "discard_kept_worktree"
+    },
+    "mcp__ccd_host__get_storage_usage": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "get_storage_usage"
+    },
+    "mcp__ccd_host__open_in_editor": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "open_in_editor"
+    },
+    "mcp__ccd_host__request_keep_awake": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "request_keep_awake"
+    },
+    "mcp__ccd_host__reveal_path": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "reveal_path"
+    },
+    "mcp__ccd_host__sync_with_base_branch": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "sync_with_base_branch"
+    },
+    "mcp__cowork__allow_cowork_file_delete": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "allow_cowork_file_delete"
+    },
+    "mcp__cowork__create_artifact": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "create_artifact"
+    },
+    "mcp__cowork__list_artifacts": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "list_artifacts"
+    },
+    "mcp__cowork__present_files": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "present_files"
+    },
+    "mcp__cowork__request_cowork_directory": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "request_cowork_directory"
+    },
+    "mcp__cowork__update_artifact": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "update_artifact"
+    },
+    "mcp__terminal__list_terminal_tabs": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "list_terminal_tabs"
+    },
+    "mcp__terminal__open_terminal_tab": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "open_terminal_tab"
+    },
+    "mcp__terminal__read_terminal": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "read_terminal"
+    },
+    "mcp__terminal__run_in_terminal": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "run_in_terminal"
+    },
+    "mcp__terminal__stop_terminal_tab": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "stop_terminal_tab"
+    },
+    "mcp__workspace__bash": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "bash"
+    },
+    "mcp__ccd_pr__bind_pr": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "bind_pr"
+    },
+    "mcp__ccd_pr__get_status": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "pr_get_status"
+    },
+    "mcp__ccd_pr__set_auto_merge": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "pr_set_auto_merge"
+    },
+    "mcp__ccd_pr__set_monitor": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "pr_set_monitor"
+    },
+    "mcp__ccd_pr__unbind_pr": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "unbind_pr"
+    },
+    "mcp__cowork__save_skill": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "save_skill"
+    },
+    "mcp__plugins__list_plugins": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "list_plugins"
+    },
+    "mcp__plugins__search_connectors": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "search_connectors"
+    },
+    "mcp__plugins__search_plugins": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "search_plugins"
+    },
+    "mcp__plugins__suggest_plugin_install": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "suggest_plugin_install"
+    },
+    "mcp__skills__list_skills": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "list_skills"
+    },
+    "mcp__skills__suggest_skills": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "suggest_skills"
+    },
+    "mcp__ccd_session__dismiss_task": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "dismiss_task"
+    },
+    "mcp__ccd_session__hand_off_to_session": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "hand_off_to_session"
+    },
+    "mcp__ccd_session__list_start_targets": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "list_start_targets"
+    },
+    "mcp__ccd_session__mark_chapter": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "mark_chapter"
+    },
+    "mcp__ccd_session__spawn_task": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "spawn_task"
+    },
+    "mcp__ccd_session__start_session": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "start_session"
+    },
+    "mcp__ccd_session_mgmt__archive_session": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "archive_session"
+    },
+    "mcp__ccd_session_mgmt__clear_session": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "clear_session"
+    },
+    "mcp__ccd_session_mgmt__delete_session": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "delete_session"
+    },
+    "mcp__ccd_session_mgmt__detach_session": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "detach_session"
+    },
+    "mcp__ccd_session_mgmt__export_transcript": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "export_transcript"
+    },
+    "mcp__ccd_session_mgmt__get_session": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "get_session"
+    },
+    "mcp__ccd_session_mgmt__get_usage": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "get_usage"
+    },
+    "mcp__ccd_session_mgmt__list_events": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "list_events"
+    },
+    "mcp__ccd_session_mgmt__list_sessions": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "list_sessions"
+    },
+    "mcp__ccd_session_mgmt__search_session_transcripts": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "search_session_transcripts"
+    },
+    "mcp__ccd_session_mgmt__send_message": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "send_message"
+    },
+    "mcp__ccd_session_mgmt__set_remote_control": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "set_remote_control"
+    },
+    "mcp__ccd_session_mgmt__set_session_effort": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "set_session_effort"
+    },
+    "mcp__ccd_session_mgmt__set_session_fast_mode": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "set_session_fast_mode"
+    },
+    "mcp__ccd_session_mgmt__set_session_model": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "set_session_model"
+    },
+    "mcp__ccd_session_mgmt__set_session_output_style": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "set_session_output_style"
+    },
+    "mcp__ccd_session_mgmt__set_session_permission_mode": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "set_session_permission_mode"
+    },
+    "mcp__ccd_session_mgmt__set_session_title": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "set_session_title"
+    },
+    "mcp__ccd_session_mgmt__stop_session": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "stop_session"
+    },
+    "mcp__ccd_session_mgmt__unarchive_session": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "unarchive_session"
+    },
+    "mcp__ccd_turn__update_plan": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "update_plan"
+    },
+    "mcp__ccd_turn__wrap_up": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "wrap_up"
+    },
+    "mcp__scheduled-tasks__create_scheduled_task": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "create_scheduled_task"
+    },
+    "mcp__scheduled-tasks__delete_scheduled_task": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "delete_scheduled_task"
+    },
+    "mcp__scheduled-tasks__list_scheduled_tasks": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "list_scheduled_tasks"
+    },
+    "mcp__scheduled-tasks__list_task_runs": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "list_task_runs"
+    },
+    "mcp__scheduled-tasks__run_scheduled_task": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "run_scheduled_task"
+    },
+    "mcp__scheduled-tasks__update_scheduled_task": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "update_scheduled_task"
+    },
+    "mcp__session_info__list_sessions": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "list_sessions"
+    },
+    "mcp__session_info__read_transcript": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "read_transcript"
+    },
+    "mcp__ccd_session__read_widget_context": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "read_widget_context"
+    },
+    "mcp__ccd_settings__get_settings": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "get_settings"
+    },
+    "mcp__ccd_settings__set_setting": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "set_setting"
+    },
+    "mcp__ccd_sidebar__create_group": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_create_group"
+    },
+    "mcp__ccd_sidebar__create_section": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_create_section"
+    },
+    "mcp__ccd_sidebar__delete_group": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_delete_group"
+    },
+    "mcp__ccd_sidebar__delete_section": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_delete_section"
+    },
+    "mcp__ccd_sidebar__list_groups": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_list_groups"
+    },
+    "mcp__ccd_sidebar__list_sections": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_list_sections"
+    },
+    "mcp__ccd_sidebar__mark_completed": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_mark_completed"
+    },
+    "mcp__ccd_sidebar__move_sessions": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_move_sessions"
+    },
+    "mcp__ccd_sidebar__rename_group": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_rename_group"
+    },
+    "mcp__ccd_sidebar__rename_section": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_rename_section"
+    },
+    "mcp__ccd_sidebar__set_pinned": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_set_pinned"
+    },
+    "mcp__ccd_sidebar__set_unread": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_set_unread"
+    },
+    "mcp__ccd_sidebar__set_view": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "sidebar_set_view"
+    },
+    "mcp__ccd_view__close_pane": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "close_pane"
+    },
+    "mcp__ccd_view__get_layout": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "get_layout"
+    },
+    "mcp__ccd_view__set_transcript_view": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "set_transcript_view"
+    },
+    "mcp__ccd_view__show_pane": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "show_pane"
+    },
+    "mcp__ccd_window__close_split": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "close_split"
+    },
+    "mcp__ccd_window__get_window_layout": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "get_window_layout"
+    },
+    "mcp__ccd_window__open_session_in": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "open_session_in"
+    },
+    "mcp__ccd_window__set_sidebar_collapsed": {
+      "category": "memory_interaction",
+      "subcategory": "ui_control",
+      "canonical": "set_sidebar_collapsed"
+    },
+    "mcp__cowork__read_widget_context": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "read_widget_context"
+    },
+    "mcp__cowork__screenshot_artifact": {
+      "category": "media_perception",
+      "subcategory": "perception",
+      "canonical": "screenshot_artifact"
+    },
+    "mcp__cowork__screenshot_file_preview": {
+      "category": "media_perception",
+      "subcategory": "perception",
+      "canonical": "screenshot_file_preview"
+    },
+    "apply_patch": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "apply_patch"
+    },
+    "create_goal": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "create_goal"
+    },
+    "cua_repl.js": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "cua_repl"
+    },
+    "cua_repl.js_reset": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "cua_repl_reset"
+    },
+    "exec": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "exec_js"
+    },
+    "exec_command": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "exec_command"
+    },
+    "followup_task": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "followup_task"
+    },
+    "get_goal": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "get_goal"
+    },
+    "interrupt_agent": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "interrupt_agent"
+    },
+    "js": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "cua_js"
+    },
+    "js_reset": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "cua_js_reset"
+    },
+    "list_agents": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "list_agents"
+    },
+    "list_mcp_resource_templates": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "list_mcp_resource_templates"
+    },
+    "list_mcp_resources": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "list_mcp_resources"
+    },
+    "read_mcp_resource": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "read_mcp_resource"
+    },
+    "request_permissions": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "request_permissions"
+    },
+    "request_user_input": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "request_user_input"
+    },
+    "run_workflow": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "run_workflow"
+    },
+    "spawn_agent": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "spawn_agent"
+    },
+    "update_focus": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "update_focus"
+    },
+    "update_goal": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "update_goal"
+    },
+    "update_steps": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "update_steps"
+    },
+    "wait": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "wait_exec"
+    },
+    "wait_agent": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "wait_agent"
+    },
+    "web__run": {
+      "category": "web_browser",
+      "subcategory": "web_search",
+      "canonical": "web_run"
+    },
+    "write_stdin": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "write_stdin"
+    },
+    "Artifact": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "artifact"
+    },
+    "ArtifactComments": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "artifact_comments"
+    },
+    "ArtifactData": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "artifact_data"
+    },
+    "ListConnectors": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "list_connectors"
+    },
+    "ListMcpResourcesTool": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "list_mcp_resources"
+    },
+    "ListPlugins": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "list_plugins"
+    },
+    "ListSkills": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "list_skills"
+    },
+    "ReadMcpResourceDirTool": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "read_mcp_resource_dir"
+    },
+    "ReadMcpResourceTool": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "read_mcp_resource"
+    },
+    "ReadNotifications": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "read_notifications"
+    },
+    "SearchMcpRegistry": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "search_mcp_registry"
+    },
+    "SearchPlugins": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "search_plugins"
+    },
+    "SearchSkills": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "search_skills"
+    },
+    "SendUserFile": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "send_user_file"
+    },
+    "SendUserMessage": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "send_user_message"
+    },
+    "ShowOnboardingRolePicker": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "show_onboarding_role_picker"
+    },
+    "SuggestConnectors": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "suggest_connectors"
+    },
+    "SuggestPluginInstall": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "suggest_plugin_install"
+    },
+    "SuggestSkills": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "suggest_skills"
+    },
+    "ToolSearch": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "tool_search"
+    },
+    "mcp__Claude_Docs__batch": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "claude_docs_batch"
+    },
+    "mcp__Claude_Docs__create": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "claude_docs_create"
+    },
+    "mcp__Claude_Docs__delete": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "claude_docs_delete"
+    },
+    "mcp__Claude_Docs__export": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "claude_docs_export"
+    },
+    "mcp__Claude_Docs__guide": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "claude_docs_guide"
+    },
+    "mcp__Claude_Docs__query": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "claude_docs_query"
+    },
+    "mcp__Claude_Docs__read": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "claude_docs_read"
+    },
+    "mcp__Claude_Docs__update": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "claude_docs_update"
+    },
+    "mcp__claude-code-remote__add_repo": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "add_github_repo"
+    },
+    "mcp__claude-code-remote__list_repos": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "list_github_repos"
+    },
+    "mcp__claude_ai__current_time": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "current_time"
+    },
+    "mcp__claude_ai__end_conversation": {
+      "category": "agents_scheduling",
+      "subcategory": "session_mgmt",
+      "canonical": "end_conversation"
+    },
+    "mcp__claude_ai__image_search": {
+      "category": "web_browser",
+      "subcategory": "web_search",
+      "canonical": "image_search"
+    },
+    "mcp__claude_ai__read_research_report": {
+      "category": "web_browser",
+      "subcategory": "web_fetch",
+      "canonical": "read_research_report"
+    },
+    "mcp__claude_ai__show_recommendation_cards": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "show_recommendation_cards"
+    },
+    "mcp__claude_ai__us_election_info": {
+      "category": "domain_data",
+      "subcategory": "live_data",
+      "canonical": "us_election_info"
+    },
+    "mcp__visualize__read_me": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "visualize_read_me"
+    },
+    "mcp__visualize__show_widget": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "show_widget"
+    },
+    "mcp__widgets__chart_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "chart_display"
+    },
+    "mcp__widgets__comparison_card_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "comparison_card_display"
+    },
+    "mcp__widgets__featured_card_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "featured_card_display"
+    },
+    "mcp__widgets__fetch_sports_data": {
+      "category": "domain_data",
+      "subcategory": "live_data",
+      "canonical": "fetch_sports_data"
+    },
+    "mcp__widgets__itinerary_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "itinerary_display"
+    },
+    "mcp__widgets__link_preview_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "link_preview_display"
+    },
+    "mcp__widgets__message_compose_v1": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "message_compose"
+    },
+    "mcp__widgets__options_card_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "options_card_display"
+    },
+    "mcp__widgets__places_list_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "places_list_display"
+    },
+    "mcp__widgets__places_map_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "places_map_display"
+    },
+    "mcp__widgets__places_search": {
+      "category": "domain_data",
+      "subcategory": "live_data",
+      "canonical": "places_search"
+    },
+    "mcp__widgets__product_carousel_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "product_carousel_display"
+    },
+    "mcp__widgets__quiz_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "quiz_display"
+    },
+    "mcp__widgets__recipe_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "recipe_display"
+    },
+    "mcp__widgets__step_card_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "step_card_display"
+    },
+    "mcp__widgets__translation_display_v0": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "translation_display"
+    },
+    "mcp__widgets__weather_fetch": {
+      "category": "domain_data",
+      "subcategory": "live_data",
+      "canonical": "weather_fetch"
+    },
+    "propose_skills": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "propose_skills"
+    },
+    "create_image": {
+      "category": "media_perception",
+      "subcategory": "generation",
+      "canonical": "create_image"
+    },
+    "create_video": {
+      "category": "media_perception",
+      "subcategory": "generation",
+      "canonical": "create_video"
+    },
+    "weather_forecast": {
+      "category": "domain_data",
+      "subcategory": "live_data",
+      "canonical": "weather_forecast"
+    },
+    "sports_search": {
+      "category": "domain_data",
+      "subcategory": "live_data",
+      "canonical": "sports_search"
+    },
+    "get_device_location": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "get_device_location"
+    },
+    "ask_user_question": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "ask_user_question"
+    },
+    "call_external_tool": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "call_external_tool"
+    },
+    "confirm_action": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "confirm_action"
+    },
+    "describe_external_tools": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "describe_external_tools"
+    },
+    "execute_python": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "execute_python"
+    },
+    "fetch_url": {
+      "category": "web_browser",
+      "subcategory": "web_fetch",
+      "canonical": "fetch_url"
+    },
+    "list_external_tools": {
+      "category": "integrations",
+      "subcategory": "connectors",
+      "canonical": "list_external_tools"
+    },
+    "finance_tickers_lookup": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_tickers_lookup"
+    },
+    "finance_quotes": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_quotes"
+    },
+    "finance_watchlist_fetch": {
+      "category": "memory_interaction",
+      "subcategory": "memory",
+      "canonical": "finance_watchlist_fetch"
+    },
+    "finance_earnings_history": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_earnings_history"
+    },
+    "finance_earnings_schedule": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_earnings_schedule"
+    },
+    "finance_earnings_transcript": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_earnings_transcript"
+    },
+    "finance_institutional_holders": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_institutional_holders"
+    },
+    "finance_insider_transactions": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_insider_transactions"
+    },
+    "finance_ohlcv_histories": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_ohlcv_histories"
+    },
+    "finance_company_financials": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_company_financials"
+    },
+    "finance_financials": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_financials"
+    },
+    "finance_stock_screener": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_stock_screener"
+    },
+    "finance_company_peers": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_company_peers"
+    },
+    "finance_company_profile": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_company_profile"
+    },
+    "finance_market_gainers": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_market_gainers"
+    },
+    "finance_market_losers": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_market_losers"
+    },
+    "finance_market_most_active": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_market_most_active"
+    },
+    "finance_politician_list": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_politician_list"
+    },
+    "finance_politician_holdings": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_politician_holdings"
+    },
+    "finance_politician_trades": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_politician_trades"
+    },
+    "finance_politician_ticker_holders": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_politician_ticker_holders"
+    },
+    "finance_segments": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_segments"
+    },
+    "finance_estimates": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_estimates"
+    },
+    "finance_adjusted_metrics": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_adjusted_metrics"
+    },
+    "finance_analyst_research": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_analyst_research"
+    },
+    "finance_company_ratios": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_company_ratios"
+    },
+    "finance_macro_snapshot": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_macro_snapshot"
+    },
+    "finance_macro_history": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_macro_history"
+    },
+    "finance_etf_holdings": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_etf_holdings"
+    },
+    "finance_private_company_info": {
+      "category": "domain_data",
+      "subcategory": "finance",
+      "canonical": "finance_private_company_info"
+    },
+    "user_settings__get_user_settings": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "get_settings"
+    },
+    "user_settings__set_setting": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "set_setting"
+    },
+    "mcp__Browser__get_tab_context": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "browser_get_tab_context"
+    },
+    "mcp__Browser__list_tabs": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "browser_list_tabs"
+    },
+    "mcp__Automations__create": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "create_automation"
+    },
+    "mcp__Automations__get": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "get_automation"
+    },
+    "mcp__Automations__list_event_sources": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "list_automation_event_sources"
+    },
+    "mcp__Automations__notify_parent": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "automation_notify_parent"
+    },
+    "mcp__Automations__peek": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "peek_automation"
+    },
+    "mcp__Automations__run_now": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "run_automation_now"
+    },
+    "mcp__Automations__update": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "update_automation"
+    },
+    "mcp__Plugin_Management__get_app_permissions": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "get_app_permissions"
+    },
+    "mcp__Plugin_Management__get_plugin_dependencies": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "get_plugin_dependencies"
+    },
+    "mcp__Plugin_Management__search_plugins": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "search_plugins"
+    },
+    "mcp__Plugin_Management__suggest_plugins": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "suggest_plugins"
+    },
+    "mcp__Plugin_Management__uninstall_app": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "uninstall_app"
+    },
+    "mcp__Plugin_Management__update_app_permissions": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "update_app_permissions"
+    },
+    "files__create_reference_image": {
+      "category": "media_perception",
+      "subcategory": "generation",
+      "canonical": "create_reference_image"
+    },
+    "files__update_reference_image": {
+      "category": "media_perception",
+      "subcategory": "generation",
+      "canonical": "update_reference_image"
+    },
+    "files__delete_reference_image": {
+      "category": "media_perception",
+      "subcategory": "generation",
+      "canonical": "delete_reference_image"
+    },
+    "files__list_reference_images": {
+      "category": "media_perception",
+      "subcategory": "generation",
+      "canonical": "list_reference_images"
+    },
+    "files__list": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "list_files"
+    },
+    "files__search": {
+      "category": "workspace_code",
+      "subcategory": "search",
+      "canonical": "search_files"
+    },
+    "files__read": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "read_file"
+    },
+    "files__find": {
+      "category": "workspace_code",
+      "subcategory": "search",
+      "canonical": "find_in_file"
+    },
+    "files__materialize": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "materialize_file"
+    },
+    "files__manage_library": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "manage_file_library"
+    },
+    "files__share": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "share_file"
+    },
+    "skills__read": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "read_skill"
+    },
+    "skills__list": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "list_skills"
+    },
+    "Automations": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "automations_namespace"
+    },
+    "Browser": {
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "canonical": "browser_namespace"
+    },
+    "Plugin_Management": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "plugin_management_namespace"
+    },
+    "files": {
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "canonical": "files_namespace"
+    },
+    "skills": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "skills_namespace"
+    },
+    "bot_create_agent": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "create_agent"
+    },
+    "bot_send_prompt": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "send_message"
+    },
+    "bot_get_agent_transcript_tail": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "read_agent_transcript"
+    },
+    "bot_await_turn": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "wait_agent"
+    },
+    "bot_search_agents": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "search_agents"
+    },
+    "voice_generate_speech": {
+      "category": "media_perception",
+      "subcategory": "generation",
+      "canonical": "text_to_speech"
+    },
+    "voice_list_voices": {
+      "category": "media_perception",
+      "subcategory": "generation",
+      "canonical": "list_voices"
+    },
+    "voice_generate_multi_speech": {
+      "category": "media_perception",
+      "subcategory": "generation",
+      "canonical": "multi_speaker_tts"
+    },
+    "automation_update": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "update_automation"
+    },
+    "automation_create": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "create_automation"
+    },
+    "automation_pause": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "pause_automation"
+    },
+    "automation_list": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "list_automations"
+    },
+    "automation_validate": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "validate_automation"
+    },
+    "automation_run_now": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "run_automation"
+    },
+    "automation_list_trigger_resources": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "list_automation_trigger_resources"
+    },
+    "automation_list_trigger_catalog": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "list_automation_trigger_catalog"
+    },
+    "automation_get_results": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "get_automation_results"
+    },
+    "automation_delete": {
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "canonical": "delete_automation"
+    },
+    "DeferredToolPlaceholder": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "deferred_tool_placeholder"
+    },
+    "mcp__artifact-studio__add_slide": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "add_slide"
+    },
+    "mcp__artifact-studio__ask_slide_question": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "ask_slide_question"
+    },
+    "mcp__artifact-studio__cancel_slide_question": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "cancel_slide_question"
+    },
+    "mcp__artifact-studio__capture_artifact": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "capture_artifact"
+    },
+    "mcp__artifact-studio__capture_contact_sheet": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "capture_contact_sheet"
+    },
+    "mcp__artifact-studio__capture_element_alternative": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "capture_element_alternative"
+    },
+    "mcp__artifact-studio__capture_slide": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "capture_slide"
+    },
+    "mcp__artifact-studio__capture_slide_design": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "capture_slide_design"
+    },
+    "mcp__artifact-studio__check_slide_text": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "check_slide_text"
+    },
+    "mcp__artifact-studio__create_design_pack": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "create_design_pack"
+    },
+    "mcp__artifact-studio__create_presentation": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "create_presentation"
+    },
+    "mcp__artifact-studio__create_project": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "create_project"
+    },
+    "mcp__artifact-studio__create_project_folder": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "create_project_folder"
+    },
+    "mcp__artifact-studio__export_powerpoint": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "export_powerpoint"
+    },
+    "mcp__artifact-studio__get_artifact": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_artifact"
+    },
+    "mcp__artifact-studio__get_authoring_guide": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_authoring_guide"
+    },
+    "mcp__artifact-studio__get_capture_status": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_capture_status"
+    },
+    "mcp__artifact-studio__get_deleted_slides": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_deleted_slides"
+    },
+    "mcp__artifact-studio__get_design_assets": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_design_assets"
+    },
+    "mcp__artifact-studio__get_design_context": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_design_context"
+    },
+    "mcp__artifact-studio__get_design_file": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_design_file"
+    },
+    "mcp__artifact-studio__get_element_alternative": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_element_alternative"
+    },
+    "mcp__artifact-studio__get_element_alternatives": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_element_alternatives"
+    },
+    "mcp__artifact-studio__get_live_review_status": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_live_review_status"
+    },
+    "mcp__artifact-studio__get_presentation": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_presentation"
+    },
+    "mcp__artifact-studio__get_presentation_design_sync": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_presentation_design_sync"
+    },
+    "mcp__artifact-studio__get_presentation_outline": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_presentation_outline"
+    },
+    "mcp__artifact-studio__get_presentation_theme": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_presentation_theme"
+    },
+    "mcp__artifact-studio__get_project_tree": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_project_tree"
+    },
+    "mcp__artifact-studio__get_slide": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_slide"
+    },
+    "mcp__artifact-studio__get_slide_design": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_slide_design"
+    },
+    "mcp__artifact-studio__get_slide_designs": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_slide_designs"
+    },
+    "mcp__artifact-studio__get_slide_questions": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_slide_questions"
+    },
+    "mcp__artifact-studio__get_working_context": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_working_context"
+    },
+    "mcp__artifact-studio__import_design_asset": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "import_design_asset"
+    },
+    "mcp__artifact-studio__import_powerpoint": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "import_powerpoint"
+    },
+    "mcp__artifact-studio__import_presentation_asset": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "import_presentation_asset"
+    },
+    "mcp__artifact-studio__list_artifacts": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "list_artifacts"
+    },
+    "mcp__artifact-studio__list_design_contexts": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "list_design_contexts"
+    },
+    "mcp__artifact-studio__list_libraries": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "list_libraries"
+    },
+    "mcp__artifact-studio__list_library_files": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "list_library_files"
+    },
+    "mcp__artifact-studio__list_presentation_assets": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "list_presentation_assets"
+    },
+    "mcp__artifact-studio__list_projects": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "list_projects"
+    },
+    "mcp__artifact-studio__move_project_to_folder": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "move_project_to_folder"
+    },
+    "mcp__artifact-studio__prepare_interactive_html": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "prepare_interactive_html"
+    },
+    "mcp__artifact-studio__publish_element_alternatives": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "publish_element_alternatives"
+    },
+    "mcp__artifact-studio__publish_slide_designs": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "publish_slide_designs"
+    },
+    "mcp__artifact-studio__read_artifact_feedback": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "read_artifact_feedback"
+    },
+    "mcp__artifact-studio__read_artifact_files": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "read_artifact_files"
+    },
+    "mcp__artifact-studio__read_design_requests": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "read_design_requests"
+    },
+    "mcp__artifact-studio__read_feedback": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "read_feedback"
+    },
+    "mcp__artifact-studio__read_library_file": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "read_library_file"
+    },
+    "mcp__artifact-studio__read_slide_reference": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "read_slide_reference"
+    },
+    "mcp__artifact-studio__record_design_self_revision": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "record_design_self_revision"
+    },
+    "mcp__artifact-studio__refresh_library": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "refresh_library"
+    },
+    "mcp__artifact-studio__register_artifact": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "register_artifact"
+    },
+    "mcp__artifact-studio__register_design": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "register_design"
+    },
+    "mcp__artifact-studio__register_library": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "register_library"
+    },
+    "mcp__artifact-studio__remove_slide": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "remove_slide"
+    },
+    "mcp__artifact-studio__reorder_slides": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "reorder_slides"
+    },
+    "mcp__artifact-studio__reply_to_artifact_feedback": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "reply_to_artifact_feedback"
+    },
+    "mcp__artifact-studio__reply_to_design_request": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "reply_to_design_request"
+    },
+    "mcp__artifact-studio__reply_to_feedback": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "reply_to_feedback"
+    },
+    "mcp__artifact-studio__revise_artifact": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "revise_artifact"
+    },
+    "mcp__artifact-studio__revise_slide": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "revise_slide"
+    },
+    "mcp__artifact-studio__set_default_design": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "set_default_design"
+    },
+    "mcp__artifact-studio__set_presentation_sections": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "set_presentation_sections"
+    },
+    "mcp__artifact-studio__start_live_review": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "start_live_review"
+    },
+    "mcp__artifact-studio__stop_live_review": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "stop_live_review"
+    },
+    "mcp__artifact-studio__sync_presentation_design": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "sync_presentation_design"
+    },
+    "mcp__artifact-studio__sync_presentations": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "sync_presentations"
+    },
+    "mcp__artifact-studio__update_presentation_context": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "update_presentation_context"
+    },
+    "mcp__artifact-studio__update_presentation_theme": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "update_presentation_theme"
+    },
+    "mcp__artifact-studio__write_design_file": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "write_design_file"
+    },
+    "mcp__lux__lux_add_comment": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "lux_add_comment"
+    },
+    "mcp__lux__lux_capture_visual": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "lux_capture_visual"
+    },
+    "mcp__lux__lux_get_pending_review": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "lux_get_pending_review"
+    },
+    "mcp__lux__lux_get_session": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "lux_get_session"
+    },
+    "mcp__lux__lux_list_sessions": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "lux_list_sessions"
+    },
+    "mcp__lux__lux_propose_variants": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "lux_propose_variants"
+    },
+    "mcp__lux__lux_reply_to_comment": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "lux_reply_to_comment"
+    },
+    "mcp__lux__lux_resolve_comment": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "lux_resolve_comment"
+    },
+    "mcp__lux__lux_resolve_review": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "lux_resolve_review"
+    },
+    "mcp__lux__lux_wait_for_feedback": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "lux_wait_for_feedback"
+    },
+    "EndConversation": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "end_conversation"
+    },
+    "functions.list_agent_models": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "list_agent_models"
+    },
+    "goals__create_goal": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "create_goal"
+    },
+    "goals__get_goal": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "get_goal"
+    },
+    "goals__update_goal": {
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "canonical": "update_goal"
+    },
+    "message_user__request_user_input": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "ask_user_question"
+    },
+    "mcp__node_repl__js": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "node_repl_js"
+    },
+    "mcp__node_repl__js_add_node_module_dir": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "node_repl_add_module_dir"
+    },
+    "mcp__node_repl__js_reset": {
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "canonical": "node_repl_reset"
+    },
+    "mcp__codex_apps__codex_document_control_execute_document_command": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "execute_document_command"
+    },
+    "mcp__codex_apps__codex_document_control_get_document_tool_schemas": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "get_document_tool_schemas"
+    },
+    "mcp__codex_apps__codex_document_control_list_document_sessions": {
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "canonical": "list_document_sessions"
+    },
+    "mcp__codex_apps__pets_adopt": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "pets_adopt"
+    },
+    "mcp__codex_apps__pets_create_pet": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "pets_create_pet"
+    },
+    "mcp__codex_apps__pets_delete_pet": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "pets_delete_pet"
+    },
+    "mcp__codex_apps__pets_get_pet_download_link": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "pets_get_pet_download_link"
+    },
+    "mcp__codex_apps__pets_list_pets": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "pets_list_pets"
+    },
+    "mcp__codex_apps__pets_prepare_pet_upload": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "pets_prepare_pet_upload"
+    },
+    "mcp__codex_apps__pets_select_pet": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "pets_select_pet"
+    },
+    "mcp__codex_apps__pets_share_pet": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "pets_share_pet"
+    },
+    "mcp__codex_apps__pets_unshare_pet": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "pets_unshare_pet"
+    },
+    "mcp__codex_apps__pets_update_pet": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "pets_update_pet"
+    },
+    "mcp__codex_apps__pets_validate_pet_spritesheet": {
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "canonical": "pets_validate_pet_spritesheet"
+    },
+    "mcp__codex_apps__plugin_management_get_app_permissions": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "get_app_permissions"
+    },
+    "mcp__codex_apps__plugin_management_get_plugin_dependencies": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "get_plugin_dependencies"
+    },
+    "mcp__codex_apps__plugin_management_search_plugins": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "search_plugins"
+    },
+    "mcp__codex_apps__plugin_management_suggest_plugins": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "suggest_plugins"
+    },
+    "mcp__codex_apps__plugin_management_uninstall_app": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "uninstall_app"
+    },
+    "mcp__codex_apps__plugin_management_update_app_permissions": {
+      "category": "integrations",
+      "subcategory": "plugins",
+      "canonical": "update_app_permissions"
+    },
+    "mcp__codex_apps__safety_settings_get_family_info": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "get_family_safety"
+    },
+    "mcp__codex_apps__safety_settings_get_parental_controls": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "get_parental_controls"
+    },
+    "mcp__codex_apps__safety_settings_get_trusted_contact": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "get_trusted_contacts"
+    },
+    "mcp__codex_apps__safety_settings_prepare_parental_control_update": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "prepare_parental_control_update"
+    },
+    "mcp__codex_apps__safety_settings_update_parental_control": {
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "canonical": "update_parental_control"
+    }
+  }
+}

@@ -1,0 +1,541 @@
+{
+  "id": "2026-12-28__codex-cli__gpt-6-luna__2mcp__interactive",
+  "schema_version": "2.0",
+  "public_redacted": true,
+  "outcome": "complete",
+  "evidence_tier": "wire_capture",
+  "harness_id": "codex-cli",
+  "display_name": "Codex (CLI)",
+  "family": "openai",
+  "surface": "cli",
+  "execution_host": "local",
+  "role": "coding",
+  "mode": "code",
+  "model_selected": "gpt-6-luna",
+  "harness_version": "codex-cli 0.180.0",
+  "capture_method": "wire_proxy",
+  "environment": {
+    "mcp_servers": 2,
+    "connectors": 0,
+    "tool_search_setting": "code_mode_only",
+    "os": "darwin"
+  },
+  "experiment_tags": [
+    "baseline",
+    "interactive-tty"
+  ],
+  "captured_at": "2026-12-28",
+  "file_path": "data/snapshots/2026-12-28__codex-cli__gpt-6-luna__2mcp__interactive.json",
+  "reported": {
+    "harness_reported": "codex-cli",
+    "model_reported": "gpt-6-luna",
+    "tool_count_reported": 13,
+    "refusal_reason": null,
+    "omissions_note": "Developer/system prompt text omitted for privacy (28023 chars on wire); all 13 Turn-0 wire tool declarations preserved verbatim. 11 nested V8 tools are embedded inside functions.exec.description and not double-counted as separate eager entries."
+  },
+  "retrieval": {
+    "pattern": "code_mode_isolate",
+    "discovery_tools": [
+      "functions.exec"
+    ],
+    "deferred_namespaces": [],
+    "deferred_summary_count": 0,
+    "persistence_observed": "unknown",
+    "notes": "Wire Turn 0 delivered 13 eager top-level tools via additional_tools (11 nested tools embedded verbatim in functions.exec description: apply_patch, exec_command, list_available_plugins_to_install, list_mcp_resource_templates, list_mcp_resources, read_mcp_resource, request_plugin_install, view_image, write_stdin, clock__curr_time, web__run). Additional deferred nested tools exist in V8 ALL_TOOLS (not expanded in this cold Turn-0 run)."
+  },
+  "usage": [
+    {
+      "turn": 1,
+      "model": "gpt-6-luna",
+      "input_tokens": 13545,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 10752,
+      "output_tokens": 5,
+      "thinking_tokens": 0
+    }
+  ],
+  "tool_counts": {
+    "total": 13,
+    "eager": 13,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0
+  },
+  "chars": {
+    "eager": 33729,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 33729
+  },
+  "est_tokens": {
+    "eager": 8876,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 8876
+  },
+  "category_counts": {
+    "workspace_code": 4,
+    "web_browser": 0,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 8,
+    "integrations": 0,
+    "memory_interaction": 1,
+    "media_perception": 0,
+    "other": 0
+  },
+  "category_counts_eager": {
+    "workspace_code": 4,
+    "web_browser": 0,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 8,
+    "integrations": 0,
+    "memory_interaction": 1,
+    "media_perception": 0,
+    "other": 0
+  },
+  "snapshot_path": "snapshots/2026-12-28__codex-cli__gpt-6-luna__2mcp__interactive.json",
+  "tools": [
+    {
+      "name": "functions.exec",
+      "canonical": "exec_js_orchestrator",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "functions",
+      "wire_flags": {
+        "type": "custom"
+      },
+      "description": "Evaluates JavaScript inside a fresh V8 isolate to programmatically compose and orchestrate tool calls.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 19342,
+        "params_chars": 116,
+        "total_chars": 20072,
+        "est_tokens": 5282
+      },
+      "parameters": [
+        {
+          "name": "source",
+          "type": "FREEFORM",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "functions.wait",
+      "canonical": "wait_exec_cell",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "functions",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Waits for a yielded JavaScript execution cell to produce new output or finish running.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 769,
+        "params_chars": 560,
+        "total_chars": 1393,
+        "est_tokens": 367
+      },
+      "parameters": [
+        {
+          "name": "cell_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "max_tokens",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "terminate",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "yield_time_ms",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "functions.request_user_input_async",
+      "canonical": "ask_user_question_async",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "functions",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Asks the user asynchronous clarifying questions during ongoing work without blocking unrelated steps.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 556,
+        "params_chars": 157,
+        "total_chars": 789,
+        "est_tokens": 208
+      },
+      "parameters": [
+        {
+          "name": "questions",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "functions.list_agent_models",
+      "canonical": "list_agent_models",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "functions",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Lists models available for spawning agents along with supported reasoning efforts and default settings.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 145,
+        "params_chars": 2,
+        "total_chars": 216,
+        "est_tokens": 57
+      },
+      "parameters": []
+    },
+    {
+      "name": "clock.sleep",
+      "canonical": "schedule_wakeup",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "clock",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Pauses agent execution for a requested millisecond duration unless interrupted earlier by incoming turn input.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 143,
+        "params_chars": 151,
+        "total_chars": 347,
+        "est_tokens": 91
+      },
+      "parameters": [
+        {
+          "name": "duration_ms",
+          "type": "number",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "collaboration.followup_task",
+      "canonical": "subagent_followup",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "collaboration",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Sends a follow-up task message to an existing non-root agent and triggers a turn if idle.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 232,
+        "params_chars": 280,
+        "total_chars": 581,
+        "est_tokens": 153
+      },
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "collaboration.interrupt_agent",
+      "canonical": "subagent_interrupt",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "collaboration",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Interrupts an agent's active turn if running and returns its previous execution status.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 136,
+        "params_chars": 144,
+        "total_chars": 351,
+        "est_tokens": 92
+      },
+      "parameters": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "collaboration.list_agents",
+      "canonical": "subagent_list",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "collaboration",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Lists live agents in the current thread tree, optionally filtered by a task-path prefix.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 88,
+        "params_chars": 165,
+        "total_chars": 320,
+        "est_tokens": 84
+      },
+      "parameters": [
+        {
+          "name": "path_prefix",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "collaboration.send_message",
+      "canonical": "subagent_message",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "collaboration",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Delivers a message directly to an existing agent without starting a new execution turn.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 105,
+        "params_chars": 264,
+        "total_chars": 437,
+        "est_tokens": 115
+      },
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "collaboration.spawn_agent",
+      "canonical": "subagent_spawn",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "collaboration",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Creates a child agent for a subtask with optional model, reasoning effort, and forked turn history.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1130,
+        "params_chars": 816,
+        "total_chars": 2028,
+        "est_tokens": 534
+      },
+      "parameters": [
+        {
+          "name": "fork_turns",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "reasoning_effort",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "task_name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "collaboration.wait_agent",
+      "canonical": "subagent_wait",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "collaboration",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Waits for a mailbox update, queued message, or final status notification from any live agent.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 383,
+        "params_chars": 152,
+        "total_chars": 601,
+        "est_tokens": 158
+      },
+      "parameters": [
+        {
+          "name": "timeout_ms",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__cua_repl.js",
+      "canonical": "os_computer_use",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "cua_repl",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Controls native desktop apps or browsers via persistent JavaScript UI inspection and interaction.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 5452,
+        "params_chars": 600,
+        "total_chars": 6223,
+        "est_tokens": 1638
+      },
+      "parameters": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timeout_ms",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__cua_repl.js_reset",
+      "canonical": "reset_computer_use_repl",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "cua_repl",
+      "wire_flags": {
+        "type": "function"
+      },
+      "description": "Resets the persistent desktop automation JavaScript session and clears all retained variable bindings.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 291,
+        "params_chars": 2,
+        "total_chars": 357,
+        "est_tokens": 94
+      },
+      "parameters": []
+    }
+  ]
+}

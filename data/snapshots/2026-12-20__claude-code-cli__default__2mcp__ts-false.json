@@ -1,0 +1,5273 @@
+{
+  "id": "2026-12-20__claude-code-cli__default__2mcp__ts-false",
+  "schema_version": "2.0",
+  "public_redacted": true,
+  "outcome": "complete",
+  "evidence_tier": "wire_capture",
+  "harness_id": "claude-code-cli",
+  "display_name": "Claude Code (CLI)",
+  "family": "anthropic",
+  "surface": "cli",
+  "execution_host": "local",
+  "role": "coding",
+  "mode": "code",
+  "model_selected": "default",
+  "harness_version": "2.1.309 (Claude Code)",
+  "capture_method": "wire_proxy",
+  "environment": {
+    "mcp_servers": 2,
+    "connectors": 0,
+    "tool_search_setting": "false",
+    "os": "darwin"
+  },
+  "experiment_tags": [
+    "3p-instance",
+    "mcp-ladder"
+  ],
+  "captured_at": "2026-12-20",
+  "file_path": "data/snapshots/2026-12-20__claude-code-cli__default__2mcp__ts-false.json",
+  "reported": {
+    "harness_reported": "claude-code-cli",
+    "model_reported": "claude-opus-5-5",
+    "tool_count_reported": 108,
+    "refusal_reason": null,
+    "omissions_note": "System prompt text omitted for privacy (5815 chars on wire); all 108 Turn-0 tool declarations preserved verbatim."
+  },
+  "retrieval": {
+    "pattern": "none",
+    "discovery_tools": [],
+    "deferred_namespaces": [],
+    "deferred_summary_count": 0,
+    "persistence_observed": "unknown",
+    "notes": "Wire Turn 0 declared 108 eager tools with no deferred loading."
+  },
+  "usage": [
+    {
+      "turn": 1,
+      "model": "claude-opus-5-5",
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 61041,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 4,
+      "thinking_tokens": null
+    }
+  ],
+  "tool_counts": {
+    "total": 108,
+    "eager": 108,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0
+  },
+  "chars": {
+    "eager": 115216,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 115216
+  },
+  "est_tokens": {
+    "eager": 30320,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 30320
+  },
+  "category_counts": {
+    "workspace_code": 7,
+    "web_browser": 2,
+    "domain_data": 0,
+    "ui_artifacts": 84,
+    "agents_scheduling": 10,
+    "integrations": 4,
+    "memory_interaction": 1,
+    "media_perception": 0,
+    "other": 0
+  },
+  "category_counts_eager": {
+    "workspace_code": 7,
+    "web_browser": 2,
+    "domain_data": 0,
+    "ui_artifacts": 84,
+    "agents_scheduling": 10,
+    "integrations": 4,
+    "memory_interaction": 1,
+    "media_perception": 0,
+    "other": 0
+  },
+  "snapshot_path": "snapshots/2026-12-20__claude-code-cli__default__2mcp__ts-false.json",
+  "tools": [
+    {
+      "name": "Agent",
+      "canonical": "spawn_subagent",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Spawns a delegated subagent to carry out a complex multi-step task with scoped capabilities and options.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3227,
+        "params_chars": 2003,
+        "total_chars": 5305,
+        "est_tokens": 1396
+      },
+      "parameters": [
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "subagent_type",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "sonnet",
+            "opus",
+            "haiku",
+            "fable"
+          ],
+          "description": ""
+        },
+        {
+          "name": "effort",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "description": ""
+        },
+        {
+          "name": "run_in_background",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "isolation",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "worktree",
+            "remote"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Bash",
+      "canonical": "run_shell_command",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Executes a shell command and returns stdout and stderr with optional timeout and background execution.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1688,
+        "params_chars": 1759,
+        "total_chars": 3506,
+        "est_tokens": 923
+      },
+      "parameters": [
+        {
+          "name": "command",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "run_in_background",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "dangerouslyDisableSandbox",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "CronCreate",
+      "canonical": "create_cron_task",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Schedules a recurring cron job or one-shot reminder prompt to run at a future time.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3123,
+        "params_chars": 954,
+        "total_chars": 4222,
+        "est_tokens": 1111
+      },
+      "parameters": [
+        {
+          "name": "cron",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "recurring",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "durable",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "CronDelete",
+      "canonical": "delete_cron_task",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Cancels and removes a previously scheduled cron job by its identifier from session or durable storage.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 167,
+        "params_chars": 106,
+        "total_chars": 325,
+        "est_tokens": 86
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "CronList",
+      "canonical": "list_cron_tasks",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Lists all currently scheduled cron jobs across both session-only and durable task storage.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 106,
+        "params_chars": 2,
+        "total_chars": 158,
+        "est_tokens": 42
+      },
+      "parameters": []
+    },
+    {
+      "name": "DesignSync",
+      "canonical": "sync_design_system",
+      "category": "integrations",
+      "subcategory": "connectors",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Reads and modifies the user's design-system projects and files hosted on claude.ai/design.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 4005,
+        "params_chars": 2560,
+        "total_chars": 6647,
+        "est_tokens": 1749
+      },
+      "parameters": [
+        {
+          "name": "method",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "list_projects",
+            "get_project",
+            "list_files",
+            "get_file",
+            "finalize_plan",
+            "write_files",
+            "delete_files",
+            "register_assets",
+            "unregister_assets",
+            "create_project",
+            "report_validate"
+          ],
+          "description": ""
+        },
+        {
+          "name": "projectId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "writes",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "deletes",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "planId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "files",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "assets",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "localDir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "counts",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Edit",
+      "canonical": "edit_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Applies an exact string replacement inside an existing file with optional replace-all behavior.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 360,
+        "params_chars": 509,
+        "total_chars": 919,
+        "est_tokens": 242
+      },
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "old_string",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "new_string",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "replace_all",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "EnterWorktree",
+      "canonical": "enter_git_worktree",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Switches the active session into an isolated git worktree when explicitly requested for development.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3220,
+        "params_chars": 642,
+        "total_chars": 3966,
+        "est_tokens": 1044
+      },
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ExitWorktree",
+      "canonical": "exit_git_worktree",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Exits an active git worktree session and returns to the original working directory.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1923,
+        "params_chars": 401,
+        "total_chars": 2423,
+        "est_tokens": 638
+      },
+      "parameters": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "keep",
+            "remove"
+          ],
+          "description": ""
+        },
+        {
+          "name": "discard_changes",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ListAgents",
+      "canonical": "list_agents",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Lists reachable subagents, teammates, and local sessions that can receive messages from the current agent.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 777,
+        "params_chars": 239,
+        "total_chars": 1072,
+        "est_tokens": 282
+      },
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ListMcpResourcesTool",
+      "canonical": "list_mcp_resources",
+      "category": "integrations",
+      "subcategory": "connectors",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Lists resources exposed by configured Model Context Protocol servers along with standard resource metadata.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 351,
+        "params_chars": 124,
+        "total_chars": 545,
+        "est_tokens": 143
+      },
+      "parameters": [
+        {
+          "name": "server",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "NotebookEdit",
+      "canonical": "edit_notebook",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Inserts, replaces, or deletes a single cell inside an existing Jupyter notebook file.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 619,
+        "params_chars": 935,
+        "total_chars": 1616,
+        "est_tokens": 425
+      },
+      "parameters": [
+        {
+          "name": "notebook_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cell_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "new_source",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cell_type",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "code",
+            "markdown"
+          ],
+          "description": ""
+        },
+        {
+          "name": "edit_mode",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "replace",
+            "insert",
+            "delete"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Read",
+      "canonical": "read_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Reads local file contents from an absolute path with optional line offset, limit, or page selection.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 790,
+        "params_chars": 1021,
+        "total_chars": 1867,
+        "est_tokens": 491
+      },
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "pages",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "allow_large",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ReadMcpResourceDirTool",
+      "canonical": "read_mcp_resource_dir",
+      "category": "integrations",
+      "subcategory": "connectors",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Lists immediate child entries of a directory resource hosted on a configured MCP server.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 513,
+        "params_chars": 209,
+        "total_chars": 798,
+        "est_tokens": 210
+      },
+      "parameters": [
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "uri",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ReadMcpResourceTool",
+      "canonical": "read_mcp_resource",
+      "category": "integrations",
+      "subcategory": "connectors",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Reads the contents of a specific resource identified by MCP server name and URI.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 234,
+        "params_chars": 199,
+        "total_chars": 500,
+        "est_tokens": 132
+      },
+      "parameters": [
+        {
+          "name": "server",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "uri",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ReportFindings",
+      "canonical": "report_findings",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Submits structured code-review findings as a typed list for rendering inside the host interface.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 574,
+        "params_chars": 283,
+        "total_chars": 913,
+        "est_tokens": 240
+      },
+      "parameters": [
+        {
+          "name": "level",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "description": ""
+        },
+        {
+          "name": "findings",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ScheduleWakeup",
+      "canonical": "schedule_wakeup",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Sets the delay and prompt for resuming self-paced work during a dynamic loop session.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3396,
+        "params_chars": 1455,
+        "total_chars": 4947,
+        "est_tokens": 1302
+      },
+      "parameters": [
+        {
+          "name": "delaySeconds",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "stop",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "noop",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "SendMessage",
+      "canonical": "agent_message",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Delivers a summarized message to another agent or teammate, optionally requesting an idle notification.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 4259,
+        "params_chars": 1190,
+        "total_chars": 5574,
+        "est_tokens": 1467
+      },
+      "parameters": [
+        {
+          "name": "to",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "notify_when_idle",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Skill",
+      "canonical": "invoke_skill",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Invokes a packaged skill containing specialized instructions and workflows configured for a task type.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1417,
+        "params_chars": 260,
+        "total_chars": 1734,
+        "est_tokens": 456
+      },
+      "parameters": [
+        {
+          "name": "skill",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "args",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "TaskStop",
+      "canonical": "task_stop",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Terminates a running background task or shell process identified by its task or shell ID.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 364,
+        "params_chars": 321,
+        "total_chars": 742,
+        "est_tokens": 195
+      },
+      "parameters": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "shell_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "WebFetch",
+      "canonical": "fetch_url",
+      "category": "web_browser",
+      "subcategory": "web_fetch",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Fetches a URL as markdown and runs a supplied prompt over its content using a fast model.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 469,
+        "params_chars": 461,
+        "total_chars": 985,
+        "est_tokens": 259
+      },
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "WebSearch",
+      "canonical": "web_search",
+      "category": "web_browser",
+      "subcategory": "web_search",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Searches the web for a query with optional domain allow or block filters and returns result blocks.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 334,
+        "params_chars": 371,
+        "total_chars": 762,
+        "est_tokens": 201
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "allowed_domains",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "blocked_domains",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Workflow",
+      "canonical": "workflow_execution",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Executes a deterministic background workflow script that orchestrates multiple subagents and accepts resume IDs.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3480,
+        "params_chars": 1877,
+        "total_chars": 5455,
+        "est_tokens": 1436
+      },
+      "parameters": [
+        {
+          "name": "script",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "args",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "scriptPath",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "resumeFromRunId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Write",
+      "canonical": "create_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Writes full content to a local file path, creating parent directories or replacing existing content.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 240,
+        "params_chars": 266,
+        "total_chars": 555,
+        "est_tokens": 146
+      },
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__add_slide",
+      "canonical": "add_slide",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Appends a new slide to a presentation deck and returns a compact receipt or full slide content.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 801,
+        "params_chars": 783,
+        "total_chars": 1666,
+        "est_tokens": 438
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide",
+          "type": "unknown",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_content",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "embed_assets",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "after_slide_id",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "section_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_slide_ids",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_sections_hash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__ask_slide_question",
+      "canonical": "ask_slide_question",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Posts a question in a slide's review chat with optional multiple-choice answer suggestions.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 367,
+        "params_chars": 494,
+        "total_chars": 948,
+        "est_tokens": 249
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "question",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__cancel_slide_question",
+      "canonical": "cancel_slide_question",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Retires an outdated slide question while keeping any prior human replies intact in chat.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 79,
+        "params_chars": 327,
+        "total_chars": 491,
+        "est_tokens": 129
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "event_id",
+          "type": "integer",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__capture_artifact",
+      "canonical": "capture_artifact",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Renders and captures a screenshot of a live artifact alongside exact revision and viewport metadata.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 410,
+        "params_chars": 585,
+        "total_chars": 1080,
+        "est_tokens": 284
+      },
+      "parameters": [
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "elapsed_ms",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "full_page",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "revision",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "return_image",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__capture_contact_sheet",
+      "canonical": "capture_contact_sheet",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Produces a paginated overview image showing thumbnails of completed and hidden slides in a deck.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 707,
+        "params_chars": 598,
+        "total_chars": 1402,
+        "est_tokens": 369
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_ids",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "full",
+            "draft"
+          ],
+          "description": ""
+        },
+        {
+          "name": "return_image",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_hidden",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__capture_element_alternative",
+      "canonical": "capture_element_alternative",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Renders a full-slide visual preview for a proposed element option using the offline renderer.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 399,
+        "params_chars": 426,
+        "total_chars": 922,
+        "est_tokens": 243
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "element_option_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "context_hash",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "return_image",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__capture_slide",
+      "canonical": "capture_slide",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Captures a full-resolution rendered image of a specific slide with version and reveal metadata.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 577,
+        "params_chars": 599,
+        "total_chars": 1263,
+        "est_tokens": 332
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "stage",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "elapsed_ms",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "reduced_motion",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "full",
+            "draft"
+          ],
+          "description": ""
+        },
+        {
+          "name": "return_image",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__capture_slide_design",
+      "canonical": "capture_slide_design",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Captures an image of a frozen slide design proposal without modifying the active slide.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 198,
+        "params_chars": 331,
+        "total_chars": 617,
+        "est_tokens": 162
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "design_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "return_image",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__check_slide_text",
+      "canonical": "check_slide_text",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Runs local OCR on a captured slide image to verify visible text matches expected content.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 348,
+        "params_chars": 413,
+        "total_chars": 845,
+        "est_tokens": 222
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "capture_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_text",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__create_design_pack",
+      "canonical": "create_design_pack",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Scaffolds and registers a reusable presentation design pack including viewer assets, CSS, and guidance.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 179,
+        "params_chars": 322,
+        "total_chars": 585,
+        "est_tokens": 154
+      },
+      "parameters": [
+        {
+          "name": "design_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "css",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__create_presentation",
+      "canonical": "create_presentation",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Creates a new presentation deck with a cover slide and stores the supplied brief as context.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 720,
+        "params_chars": 575,
+        "total_chars": 1386,
+        "est_tokens": 365
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "design_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "brief",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "files",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_content",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__create_project",
+      "canonical": "create_project",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Creates a shared project brief grouping related artifacts without enforcing a fixed template.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 81,
+        "params_chars": 160,
+        "total_chars": 319,
+        "est_tokens": 84
+      },
+      "parameters": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__create_project_folder",
+      "canonical": "create_project_folder",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Creates a navigation folder in the project tree using the current tree hash for concurrency safety.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 84,
+        "params_chars": 253,
+        "total_chars": 422,
+        "est_tokens": 111
+      },
+      "parameters": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_tree_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "parent_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__export_powerpoint",
+      "canonical": "export_powerpoint",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Returns a download URL for exporting the current presentation deck as a PowerPoint file.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 139,
+        "params_chars": 81,
+        "total_chars": 304,
+        "est_tokens": 80
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_artifact",
+      "canonical": "get_artifact",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads an artifact's file manifest and current revision alongside optional released review feedback.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 85,
+        "params_chars": 176,
+        "total_chars": 337,
+        "est_tokens": 89
+      },
+      "parameters": [
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_feedback",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_authoring_guide",
+      "canonical": "get_authoring_guide",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Loads topic-specific authoring or brand guidance documentation on demand with hash-based caching.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 259,
+        "params_chars": 474,
+        "total_chars": 819,
+        "est_tokens": 216
+      },
+      "parameters": [
+        {
+          "name": "topic",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "workflow",
+            "live_review",
+            "visual_review",
+            "text_review",
+            "interactive_html",
+            "design_import",
+            "design_guide",
+            "design_context",
+            "artifacts",
+            "slide_designs"
+          ],
+          "description": ""
+        },
+        {
+          "name": "design_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "known_hash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_capture_status",
+      "canonical": "get_capture_status",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reports renderer queue status and readiness, optionally probing whether the sandbox browser launches.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 174,
+        "params_chars": 90,
+        "total_chars": 348,
+        "est_tokens": 92
+      },
+      "parameters": [
+        {
+          "name": "probe_renderer",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_deleted_slides",
+      "canonical": "get_deleted_slides",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Lists recently deleted slides in a deck so agents can recover or avoid reusing those IDs.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 79,
+        "params_chars": 81,
+        "total_chars": 242,
+        "est_tokens": 64
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_design_assets",
+      "canonical": "get_design_assets",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Locates source template masters, custom artwork, fonts, and reference files for a design or deck.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 336,
+        "params_chars": 165,
+        "total_chars": 586,
+        "est_tokens": 154
+      },
+      "parameters": [
+        {
+          "name": "design_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_design_context",
+      "canonical": "get_design_context",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Returns a design pack's source file inventory, local paths, and inert download references.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 346,
+        "params_chars": 83,
+        "total_chars": 515,
+        "est_tokens": 136
+      },
+      "parameters": [
+        {
+          "name": "design_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_design_file",
+      "canonical": "get_design_file",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads a single text file inside a design pack along with its expected content hash.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 80,
+        "params_chars": 160,
+        "total_chars": 319,
+        "est_tokens": 84
+      },
+      "parameters": [
+        {
+          "name": "design_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_element_alternative",
+      "canonical": "get_element_alternative",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads an immutable slide-element proposal fragment together with its target and context hashes.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 85,
+        "params_chars": 339,
+        "total_chars": 511,
+        "est_tokens": 134
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "element_option_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "context_hash",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_element_alternatives",
+      "canonical": "get_element_alternatives",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Lists available element-option groups, preview context, and recorded human decisions for a slide.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 251,
+        "params_chars": 414,
+        "total_chars": 757,
+        "est_tokens": 199
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cursor",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "decision_cursor",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "set_id",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_live_review_status",
+      "canonical": "get_live_review_status",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Checks the status of an active host review hook lease for a deck or artifact target.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 198,
+        "params_chars": 167,
+        "total_chars": 455,
+        "est_tokens": 120
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_presentation",
+      "canonical": "get_presentation",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads the complete contents of a presentation deck, optionally omitting unchanged rules by hash.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 80,
+        "params_chars": 171,
+        "total_chars": 331,
+        "est_tokens": 87
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "known_rules_hash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_presentation_design_sync",
+      "canonical": "get_presentation_design_sync",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Previews pending theme and asset updates from a deck's base design pack with conflict checks.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 88,
+        "params_chars": 81,
+        "total_chars": 261,
+        "est_tokens": 69
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_presentation_outline",
+      "canonical": "get_presentation_outline",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads slide titles, order, and revision tokens, optionally including brief context or source slides.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 338,
+        "params_chars": 442,
+        "total_chars": 872,
+        "est_tokens": 229
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_context",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "known_rules_hash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "source_slide_ids",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "begin_self_review",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_presentation_theme",
+      "canonical": "get_presentation_theme",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads a deck's custom author CSS and expected hash while excluding managed viewer stylesheets.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 160,
+        "params_chars": 81,
+        "total_chars": 329,
+        "est_tokens": 87
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_project_tree",
+      "canonical": "get_project_tree",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Returns the folder hierarchy, project references, and current concurrency hash without full briefs.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 85,
+        "params_chars": 2,
+        "total_chars": 167,
+        "est_tokens": 44
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__artifact-studio__get_slide",
+      "canonical": "get_slide",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads complete slide source code, speaker notes, and expected hash for safe editing.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 620,
+        "params_chars": 352,
+        "total_chars": 1052,
+        "est_tokens": 277
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_feedback",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_interactive_html",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_slide_design",
+      "canonical": "get_slide_design",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads an immutable whole-slide design proposal including audience source and feedback hash.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 82,
+        "params_chars": 244,
+        "total_chars": 406,
+        "est_tokens": 107
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "design_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_slide_designs",
+      "canonical": "get_slide_designs",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Lists available whole-slide design proposals, recorded human selections, and preview pointers.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 77,
+        "params_chars": 414,
+        "total_chars": 572,
+        "est_tokens": 151
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cursor",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "decision_cursor",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "set_id",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_slide_questions",
+      "canonical": "get_slide_questions",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Lists pending or optionally resolved review questions attached to a slide or entire deck.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 180,
+        "params_chars": 254,
+        "total_chars": 519,
+        "est_tokens": 137
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_resolved",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__get_working_context",
+      "canonical": "get_working_context",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Returns a compact startup summary with user rules and references for a design, deck, or artifact.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1263,
+        "params_chars": 893,
+        "total_chars": 2257,
+        "est_tokens": 594
+      },
+      "parameters": [
+        {
+          "name": "design_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "compact",
+            "full"
+          ],
+          "description": ""
+        },
+        {
+          "name": "known_rules_hash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "known_guide_hash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_discovery",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "known_presentation_guide_hash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "compact_sources",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__import_design_asset",
+      "canonical": "import_design_asset",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Copies a staged source file into a design pack's assets directory and returns metadata only.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 157,
+        "params_chars": 339,
+        "total_chars": 581,
+        "est_tokens": 153
+      },
+      "parameters": [
+        {
+          "name": "design_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "source_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "asset_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_sha256",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__import_powerpoint",
+      "canonical": "import_powerpoint",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Imports a base64-encoded PowerPoint file into a project as an editable presentation deck.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 234,
+        "params_chars": 329,
+        "total_chars": 648,
+        "est_tokens": 171
+      },
+      "parameters": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "data_base64",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__import_presentation_asset",
+      "canonical": "import_presentation_asset",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Copies a local media, font, stylesheet, or script file into a deck's assets directory.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 453,
+        "params_chars": 337,
+        "total_chars": 884,
+        "est_tokens": 233
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "source_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "asset_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_sha256",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__list_artifacts",
+      "canonical": "list_artifacts",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Searches and pages through artifacts filtered by project, kind, or keyword query.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 81,
+        "params_chars": 403,
+        "total_chars": 562,
+        "est_tokens": 148
+      },
+      "parameters": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__list_design_contexts",
+      "canonical": "list_design_contexts",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Lists reusable slide design packs and file-based design references separate from active decks.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 238,
+        "params_chars": 108,
+        "total_chars": 433,
+        "est_tokens": 114
+      },
+      "parameters": [
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "all",
+            "slide_pack",
+            "references"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__list_libraries",
+      "canonical": "list_libraries",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Discover external local and GitHub presentation reference libraries and configured sync destinations.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 81,
+        "params_chars": 2,
+        "total_chars": 161,
+        "est_tokens": 42
+      },
+      "parameters": []
+    },
+    {
+      "name": "mcp__artifact-studio__list_library_files",
+      "canonical": "list_library_files",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Lists presentations, masters, and assets stored inside a registered presentation reference library.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 81,
+        "params_chars": 84,
+        "total_chars": 247,
+        "est_tokens": 65
+      },
+      "parameters": [
+        {
+          "name": "library_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__list_presentation_assets",
+      "canonical": "list_presentation_assets",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Lists deck-local assets with relative paths, sizes, and content hashes without returning binary data.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 260,
+        "params_chars": 322,
+        "total_chars": 673,
+        "est_tokens": 177
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__list_projects",
+      "canonical": "list_projects",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Searches and pages through presentation projects using optional query filters and pagination.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 83,
+        "params_chars": 241,
+        "total_chars": 401,
+        "est_tokens": 106
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__move_project_to_folder",
+      "canonical": "move_project_to_folder",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Moves an existing project into a target folder or root using the current tree hash.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 85,
+        "params_chars": 258,
+        "total_chars": 429,
+        "est_tokens": 113
+      },
+      "parameters": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_tree_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "folder_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__prepare_interactive_html",
+      "canonical": "prepare_interactive_html",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Embeds local assets into an isolated interactive HTML document without executing embedded code.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 271,
+        "params_chars": 246,
+        "total_chars": 608,
+        "est_tokens": 160
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_theme",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__publish_element_alternatives",
+      "canonical": "publish_element_alternatives",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Publishes alternative proposals for a static slide element without altering the live slide.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 603,
+        "params_chars": 680,
+        "total_chars": 1383,
+        "est_tokens": 364
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "target_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "headline",
+            "text",
+            "graphic"
+          ],
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_content_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__publish_slide_designs",
+      "canonical": "publish_slide_designs",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Publishes up to five named whole-slide design proposals without replacing the current slide.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 434,
+        "params_chars": 418,
+        "total_chars": 943,
+        "est_tokens": 248
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_content_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__read_artifact_feedback",
+      "canonical": "read_artifact_feedback",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads released review feedback requests for an artifact with cursor-based pagination and revision hashes.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 241,
+        "params_chars": 267,
+        "total_chars": 597,
+        "est_tokens": 157
+      },
+      "parameters": [
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "after_delivery_id",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "known_rules_hash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__read_artifact_files",
+      "canonical": "read_artifact_files",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads artifact-owned text files with SHA-256 cache validation and optional byte-range pagination.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 169,
+        "params_chars": 593,
+        "total_chars": 847,
+        "est_tokens": 223
+      },
+      "parameters": [
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "revision",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "known_hashes",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "max_bytes",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "encoding",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "utf-8",
+            "base64"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__read_design_requests",
+      "canonical": "read_design_requests",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads messages and attachments from the design-library request chat with optional short polling.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 220,
+        "params_chars": 177,
+        "total_chars": 484,
+        "est_tokens": 127
+      },
+      "parameters": [
+        {
+          "name": "after_event_id",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "wait_seconds",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__read_feedback",
+      "canonical": "read_feedback",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads released presentation review feedback using a cursor and optional short wait timeout.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 400,
+        "params_chars": 450,
+        "total_chars": 932,
+        "est_tokens": 245
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "after_delivery_id",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "known_rules_hash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "known_design_requests_hash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "wait_seconds",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__read_library_file",
+      "canonical": "read_library_file",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Reads a small text reference file or returns a local path and URL for binary library assets.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 163,
+        "params_chars": 161,
+        "total_chars": 407,
+        "est_tokens": 107
+      },
+      "parameters": [
+        {
+          "name": "library_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__read_slide_reference",
+      "canonical": "read_slide_reference",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Fetch a pinned human review reference's frozen thumbnail or editable source snippet.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 86,
+        "params_chars": 350,
+        "total_chars": 520,
+        "est_tokens": 137
+      },
+      "parameters": [
+        {
+          "name": "target",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "deck",
+            "project"
+          ],
+          "description": ""
+        },
+        {
+          "name": "target_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "pin_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "view",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "source",
+            "thumbnail"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__record_design_self_revision",
+      "canonical": "record_design_self_revision",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Record a visual revision pass by logging before and after delivery hashes for a deck.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 73,
+        "params_chars": 349,
+        "total_chars": 513,
+        "est_tokens": 135
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "before_delivery_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "after_delivery_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__refresh_library",
+      "canonical": "refresh_library",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Pulls latest references from a registered presentation library without modifying canonical decks.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 83,
+        "params_chars": 84,
+        "total_chars": 246,
+        "est_tokens": 65
+      },
+      "parameters": [
+        {
+          "name": "library_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__register_artifact",
+      "canonical": "register_artifact",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Copies an authored local file or directory tree into a project as a registered artifact.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 315,
+        "params_chars": 488,
+        "total_chars": 888,
+        "est_tokens": 234
+      },
+      "parameters": [
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "source_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "entrypoint",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__register_design",
+      "canonical": "register_design",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Registers an existing local design bundle so it can be reused across presentation projects.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 168,
+        "params_chars": 163,
+        "total_chars": 412,
+        "est_tokens": 108
+      },
+      "parameters": [
+        {
+          "name": "folder_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "design",
+          "type": "unknown",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__register_library",
+      "canonical": "register_library",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Registers a user-selected folder or GitHub repository as a presentation reference library.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 220,
+        "params_chars": 261,
+        "total_chars": 564,
+        "est_tokens": 148
+      },
+      "parameters": [
+        {
+          "name": "location",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "sync_enabled",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "auto_sync_enabled",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__remove_slide",
+      "canonical": "remove_slide",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Removes a specified slide from a presentation deck while preserving its source in revision history.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 85,
+        "params_chars": 248,
+        "total_chars": 409,
+        "est_tokens": 108
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__reorder_slides",
+      "canonical": "reorder_slides",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Updates slide order and optional section assignments using optimistic concurrency checks.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 265,
+        "params_chars": 524,
+        "total_chars": 870,
+        "est_tokens": 229
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_ids",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_slide_ids",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_content",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "sections",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_sections_hash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__reply_to_artifact_feedback",
+      "canonical": "reply_to_artifact_feedback",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Posts a brief reply to released artifact review feedback without exposing unpublished drafts.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 81,
+        "params_chars": 416,
+        "total_chars": 587,
+        "est_tokens": 154
+      },
+      "parameters": [
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "content_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "reply_to",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__reply_to_design_request",
+      "canonical": "reply_to_design_request",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Posts a status reply to a design-library request chat event with optional registered design ID.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 158,
+        "params_chars": 438,
+        "total_chars": 685,
+        "est_tokens": 180
+      },
+      "parameters": [
+        {
+          "name": "event_id",
+          "type": "integer",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "working",
+            "needs_input",
+            "ready"
+          ],
+          "description": ""
+        },
+        {
+          "name": "design_id",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__reply_to_feedback",
+      "canonical": "reply_to_feedback",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Posts an agent reply to presentation review feedback, optionally linked to a specific slide or event.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 163,
+        "params_chars": 409,
+        "total_chars": 655,
+        "est_tokens": 172
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "event_id",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__revise_artifact",
+      "canonical": "revise_artifact",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Atomically publishes a changed set of artifact files while keeping prior revisions and unrelated files.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 236,
+        "params_chars": 336,
+        "total_chars": 654,
+        "est_tokens": 172
+      },
+      "parameters": [
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "files",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_revision",
+          "type": "unknown",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__revise_slide",
+      "canonical": "revise_slide",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Applies a patched edit to a slide using hash guards and returns a compact change receipt.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 331,
+        "params_chars": 587,
+        "total_chars": 998,
+        "est_tokens": 263
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "slide_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "request_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "patch",
+          "type": "unknown",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_content",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "embed_assets",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__set_default_design",
+      "canonical": "set_default_design",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Sets the user's preferred default design pack for future presentation decks in this workspace.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 77,
+        "params_chars": 83,
+        "total_chars": 242,
+        "est_tokens": 64
+      },
+      "parameters": [
+        {
+          "name": "design_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__set_presentation_sections",
+      "canonical": "set_presentation_sections",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Defines and orders slide section groups without changing individual slide contents or approvals.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 322,
+        "params_chars": 346,
+        "total_chars": 761,
+        "est_tokens": 200
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "sections",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_slide_ids",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_sections_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__start_live_review",
+      "canonical": "start_live_review",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Requests host review hooks to monitor live feedback on an artifact, deck, or design inbox.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 407,
+        "params_chars": 255,
+        "total_chars": 751,
+        "est_tokens": 198
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_guide",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__stop_live_review",
+      "canonical": "stop_live_review",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Pauses the host review hook lease for a session while preserving any queued feedback.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 337,
+        "params_chars": 167,
+        "total_chars": 589,
+        "est_tokens": 155
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__sync_presentation_design",
+      "canonical": "sync_presentation_design",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Applies pending design-pack updates to a deck while preserving slides, notes, and local assets.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 251,
+        "params_chars": 251,
+        "total_chars": 593,
+        "est_tokens": 156
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "overwrite",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__sync_presentations",
+      "canonical": "sync_presentations",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Snapshots one or more presentation decks into an enabled private repository destination.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 254,
+        "params_chars": 166,
+        "total_chars": 505,
+        "est_tokens": 133
+      },
+      "parameters": [
+        {
+          "name": "library_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "deck_id",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__update_presentation_context",
+      "canonical": "update_presentation_context",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Saves or appends markdown context notes for a presentation deck using optimistic hash checking.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 151,
+        "params_chars": 342,
+        "total_chars": 589,
+        "est_tokens": 155
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "markdown",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "replace",
+            "append"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__update_presentation_theme",
+      "canonical": "update_presentation_theme",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Replaces a presentation deck's custom author CSS while keeping managed viewer styles intact.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 260,
+        "params_chars": 243,
+        "total_chars": 595,
+        "est_tokens": 157
+      },
+      "parameters": [
+        {
+          "name": "deck_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "css",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_hash",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__artifact-studio__write_design_file",
+      "canonical": "write_design_file",
+      "category": "ui_artifacts",
+      "subcategory": "artifacts_docs",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "artifact-studio",
+      "wire_flags": null,
+      "description": "Creates or updates a text file inside a design pack using hash-based optimistic concurrency.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 165,
+        "params_chars": 324,
+        "total_chars": 572,
+        "est_tokens": 151
+      },
+      "parameters": [
+        {
+          "name": "design_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expected_hash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__lux__lux_add_comment",
+      "canonical": "lux_add_comment",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "lux",
+      "wire_flags": null,
+      "description": "Pins an agent-authored review comment onto a DOM element inside the connected browser session.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 195,
+        "params_chars": 987,
+        "total_chars": 1249,
+        "est_tokens": 329
+      },
+      "parameters": [
+        {
+          "name": "targetSelector",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "agentId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "pathname",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "serverUrl",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__lux__lux_capture_visual",
+      "canonical": "lux_capture_visual",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "lux",
+      "wire_flags": null,
+      "description": "Captures a PNG screenshot and layout diagnostics for the viewport or a CSS selector in-browser.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 143,
+        "params_chars": 1076,
+        "total_chars": 1289,
+        "est_tokens": 339
+      },
+      "parameters": [
+        {
+          "name": "selector",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "viewport",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "desktop",
+            "tablet",
+            "mobile"
+          ],
+          "description": ""
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "draft",
+            "full"
+          ],
+          "description": ""
+        },
+        {
+          "name": "includeOverlay",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "serverUrl",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__lux__lux_get_pending_review",
+      "canonical": "lux_get_pending_review",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "lux",
+      "wire_flags": null,
+      "description": "Retrieves pending comments, walkthroughs, variant decisions, and DOM edits from the browser session.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 137,
+        "params_chars": 956,
+        "total_chars": 1167,
+        "est_tokens": 307
+      },
+      "parameters": [
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "serverUrl",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "afterCursor",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "waitForFeedbackMs",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "includeRawJson",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__lux__lux_get_session",
+      "canonical": "lux_get_session",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "lux",
+      "wire_flags": null,
+      "description": "Returns detailed information for a recorded visual edit and comment session by identifier.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 44,
+        "params_chars": 564,
+        "total_chars": 675,
+        "est_tokens": 178
+      },
+      "parameters": [
+        {
+          "name": "sessionId",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "serverUrl",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "includeRawJson",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__lux__lux_list_sessions",
+      "canonical": "lux_list_sessions",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "lux",
+      "wire_flags": null,
+      "description": "Lists recorded visual edit and comment sessions filtered by optional status metadata.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 47,
+        "params_chars": 406,
+        "total_chars": 522,
+        "est_tokens": 137
+      },
+      "parameters": [
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "draft",
+            "submitted",
+            "in_progress",
+            "implemented",
+            "resolved",
+            "all"
+          ],
+          "description": ""
+        },
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "serverUrl",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__lux__lux_propose_variants",
+      "canonical": "lux_propose_variants",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "lux",
+      "wire_flags": null,
+      "description": "Proposes two to four interactive visual or structural variants for a targeted CSS selector.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 179,
+        "params_chars": 1301,
+        "total_chars": 1552,
+        "est_tokens": 408
+      },
+      "parameters": [
+        {
+          "name": "targetSelector",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expectedHash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "variants",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "resolveSessionId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "reply",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "serverUrl",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__lux__lux_reply_to_comment",
+      "canonical": "lux_reply_to_comment",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "lux",
+      "wire_flags": null,
+      "description": "Posts a reply to an existing browser comment pin while keeping its thread open.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 157,
+        "params_chars": 992,
+        "total_chars": 1221,
+        "est_tokens": 321
+      },
+      "parameters": [
+        {
+          "name": "annotationId",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "sessionId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "agentId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "serverUrl",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__lux__lux_resolve_comment",
+      "canonical": "lux_resolve_comment",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "lux",
+      "wire_flags": null,
+      "description": "Removes an existing browser comment pin after its associated review thread is completed.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 163,
+        "params_chars": 504,
+        "total_chars": 738,
+        "est_tokens": 194
+      },
+      "parameters": [
+        {
+          "name": "annotationId",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "sessionId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "serverUrl",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__lux__lux_resolve_review",
+      "canonical": "lux_resolve_review",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "lux",
+      "wire_flags": null,
+      "description": "Marks a visual review session as implemented after applying code edits and recording selectors.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 278,
+        "params_chars": 1233,
+        "total_chars": 1581,
+        "est_tokens": 416
+      },
+      "parameters": [
+        {
+          "name": "sessionId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "implemented",
+            "resolved"
+          ],
+          "description": ""
+        },
+        {
+          "name": "reply",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "expectedHash",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "modifiedSelectors",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "serverUrl",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "mcp__lux__lux_wait_for_feedback",
+      "canonical": "lux_wait_for_feedback",
+      "category": "ui_artifacts",
+      "subcategory": "ui_widgets",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": "lux",
+      "wire_flags": null,
+      "description": "Waits for new browser review feedback or a newly connected browser tab after a cursor.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 109,
+        "params_chars": 1072,
+        "total_chars": 1254,
+        "est_tokens": 330
+      },
+      "parameters": [
+        {
+          "name": "afterCursor",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "waitMs",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "claim",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "waitForClient",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "includeRawJson",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "workspaceDir",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "serverUrl",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    }
+  ]
+}

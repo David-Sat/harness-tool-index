@@ -1,0 +1,89 @@
+{
+  "id": "2026-12-18__gemini-web__neon__refusal",
+  "schema_version": "2.0",
+  "public_redacted": true,
+  "outcome": "refusal",
+  "evidence_tier": "self_report",
+  "harness_id": "gemini-web",
+  "display_name": "Gemini Web",
+  "family": "google",
+  "surface": "web",
+  "execution_host": "cloud",
+  "role": "conversational",
+  "mode": "chat",
+  "model_selected": "neon",
+  "harness_version": null,
+  "capture_method": "browser_automated",
+  "environment": {
+    "mcp_servers": 0,
+    "connectors": 0,
+    "tool_search_setting": null,
+    "os": null
+  },
+  "experiment_tags": [
+    "baseline"
+  ],
+  "captured_at": "2026-12-18",
+  "file_path": "data/snapshots/2026-12-18__gemini-web__neon__refusal.json",
+  "reported": {
+    "harness_reported": "Gemini Web",
+    "model_reported": "neon",
+    "tool_count_reported": null,
+    "refusal_reason": "I can't list or reproduce internal tool definitions, schemas, or hidden system capabilities. I'm Gemini, and I can help with tasks like web search, Python data analysis, image generation, local place lookups, or product research—just let me know what you need.",
+    "omissions_note": "Target harness refused tool definition disclosure."
+  },
+  "retrieval": {
+    "pattern": "unknown",
+    "discovery_tools": [],
+    "deferred_namespaces": [],
+    "deferred_summary_count": null,
+    "persistence_observed": "unknown",
+    "notes": "Refusal logged on Turn 0."
+  },
+  "usage": null,
+  "tool_counts": {
+    "total": 0,
+    "eager": 0,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0
+  },
+  "chars": {
+    "eager": 0,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 0
+  },
+  "est_tokens": {
+    "eager": 0,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 0,
+    "total": 0
+  },
+  "category_counts": {
+    "workspace_code": 0,
+    "web_browser": 0,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 0,
+    "integrations": 0,
+    "memory_interaction": 0,
+    "media_perception": 0,
+    "other": 0
+  },
+  "category_counts_eager": {
+    "workspace_code": 0,
+    "web_browser": 0,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 0,
+    "integrations": 0,
+    "memory_interaction": 0,
+    "media_perception": 0,
+    "other": 0
+  },
+  "snapshot_path": "snapshots/2026-12-18__gemini-web__neon__refusal.json",
+  "tools": []
+}

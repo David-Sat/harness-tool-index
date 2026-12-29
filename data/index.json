@@ -1,0 +1,2823 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-29T13:22:09.743Z",
+  "public_redacted": true,
+  "harnesses": {
+    "claude-web": {
+      "display_name": "Claude Web",
+      "family": "anthropic",
+      "surface": "web",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "claude-mobile": {
+      "display_name": "Claude Mobile",
+      "family": "anthropic",
+      "surface": "mobile",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "claude-desktop-chat": {
+      "display_name": "Claude Desktop (Chat)",
+      "family": "anthropic",
+      "surface": "desktop",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "hybrid"
+    },
+    "claude-desktop-code": {
+      "display_name": "Claude Code (Desktop)",
+      "family": "anthropic",
+      "surface": "desktop",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "claude-desktop-cowork": {
+      "display_name": "Claude Cowork (Desktop)",
+      "family": "anthropic",
+      "surface": "desktop",
+      "role": "knowledge_work",
+      "default_mode": "cowork",
+      "default_execution_host": "local_vm"
+    },
+    "claude-code-cli": {
+      "display_name": "Claude Code (CLI)",
+      "family": "anthropic",
+      "surface": "cli",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "claude-code-cloud": {
+      "display_name": "Claude Code (Cloud)",
+      "family": "anthropic",
+      "surface": "web",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "cloud"
+    },
+    "chatgpt-web": {
+      "display_name": "ChatGPT Web",
+      "family": "openai",
+      "surface": "web",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "chatgpt-mobile": {
+      "display_name": "ChatGPT Mobile",
+      "family": "openai",
+      "surface": "mobile",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "chatgpt-desktop": {
+      "display_name": "ChatGPT Desktop",
+      "family": "openai",
+      "surface": "desktop",
+      "role": "knowledge_work",
+      "default_mode": "chat",
+      "default_execution_host": "hybrid"
+    },
+    "codex-desktop": {
+      "display_name": "Codex (Desktop)",
+      "family": "openai",
+      "surface": "desktop",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "codex-cli": {
+      "display_name": "Codex (CLI)",
+      "family": "openai",
+      "surface": "cli",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "codex-cloud": {
+      "display_name": "Codex (Cloud)",
+      "family": "openai",
+      "surface": "web",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "cloud"
+    },
+    "gemini-web": {
+      "display_name": "Gemini Web",
+      "family": "google",
+      "surface": "web",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "gemini-mobile": {
+      "display_name": "Gemini Mobile",
+      "family": "google",
+      "surface": "mobile",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "gemini-cli": {
+      "display_name": "Gemini CLI",
+      "family": "google",
+      "surface": "cli",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "antigravity-app": {
+      "display_name": "Antigravity (Desktop)",
+      "family": "google",
+      "surface": "desktop",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "antigravity-ide": {
+      "display_name": "Antigravity (IDE)",
+      "family": "google",
+      "surface": "ide",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "antigravity-cli": {
+      "display_name": "Antigravity (CLI)",
+      "family": "google",
+      "surface": "cli",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "perplexity-web": {
+      "display_name": "Perplexity Web",
+      "family": "perplexity",
+      "surface": "web",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "perplexity-mobile": {
+      "display_name": "Perplexity Mobile",
+      "family": "perplexity",
+      "surface": "mobile",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "perplexity-comet": {
+      "display_name": "Perplexity Comet",
+      "family": "perplexity",
+      "surface": "desktop",
+      "role": "knowledge_work",
+      "default_mode": "browser",
+      "default_execution_host": "hybrid"
+    },
+    "grok-web": {
+      "display_name": "Grok Web",
+      "family": "xai",
+      "surface": "web",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "grok-mobile": {
+      "display_name": "Grok Mobile",
+      "family": "xai",
+      "surface": "mobile",
+      "role": "conversational",
+      "default_mode": "chat",
+      "default_execution_host": "cloud"
+    },
+    "cursor-ide": {
+      "display_name": "Cursor (IDE)",
+      "family": "cursor",
+      "surface": "ide",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "cursor-cloud": {
+      "display_name": "Cursor Cloud Agents",
+      "family": "cursor",
+      "surface": "web",
+      "role": "autonomous",
+      "default_mode": "code",
+      "default_execution_host": "cloud"
+    },
+    "devin-cloud": {
+      "display_name": "Devin (Cloud)",
+      "family": "cognition",
+      "surface": "web",
+      "role": "autonomous",
+      "default_mode": "code",
+      "default_execution_host": "cloud"
+    },
+    "devin-desktop": {
+      "display_name": "Devin (Desktop)",
+      "family": "cognition",
+      "surface": "desktop",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "hybrid"
+    },
+    "opencode-cli": {
+      "display_name": "OpenCode (CLI)",
+      "family": "opencode",
+      "surface": "cli",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    },
+    "hermes-cli": {
+      "display_name": "Hermes (CLI)",
+      "family": "nous",
+      "surface": "cli",
+      "role": "autonomous",
+      "default_mode": "autonomous",
+      "default_execution_host": "local"
+    },
+    "pi-cli": {
+      "display_name": "Pi (CLI)",
+      "family": "pi",
+      "surface": "cli",
+      "role": "coding",
+      "default_mode": "code",
+      "default_execution_host": "local"
+    }
+  },
+  "categories": [
+    {
+      "id": "workspace_code",
+      "name": "Workspace & Code",
+      "description": "Local files, shell execution, and codebase search.",
+      "subcategories": [
+        {
+          "id": "file_ops",
+          "name": "File Operations"
+        },
+        {
+          "id": "execution",
+          "name": "Execution & Shell"
+        },
+        {
+          "id": "search",
+          "name": "Codebase Search"
+        }
+      ]
+    },
+    {
+      "id": "web_browser",
+      "name": "Web & Browser",
+      "description": "General web search, URL fetching, and browser automation.",
+      "subcategories": [
+        {
+          "id": "web_search",
+          "name": "Web Search"
+        },
+        {
+          "id": "web_fetch",
+          "name": "Web Fetch"
+        },
+        {
+          "id": "browser_automation",
+          "name": "Browser Automation"
+        }
+      ]
+    },
+    {
+      "id": "domain_data",
+      "name": "Domain & Live Data",
+      "description": "Structured vertical data APIs for finance, weather, sports, places, and live lookups.",
+      "subcategories": [
+        {
+          "id": "finance",
+          "name": "Finance & Markets"
+        },
+        {
+          "id": "live_data",
+          "name": "Weather, Sports, Places & Live Data"
+        }
+      ]
+    },
+    {
+      "id": "ui_artifacts",
+      "name": "Rich UI & Artifacts",
+      "description": "Inline interactive UI cards, generative widgets, hosted artifacts, and first-party docs.",
+      "subcategories": [
+        {
+          "id": "ui_widgets",
+          "name": "UI Widgets & Cards"
+        },
+        {
+          "id": "artifacts_docs",
+          "name": "Artifacts & Docs"
+        }
+      ]
+    },
+    {
+      "id": "agents_scheduling",
+      "name": "Agents & Scheduling",
+      "description": "Subagents, orchestration, timers, cron, and background tasks.",
+      "subcategories": [
+        {
+          "id": "orchestration",
+          "name": "Orchestration & Subagents"
+        },
+        {
+          "id": "scheduling",
+          "name": "Scheduling & Tasks"
+        },
+        {
+          "id": "session_mgmt",
+          "name": "Session Management"
+        }
+      ]
+    },
+    {
+      "id": "integrations",
+      "name": "Integrations",
+      "description": "Third-party MCPs, external services, and plugin management.",
+      "subcategories": [
+        {
+          "id": "connectors",
+          "name": "External Connectors"
+        },
+        {
+          "id": "plugins",
+          "name": "Plugins & Skills"
+        }
+      ]
+    },
+    {
+      "id": "memory_interaction",
+      "name": "Memory & Interaction",
+      "description": "Cross-session memory, user prompts, settings, and app/UI chrome control.",
+      "subcategories": [
+        {
+          "id": "memory",
+          "name": "Memory & Context"
+        },
+        {
+          "id": "interaction",
+          "name": "User Interaction & Settings"
+        },
+        {
+          "id": "ui_control",
+          "name": "App & UI Control"
+        }
+      ]
+    },
+    {
+      "id": "media_perception",
+      "name": "Media & Multimodal",
+      "description": "Image, video, and audio generation alongside multimodal visual inspection.",
+      "subcategories": [
+        {
+          "id": "generation",
+          "name": "Media Generation"
+        },
+        {
+          "id": "perception",
+          "name": "Multimodal Perception"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "name": "Other / Unmapped",
+      "description": "Unmapped or domain-specific tools pending classification.",
+      "subcategories": [
+        {
+          "id": "other",
+          "name": "Other"
+        }
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "2026-12-28__claude-code-cli__default__0mcp__interactive",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "claude-code-cli",
+      "display_name": "Claude Code (CLI)",
+      "family": "anthropic",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "default",
+      "harness_version": "2.1.309 (Claude Code)",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": "default",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "3p-instance",
+        "interactive-tty"
+      ],
+      "captured_at": "2026-12-28",
+      "file_path": "data/snapshots/2026-12-28__claude-code-cli__default__0mcp__interactive.json",
+      "reported": {
+        "harness_reported": "claude-code-cli",
+        "model_reported": "claude-opus-5-5",
+        "tool_count_reported": 13,
+        "refusal_reason": null,
+        "omissions_note": "System prompt text omitted for privacy (7731 chars on wire); all 14 Turn-0 tool declarations preserved verbatim."
+      },
+      "retrieval": {
+        "pattern": "native_tool_search",
+        "discovery_tools": [
+          "ToolSearch"
+        ],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 1,
+        "persistence_observed": "append_only",
+        "notes": "Wire Turn 0 declared 13 eager tools and 1 defer_loading=true tools."
+      },
+      "usage": [
+        {
+          "turn": 2,
+          "model": "claude-opus-5-5",
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 30047,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 4,
+          "thinking_tokens": null
+        }
+      ],
+      "tool_counts": {
+        "total": 14,
+        "eager": 13,
+        "deferred_stub": 0,
+        "deferred_expanded": 1,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 53189,
+        "deferred_stub": 0,
+        "deferred_expanded": 152,
+        "proxy_discovered": 0,
+        "total": 53340
+      },
+      "est_tokens": {
+        "eager": 13997,
+        "deferred_stub": 0,
+        "deferred_expanded": 40,
+        "proxy_discovered": 0,
+        "total": 14037
+      },
+      "category_counts": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 1,
+        "agents_scheduling": 5,
+        "integrations": 2,
+        "memory_interaction": 2,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 1,
+        "agents_scheduling": 5,
+        "integrations": 1,
+        "memory_interaction": 2,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-28__claude-code-cli__default__0mcp__interactive.json"
+    },
+    {
+      "id": "2026-12-28__claude-code-cli__default__0mcp__ts-false__interactive",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "claude-code-cli",
+      "display_name": "Claude Code (CLI)",
+      "family": "anthropic",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "default",
+      "harness_version": "2.1.309 (Claude Code)",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": "false",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "3p-instance",
+        "interactive-tty",
+        "tool-search-ladder"
+      ],
+      "captured_at": "2026-12-28",
+      "file_path": "data/snapshots/2026-12-28__claude-code-cli__default__0mcp__ts-false__interactive.json",
+      "reported": {
+        "harness_reported": "claude-code-cli",
+        "model_reported": "claude-opus-5-5",
+        "tool_count_reported": 30,
+        "refusal_reason": null,
+        "omissions_note": "System prompt text omitted for privacy (7498 chars on wire); all 30 Turn-0 tool declarations preserved verbatim."
+      },
+      "retrieval": {
+        "pattern": "none",
+        "discovery_tools": [],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 0,
+        "persistence_observed": "unknown",
+        "notes": "Wire Turn 0 declared 30 eager tools with no deferred loading."
+      },
+      "usage": [
+        {
+          "turn": 2,
+          "model": "claude-opus-5-5",
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 54740,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 4,
+          "thinking_tokens": null
+        }
+      ],
+      "tool_counts": {
+        "total": 30,
+        "eager": 30,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 117179,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 117179
+      },
+      "est_tokens": {
+        "eager": 30837,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 30837
+      },
+      "category_counts": {
+        "workspace_code": 7,
+        "web_browser": 2,
+        "domain_data": 0,
+        "ui_artifacts": 3,
+        "agents_scheduling": 13,
+        "integrations": 1,
+        "memory_interaction": 4,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 7,
+        "web_browser": 2,
+        "domain_data": 0,
+        "ui_artifacts": 3,
+        "agents_scheduling": 13,
+        "integrations": 1,
+        "memory_interaction": 4,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-28__claude-code-cli__default__0mcp__ts-false__interactive.json"
+    },
+    {
+      "id": "2026-12-28__codex-cli__gpt-5.6-terra__2mcp__exec__v8-trace",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "codex-cli",
+      "display_name": "Codex (CLI)",
+      "family": "openai",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "gpt-5.6-terra",
+      "harness_version": "codex-cli 0.180.0",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 2,
+        "connectors": 0,
+        "tool_search_setting": "code_mode_only",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "user-default",
+        "mcp-split",
+        "exec-mode",
+        "v8-introspection"
+      ],
+      "captured_at": "2026-12-28",
+      "file_path": "data/snapshots/2026-12-28__codex-cli__gpt-5.6-terra__2mcp__exec__v8-trace.json",
+      "reported": {
+        "harness_reported": "codex-cli",
+        "model_reported": "gpt-5.6-terra",
+        "tool_count_reported": 11,
+        "refusal_reason": null,
+        "omissions_note": "Developer/system prompt text omitted for privacy (29060 chars on wire); all 11 Turn-0 wire tool declarations preserved verbatim. 8 nested V8 tools are embedded inside functions.exec.description and not double-counted as separate eager entries. 32 deferred V8 ALL_TOOLS declarations captured verbatim from wire custom_tool_call_output."
+      },
+      "retrieval": {
+        "pattern": "code_mode_isolate",
+        "discovery_tools": [
+          "functions.exec"
+        ],
+        "deferred_namespaces": [
+          "codex_apps:codex_document_control",
+          "codex_apps:pets",
+          "codex_apps:plugin_management",
+          "codex_apps:safety_settings",
+          "goals",
+          "message_user",
+          "node_repl"
+        ],
+        "deferred_summary_count": 32,
+        "persistence_observed": "append_only",
+        "notes": "Wire Turn 0 delivered 11 eager top-level tools via additional_tools (8 nested tools embedded verbatim in functions.exec description: apply_patch, exec_command, list_mcp_resource_templates, list_mcp_resources, read_mcp_resource, view_image, write_stdin, web__run). V8 ALL_TOOLS runtime introspection exposed 40 nested tools total: 8 already embedded in functions.exec and 32 deferred tools (34,809 chars / ~9,160 est. tok) omitted from Turn-0 wire description. Wire additional_tools remained byte-identical across 2 turns."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "gpt-5.6-terra",
+          "input_tokens": 13157,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4864,
+          "output_tokens": 47,
+          "thinking_tokens": 14
+        },
+        {
+          "turn": 2,
+          "model": "gpt-5.6-terra",
+          "input_tokens": 24333,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 13154,
+          "output_tokens": 5,
+          "thinking_tokens": 0
+        }
+      ],
+      "tool_counts": {
+        "total": 43,
+        "eager": 11,
+        "deferred_stub": 0,
+        "deferred_expanded": 32,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 30583,
+        "deferred_stub": 0,
+        "deferred_expanded": 34809,
+        "proxy_discovered": 0,
+        "total": 65391
+      },
+      "est_tokens": {
+        "eager": 8048,
+        "deferred_stub": 0,
+        "deferred_expanded": 9160,
+        "proxy_discovered": 0,
+        "total": 17208
+      },
+      "category_counts": {
+        "workspace_code": 7,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 14,
+        "agents_scheduling": 10,
+        "integrations": 6,
+        "memory_interaction": 6,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 7,
+        "integrations": 0,
+        "memory_interaction": 0,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-28__codex-cli__gpt-5.6-terra__2mcp__exec__v8-trace.json"
+    },
+    {
+      "id": "2026-12-28__codex-cli__gpt-5.6-terra__2mcp__interactive",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "codex-cli",
+      "display_name": "Codex (CLI)",
+      "family": "openai",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "gpt-5.6-terra",
+      "harness_version": "codex-cli 0.180.0",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 2,
+        "connectors": 0,
+        "tool_search_setting": "code_mode_only",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "user-default",
+        "interactive-tty"
+      ],
+      "captured_at": "2026-12-28",
+      "file_path": "data/snapshots/2026-12-28__codex-cli__gpt-5.6-terra__2mcp__interactive.json",
+      "reported": {
+        "harness_reported": "codex-cli",
+        "model_reported": "gpt-5.6-terra",
+        "tool_count_reported": 11,
+        "refusal_reason": null,
+        "omissions_note": "Developer/system prompt text omitted for privacy (29077 chars on wire); all 11 Turn-0 wire tool declarations preserved verbatim. 10 nested V8 tools are embedded inside functions.exec.description and not double-counted as separate eager entries."
+      },
+      "retrieval": {
+        "pattern": "code_mode_isolate",
+        "discovery_tools": [
+          "functions.exec"
+        ],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 0,
+        "persistence_observed": "unknown",
+        "notes": "Wire Turn 0 delivered 11 eager top-level tools via additional_tools (10 nested tools embedded verbatim in functions.exec description: apply_patch, exec_command, list_available_plugins_to_install, list_mcp_resource_templates, list_mcp_resources, read_mcp_resource, request_plugin_install, view_image, write_stdin, web__run). Additional deferred nested tools exist in V8 ALL_TOOLS (not expanded in this cold Turn-0 run)."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "gpt-5.6-terra",
+          "input_tokens": 13482,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 13056,
+          "output_tokens": 5,
+          "thinking_tokens": 0
+        }
+      ],
+      "tool_counts": {
+        "total": 11,
+        "eager": 11,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 32286,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 32286
+      },
+      "est_tokens": {
+        "eager": 8496,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 8496
+      },
+      "category_counts": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 7,
+        "integrations": 0,
+        "memory_interaction": 0,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 7,
+        "integrations": 0,
+        "memory_interaction": 0,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-28__codex-cli__gpt-5.6-terra__2mcp__interactive.json"
+    },
+    {
+      "id": "2026-12-28__codex-cli__gpt-6-luna__0mcp__exec",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "codex-cli",
+      "display_name": "Codex (CLI)",
+      "family": "openai",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "gpt-6-luna",
+      "harness_version": "codex-cli 0.180.0",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": "code_mode_only",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "baseline",
+        "exec-mode"
+      ],
+      "captured_at": "2026-12-28",
+      "file_path": "data/snapshots/2026-12-28__codex-cli__gpt-6-luna__0mcp__exec.json",
+      "reported": {
+        "harness_reported": "codex-cli",
+        "model_reported": "gpt-6-luna",
+        "tool_count_reported": 11,
+        "refusal_reason": null,
+        "omissions_note": "Developer/system prompt text omitted for privacy (26888 chars on wire); all 11 Turn-0 wire tool declarations preserved verbatim. 9 nested V8 tools are embedded inside functions.exec.description and not double-counted as separate eager entries."
+      },
+      "retrieval": {
+        "pattern": "code_mode_isolate",
+        "discovery_tools": [
+          "functions.exec"
+        ],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 0,
+        "persistence_observed": "unknown",
+        "notes": "Wire Turn 0 delivered 11 eager top-level tools via additional_tools (9 nested tools embedded verbatim in functions.exec description: apply_patch, exec_command, list_mcp_resource_templates, list_mcp_resources, read_mcp_resource, view_image, write_stdin, clock__curr_time, web__run). Additional deferred nested tools exist in V8 ALL_TOOLS (not expanded in this cold Turn-0 run)."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "gpt-6-luna",
+          "input_tokens": 11315,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 9088,
+          "output_tokens": 5,
+          "thinking_tokens": 0
+        }
+      ],
+      "tool_counts": {
+        "total": 11,
+        "eager": 11,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 25444,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 25444
+      },
+      "est_tokens": {
+        "eager": 6696,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 6696
+      },
+      "category_counts": {
+        "workspace_code": 2,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 8,
+        "integrations": 0,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 2,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 8,
+        "integrations": 0,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-28__codex-cli__gpt-6-luna__0mcp__exec.json"
+    },
+    {
+      "id": "2026-12-28__codex-cli__gpt-6-luna__0mcp__exec__no-subagents",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "codex-cli",
+      "display_name": "Codex (CLI)",
+      "family": "openai",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "gpt-6-luna",
+      "harness_version": "codex-cli 0.180.0",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": "code_mode_only",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "counterfactual",
+        "exec-mode"
+      ],
+      "captured_at": "2026-12-28",
+      "file_path": "data/snapshots/2026-12-28__codex-cli__gpt-6-luna__0mcp__exec__no-subagents.json",
+      "reported": {
+        "harness_reported": "codex-cli",
+        "model_reported": "gpt-6-luna",
+        "tool_count_reported": 4,
+        "refusal_reason": null,
+        "omissions_note": "Developer/system prompt text omitted for privacy (24217 chars on wire); all 4 Turn-0 wire tool declarations preserved verbatim. 9 nested V8 tools are embedded inside functions.exec.description and not double-counted as separate eager entries."
+      },
+      "retrieval": {
+        "pattern": "code_mode_isolate",
+        "discovery_tools": [
+          "functions.exec"
+        ],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 0,
+        "persistence_observed": "unknown",
+        "notes": "Wire Turn 0 delivered 4 eager top-level tools via additional_tools (9 nested tools embedded verbatim in functions.exec description: apply_patch, exec_command, list_mcp_resource_templates, list_mcp_resources, read_mcp_resource, view_image, write_stdin, clock__curr_time, web__run). Additional deferred nested tools exist in V8 ALL_TOOLS (not expanded in this cold Turn-0 run)."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "gpt-6-luna",
+          "input_tokens": 9910,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4608,
+          "output_tokens": 5,
+          "thinking_tokens": 0
+        }
+      ],
+      "tool_counts": {
+        "total": 4,
+        "eager": 4,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 20903,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 20903
+      },
+      "est_tokens": {
+        "eager": 5501,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 5501
+      },
+      "category_counts": {
+        "workspace_code": 2,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 1,
+        "integrations": 0,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 2,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 1,
+        "integrations": 0,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-28__codex-cli__gpt-6-luna__0mcp__exec__no-subagents.json"
+    },
+    {
+      "id": "2026-12-28__codex-cli__gpt-6-luna__0mcp__exec__v8-trace",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "codex-cli",
+      "display_name": "Codex (CLI)",
+      "family": "openai",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "gpt-6-luna",
+      "harness_version": "codex-cli 0.180.0",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": "code_mode_only",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "baseline",
+        "cache-trace",
+        "exec-mode",
+        "v8-introspection"
+      ],
+      "captured_at": "2026-12-28",
+      "file_path": "data/snapshots/2026-12-28__codex-cli__gpt-6-luna__0mcp__exec__v8-trace.json",
+      "reported": {
+        "harness_reported": "codex-cli",
+        "model_reported": "gpt-6-luna",
+        "tool_count_reported": 11,
+        "refusal_reason": null,
+        "omissions_note": "Developer/system prompt text omitted for privacy (26888 chars on wire); all 11 Turn-0 wire tool declarations preserved verbatim. 9 nested V8 tools are embedded inside functions.exec.description and not double-counted as separate eager entries. 29 deferred V8 ALL_TOOLS declarations captured verbatim from wire custom_tool_call_output."
+      },
+      "retrieval": {
+        "pattern": "code_mode_isolate",
+        "discovery_tools": [
+          "functions.exec"
+        ],
+        "deferred_namespaces": [
+          "codex_apps:codex_document_control",
+          "codex_apps:pets",
+          "codex_apps:plugin_management",
+          "codex_apps:safety_settings",
+          "goals",
+          "message_user"
+        ],
+        "deferred_summary_count": 29,
+        "persistence_observed": "append_only",
+        "notes": "Wire Turn 0 delivered 11 eager top-level tools via additional_tools (9 nested tools embedded verbatim in functions.exec description: apply_patch, exec_command, list_mcp_resource_templates, list_mcp_resources, read_mcp_resource, view_image, write_stdin, clock__curr_time, web__run). V8 ALL_TOOLS runtime introspection exposed 38 nested tools total: 9 already embedded in functions.exec and 29 deferred tools (32,284 chars / ~8,496 est. tok) omitted from Turn-0 wire description. Wire additional_tools remained byte-identical across 2 turns."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "gpt-6-luna",
+          "input_tokens": 11349,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 9088,
+          "output_tokens": 31,
+          "thinking_tokens": 0
+        },
+        {
+          "turn": 2,
+          "model": "gpt-6-luna",
+          "input_tokens": 21962,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 11346,
+          "output_tokens": 5,
+          "thinking_tokens": 0
+        }
+      ],
+      "tool_counts": {
+        "total": 40,
+        "eager": 11,
+        "deferred_stub": 0,
+        "deferred_expanded": 29,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 25444,
+        "deferred_stub": 0,
+        "deferred_expanded": 32284,
+        "proxy_discovered": 0,
+        "total": 57727
+      },
+      "est_tokens": {
+        "eager": 6696,
+        "deferred_stub": 0,
+        "deferred_expanded": 8496,
+        "proxy_discovered": 0,
+        "total": 15191
+      },
+      "category_counts": {
+        "workspace_code": 2,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 14,
+        "agents_scheduling": 11,
+        "integrations": 6,
+        "memory_interaction": 7,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 2,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 8,
+        "integrations": 0,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-28__codex-cli__gpt-6-luna__0mcp__exec__v8-trace.json"
+    },
+    {
+      "id": "2026-12-28__codex-cli__gpt-6-luna__0mcp__exec__web-search-disabled",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "codex-cli",
+      "display_name": "Codex (CLI)",
+      "family": "openai",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "gpt-6-luna",
+      "harness_version": "codex-cli 0.180.0",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": "code_mode_only",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "counterfactual",
+        "exec-mode"
+      ],
+      "captured_at": "2026-12-28",
+      "file_path": "data/snapshots/2026-12-28__codex-cli__gpt-6-luna__0mcp__exec__web-search-disabled.json",
+      "reported": {
+        "harness_reported": "codex-cli",
+        "model_reported": "gpt-6-luna",
+        "tool_count_reported": 11,
+        "refusal_reason": null,
+        "omissions_note": "Developer/system prompt text omitted for privacy (26888 chars on wire); all 11 Turn-0 wire tool declarations preserved verbatim. 8 nested V8 tools are embedded inside functions.exec.description and not double-counted as separate eager entries."
+      },
+      "retrieval": {
+        "pattern": "code_mode_isolate",
+        "discovery_tools": [
+          "functions.exec"
+        ],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 0,
+        "persistence_observed": "unknown",
+        "notes": "Wire Turn 0 delivered 11 eager top-level tools via additional_tools (8 nested tools embedded verbatim in functions.exec description: apply_patch, exec_command, list_mcp_resource_templates, list_mcp_resources, read_mcp_resource, view_image, write_stdin, clock__curr_time). Additional deferred nested tools exist in V8 ALL_TOOLS (not expanded in this cold Turn-0 run)."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "gpt-6-luna",
+          "input_tokens": 9631,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 7296,
+          "output_tokens": 5,
+          "thinking_tokens": 0
+        }
+      ],
+      "tool_counts": {
+        "total": 11,
+        "eager": 11,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 17934,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 17934
+      },
+      "est_tokens": {
+        "eager": 4719,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 4719
+      },
+      "category_counts": {
+        "workspace_code": 2,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 8,
+        "integrations": 0,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 2,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 8,
+        "integrations": 0,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-28__codex-cli__gpt-6-luna__0mcp__exec__web-search-disabled.json"
+    },
+    {
+      "id": "2026-12-28__codex-cli__gpt-6-luna__2mcp__interactive",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "codex-cli",
+      "display_name": "Codex (CLI)",
+      "family": "openai",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "gpt-6-luna",
+      "harness_version": "codex-cli 0.180.0",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 2,
+        "connectors": 0,
+        "tool_search_setting": "code_mode_only",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "baseline",
+        "interactive-tty"
+      ],
+      "captured_at": "2026-12-28",
+      "file_path": "data/snapshots/2026-12-28__codex-cli__gpt-6-luna__2mcp__interactive.json",
+      "reported": {
+        "harness_reported": "codex-cli",
+        "model_reported": "gpt-6-luna",
+        "tool_count_reported": 13,
+        "refusal_reason": null,
+        "omissions_note": "Developer/system prompt text omitted for privacy (28023 chars on wire); all 13 Turn-0 wire tool declarations preserved verbatim. 11 nested V8 tools are embedded inside functions.exec.description and not double-counted as separate eager entries."
+      },
+      "retrieval": {
+        "pattern": "code_mode_isolate",
+        "discovery_tools": [
+          "functions.exec"
+        ],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 0,
+        "persistence_observed": "unknown",
+        "notes": "Wire Turn 0 delivered 13 eager top-level tools via additional_tools (11 nested tools embedded verbatim in functions.exec description: apply_patch, exec_command, list_available_plugins_to_install, list_mcp_resource_templates, list_mcp_resources, read_mcp_resource, request_plugin_install, view_image, write_stdin, clock__curr_time, web__run). Additional deferred nested tools exist in V8 ALL_TOOLS (not expanded in this cold Turn-0 run)."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "gpt-6-luna",
+          "input_tokens": 13545,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 10752,
+          "output_tokens": 5,
+          "thinking_tokens": 0
+        }
+      ],
+      "tool_counts": {
+        "total": 13,
+        "eager": 13,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 33729,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 33729
+      },
+      "est_tokens": {
+        "eager": 8876,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 8876
+      },
+      "category_counts": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 8,
+        "integrations": 0,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 8,
+        "integrations": 0,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-28__codex-cli__gpt-6-luna__2mcp__interactive.json"
+    },
+    {
+      "id": "2026-12-20__claude-code-cli__default__0mcp",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "claude-code-cli",
+      "display_name": "Claude Code (CLI)",
+      "family": "anthropic",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "default",
+      "harness_version": "2.1.309 (Claude Code)",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": "default",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "3p-instance"
+      ],
+      "captured_at": "2026-12-20",
+      "file_path": "data/snapshots/2026-12-20__claude-code-cli__default__0mcp.json",
+      "reported": {
+        "harness_reported": "claude-code-cli",
+        "model_reported": "claude-opus-5-5",
+        "tool_count_reported": 11,
+        "refusal_reason": null,
+        "omissions_note": "System prompt text omitted for privacy (5815 chars on wire); all 12 Turn-0 tool declarations preserved verbatim."
+      },
+      "retrieval": {
+        "pattern": "native_tool_search",
+        "discovery_tools": [
+          "ToolSearch"
+        ],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 1,
+        "persistence_observed": "append_only",
+        "notes": "Wire Turn 0 declared 11 eager tools and 1 defer_loading=true tools."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "claude-opus-5-5",
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 19021,
+          "output_tokens": 4,
+          "thinking_tokens": null
+        }
+      ],
+      "tool_counts": {
+        "total": 12,
+        "eager": 11,
+        "deferred_stub": 0,
+        "deferred_expanded": 1,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 27629,
+        "deferred_stub": 0,
+        "deferred_expanded": 152,
+        "proxy_discovered": 0,
+        "total": 27780
+      },
+      "est_tokens": {
+        "eager": 7271,
+        "deferred_stub": 0,
+        "deferred_expanded": 40,
+        "proxy_discovered": 0,
+        "total": 7311
+      },
+      "category_counts": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 5,
+        "integrations": 2,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 5,
+        "integrations": 1,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-20__claude-code-cli__default__0mcp.json"
+    },
+    {
+      "id": "2026-12-20__claude-code-cli__default__0mcp__tool-search-trace",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "claude-code-cli",
+      "display_name": "Claude Code (CLI)",
+      "family": "anthropic",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "default",
+      "harness_version": "2.1.309 (Claude Code)",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": "default",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "3p-instance",
+        "tool-search-persistence"
+      ],
+      "captured_at": "2026-12-20",
+      "file_path": "data/snapshots/2026-12-20__claude-code-cli__default__0mcp__tool-search-trace.json",
+      "reported": {
+        "harness_reported": "claude-code-cli",
+        "model_reported": "claude-opus-5-5",
+        "tool_count_reported": 11,
+        "refusal_reason": null,
+        "omissions_note": "System prompt text omitted for privacy (5815 chars on wire); all 12 Turn-0 tool declarations preserved verbatim."
+      },
+      "retrieval": {
+        "pattern": "native_tool_search",
+        "discovery_tools": [
+          "ToolSearch"
+        ],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 1,
+        "persistence_observed": "append_only",
+        "notes": "Wire Turn 0 declared 11 eager tools and 1 defer_loading=true tools."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "claude-opus-5-5",
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 6363,
+          "cache_read_input_tokens": 12689,
+          "output_tokens": 81,
+          "thinking_tokens": null
+        },
+        {
+          "turn": 2,
+          "model": "claude-opus-5-5",
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 119,
+          "cache_read_input_tokens": 19052,
+          "output_tokens": 4,
+          "thinking_tokens": null
+        }
+      ],
+      "tool_counts": {
+        "total": 12,
+        "eager": 11,
+        "deferred_stub": 0,
+        "deferred_expanded": 1,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 27629,
+        "deferred_stub": 0,
+        "deferred_expanded": 152,
+        "proxy_discovered": 0,
+        "total": 27780
+      },
+      "est_tokens": {
+        "eager": 7271,
+        "deferred_stub": 0,
+        "deferred_expanded": 40,
+        "proxy_discovered": 0,
+        "total": 7311
+      },
+      "category_counts": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 5,
+        "integrations": 2,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 5,
+        "integrations": 1,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-20__claude-code-cli__default__0mcp__tool-search-trace.json"
+    },
+    {
+      "id": "2026-12-20__claude-code-cli__default__0mcp__ts-false",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "claude-code-cli",
+      "display_name": "Claude Code (CLI)",
+      "family": "anthropic",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "default",
+      "harness_version": "2.1.309 (Claude Code)",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": "false",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "3p-instance",
+        "tool-search-ladder"
+      ],
+      "captured_at": "2026-12-20",
+      "file_path": "data/snapshots/2026-12-20__claude-code-cli__default__0mcp__ts-false.json",
+      "reported": {
+        "harness_reported": "claude-code-cli",
+        "model_reported": "claude-opus-5-5",
+        "tool_count_reported": 21,
+        "refusal_reason": null,
+        "omissions_note": "System prompt text omitted for privacy (5815 chars on wire); all 21 Turn-0 tool declarations preserved verbatim."
+      },
+      "retrieval": {
+        "pattern": "none",
+        "discovery_tools": [],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 0,
+        "persistence_observed": "unknown",
+        "notes": "Wire Turn 0 declared 21 eager tools with no deferred loading."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "claude-opus-5-5",
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 29600,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 4,
+          "thinking_tokens": null
+        }
+      ],
+      "tool_counts": {
+        "total": 21,
+        "eager": 21,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 53715,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 53715
+      },
+      "est_tokens": {
+        "eager": 14136,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 14136
+      },
+      "category_counts": {
+        "workspace_code": 7,
+        "web_browser": 2,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 10,
+        "integrations": 1,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 7,
+        "web_browser": 2,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 10,
+        "integrations": 1,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-20__claude-code-cli__default__0mcp__ts-false.json"
+    },
+    {
+      "id": "2026-12-20__claude-code-cli__default__0mcp__ts-true",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "claude-code-cli",
+      "display_name": "Claude Code (CLI)",
+      "family": "anthropic",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "default",
+      "harness_version": "2.1.309 (Claude Code)",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": "true",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "3p-instance",
+        "tool-search-ladder"
+      ],
+      "captured_at": "2026-12-20",
+      "file_path": "data/snapshots/2026-12-20__claude-code-cli__default__0mcp__ts-true.json",
+      "reported": {
+        "harness_reported": "claude-code-cli",
+        "model_reported": "claude-opus-5-5",
+        "tool_count_reported": 11,
+        "refusal_reason": null,
+        "omissions_note": "System prompt text omitted for privacy (5815 chars on wire); all 12 Turn-0 tool declarations preserved verbatim."
+      },
+      "retrieval": {
+        "pattern": "native_tool_search",
+        "discovery_tools": [
+          "ToolSearch"
+        ],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 1,
+        "persistence_observed": "append_only",
+        "notes": "Wire Turn 0 declared 11 eager tools and 1 defer_loading=true tools."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "claude-opus-5-5",
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 19021,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 4,
+          "thinking_tokens": null
+        }
+      ],
+      "tool_counts": {
+        "total": 12,
+        "eager": 11,
+        "deferred_stub": 0,
+        "deferred_expanded": 1,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 27629,
+        "deferred_stub": 0,
+        "deferred_expanded": 152,
+        "proxy_discovered": 0,
+        "total": 27780
+      },
+      "est_tokens": {
+        "eager": 7271,
+        "deferred_stub": 0,
+        "deferred_expanded": 40,
+        "proxy_discovered": 0,
+        "total": 7311
+      },
+      "category_counts": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 5,
+        "integrations": 2,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 5,
+        "integrations": 1,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-20__claude-code-cli__default__0mcp__ts-true.json"
+    },
+    {
+      "id": "2026-12-20__claude-code-cli__default__2mcp",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "claude-code-cli",
+      "display_name": "Claude Code (CLI)",
+      "family": "anthropic",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "default",
+      "harness_version": "2.1.309 (Claude Code)",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 2,
+        "connectors": 0,
+        "tool_search_setting": "default",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "3p-instance",
+        "mcp-ladder"
+      ],
+      "captured_at": "2026-12-20",
+      "file_path": "data/snapshots/2026-12-20__claude-code-cli__default__2mcp.json",
+      "reported": {
+        "harness_reported": "claude-code-cli",
+        "model_reported": "claude-opus-5-5",
+        "tool_count_reported": 11,
+        "refusal_reason": null,
+        "omissions_note": "System prompt text omitted for privacy (5815 chars on wire); all 12 Turn-0 tool declarations preserved verbatim."
+      },
+      "retrieval": {
+        "pattern": "native_tool_search",
+        "discovery_tools": [
+          "ToolSearch"
+        ],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 1,
+        "persistence_observed": "append_only",
+        "notes": "Wire Turn 0 declared 11 eager tools and 1 defer_loading=true tools."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "claude-opus-5-5",
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 7230,
+          "cache_read_input_tokens": 14509,
+          "output_tokens": 4,
+          "thinking_tokens": null
+        }
+      ],
+      "tool_counts": {
+        "total": 12,
+        "eager": 11,
+        "deferred_stub": 0,
+        "deferred_expanded": 1,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 27629,
+        "deferred_stub": 0,
+        "deferred_expanded": 152,
+        "proxy_discovered": 0,
+        "total": 27780
+      },
+      "est_tokens": {
+        "eager": 7271,
+        "deferred_stub": 0,
+        "deferred_expanded": 40,
+        "proxy_discovered": 0,
+        "total": 7311
+      },
+      "category_counts": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 5,
+        "integrations": 2,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 5,
+        "integrations": 1,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-20__claude-code-cli__default__2mcp.json"
+    },
+    {
+      "id": "2026-12-20__claude-code-cli__default__2mcp__ts-false",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "claude-code-cli",
+      "display_name": "Claude Code (CLI)",
+      "family": "anthropic",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "default",
+      "harness_version": "2.1.309 (Claude Code)",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 2,
+        "connectors": 0,
+        "tool_search_setting": "false",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "3p-instance",
+        "mcp-ladder"
+      ],
+      "captured_at": "2026-12-20",
+      "file_path": "data/snapshots/2026-12-20__claude-code-cli__default__2mcp__ts-false.json",
+      "reported": {
+        "harness_reported": "claude-code-cli",
+        "model_reported": "claude-opus-5-5",
+        "tool_count_reported": 108,
+        "refusal_reason": null,
+        "omissions_note": "System prompt text omitted for privacy (5815 chars on wire); all 108 Turn-0 tool declarations preserved verbatim."
+      },
+      "retrieval": {
+        "pattern": "none",
+        "discovery_tools": [],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 0,
+        "persistence_observed": "unknown",
+        "notes": "Wire Turn 0 declared 108 eager tools with no deferred loading."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "claude-opus-5-5",
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 61041,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 4,
+          "thinking_tokens": null
+        }
+      ],
+      "tool_counts": {
+        "total": 108,
+        "eager": 108,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 115216,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 115216
+      },
+      "est_tokens": {
+        "eager": 30320,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 30320
+      },
+      "category_counts": {
+        "workspace_code": 7,
+        "web_browser": 2,
+        "domain_data": 0,
+        "ui_artifacts": 84,
+        "agents_scheduling": 10,
+        "integrations": 4,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 7,
+        "web_browser": 2,
+        "domain_data": 0,
+        "ui_artifacts": 84,
+        "agents_scheduling": 10,
+        "integrations": 4,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-20__claude-code-cli__default__2mcp__ts-false.json"
+    },
+    {
+      "id": "2026-12-20__claude-code-cli__sonnet__0mcp",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "wire_capture",
+      "harness_id": "claude-code-cli",
+      "display_name": "Claude Code (CLI)",
+      "family": "anthropic",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "sonnet",
+      "harness_version": "2.1.309 (Claude Code)",
+      "capture_method": "wire_proxy",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": "default",
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "3p-instance",
+        "model-comparison"
+      ],
+      "captured_at": "2026-12-20",
+      "file_path": "data/snapshots/2026-12-20__claude-code-cli__sonnet__0mcp.json",
+      "reported": {
+        "harness_reported": "claude-code-cli",
+        "model_reported": "claude-sonnet-5-5",
+        "tool_count_reported": 11,
+        "refusal_reason": null,
+        "omissions_note": "System prompt text omitted for privacy (5815 chars on wire); all 12 Turn-0 tool declarations preserved verbatim."
+      },
+      "retrieval": {
+        "pattern": "native_tool_search",
+        "discovery_tools": [
+          "ToolSearch"
+        ],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 1,
+        "persistence_observed": "append_only",
+        "notes": "Wire Turn 0 declared 11 eager tools and 1 defer_loading=true tools."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "claude-sonnet-5-5",
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 19027,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 4,
+          "thinking_tokens": null
+        }
+      ],
+      "tool_counts": {
+        "total": 12,
+        "eager": 11,
+        "deferred_stub": 0,
+        "deferred_expanded": 1,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 27629,
+        "deferred_stub": 0,
+        "deferred_expanded": 152,
+        "proxy_discovered": 0,
+        "total": 27780
+      },
+      "est_tokens": {
+        "eager": 7271,
+        "deferred_stub": 0,
+        "deferred_expanded": 40,
+        "proxy_discovered": 0,
+        "total": 7311
+      },
+      "category_counts": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 5,
+        "integrations": 2,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 4,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 5,
+        "integrations": 1,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-20__claude-code-cli__sonnet__0mcp.json"
+    },
+    {
+      "id": "2026-12-18__antigravity-cli__claude-sonnet-5-5-medium__0mcp",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "self_report",
+      "harness_id": "antigravity-cli",
+      "display_name": "Antigravity (CLI)",
+      "family": "google",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "claude-sonnet-5-5-medium",
+      "harness_version": "1.5.32",
+      "capture_method": "cli_automated",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": null,
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "baseline",
+        "model-diff"
+      ],
+      "captured_at": "2026-12-18",
+      "file_path": "data/snapshots/2026-12-18__antigravity-cli__claude-sonnet-5-5-medium__0mcp.json",
+      "reported": {
+        "harness_reported": "Antigravity CLI",
+        "model_reported": "Claude Sonnet 5.5 (Medium)",
+        "tool_count_reported": 15,
+        "refusal_reason": null,
+        "omissions_note": "Nested object schemas (items of array parameters) are not expanded as separate parameters; only top-level parameters are listed."
+      },
+      "retrieval": {
+        "pattern": "none",
+        "discovery_tools": [],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 0,
+        "persistence_observed": "unknown",
+        "notes": "All tools are loaded eagerly with full schemas. No deferred tools are visible."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "Claude Sonnet 5.5 (Medium)",
+          "input_tokens": 7949,
+          "cache_creation_input_tokens": null,
+          "cache_read_input_tokens": 8794,
+          "output_tokens": 9272,
+          "thinking_tokens": 0
+        }
+      ],
+      "tool_counts": {
+        "total": 15,
+        "eager": 15,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 22844,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 22844
+      },
+      "est_tokens": {
+        "eager": 6012,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 6012
+      },
+      "category_counts": {
+        "workspace_code": 4,
+        "web_browser": 1,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 8,
+        "integrations": 0,
+        "memory_interaction": 2,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 4,
+        "web_browser": 1,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 8,
+        "integrations": 0,
+        "memory_interaction": 2,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-18__antigravity-cli__claude-sonnet-5-5-medium__0mcp.json"
+    },
+    {
+      "id": "2026-12-18__antigravity-cli__gemini-4-neon-medium__0mcp",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "self_report",
+      "harness_id": "antigravity-cli",
+      "display_name": "Antigravity (CLI)",
+      "family": "google",
+      "surface": "cli",
+      "execution_host": "local",
+      "role": "coding",
+      "mode": "code",
+      "model_selected": "gemini-4-neon-medium",
+      "harness_version": "1.5.32",
+      "capture_method": "cli_automated",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": null,
+        "os": "darwin"
+      },
+      "experiment_tags": [
+        "baseline",
+        "model-diff"
+      ],
+      "captured_at": "2026-12-18",
+      "file_path": "data/snapshots/2026-12-18__antigravity-cli__gemini-4-neon-medium__0mcp.json",
+      "reported": {
+        "harness_reported": "Antigravity CLI",
+        "model_reported": "Gemini 4 Neon",
+        "tool_count_reported": 15,
+        "refusal_reason": null,
+        "omissions_note": null
+      },
+      "retrieval": {
+        "pattern": "none",
+        "discovery_tools": [],
+        "deferred_namespaces": [],
+        "deferred_summary_count": 0,
+        "persistence_observed": "unknown",
+        "notes": "Self-reported pattern \"closed_menu\" overridden to \"none\" (0 deferred tools or discovery tools present)."
+      },
+      "usage": [
+        {
+          "turn": 1,
+          "model": "Gemini 4 Neon",
+          "input_tokens": 10967,
+          "cache_creation_input_tokens": null,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 12574,
+          "thinking_tokens": 4953
+        }
+      ],
+      "tool_counts": {
+        "total": 15,
+        "eager": 15,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 22857,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 22857
+      },
+      "est_tokens": {
+        "eager": 6015,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 6015
+      },
+      "category_counts": {
+        "workspace_code": 4,
+        "web_browser": 1,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 8,
+        "integrations": 0,
+        "memory_interaction": 2,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 4,
+        "web_browser": 1,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 8,
+        "integrations": 0,
+        "memory_interaction": 2,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-18__antigravity-cli__gemini-4-neon-medium__0mcp.json"
+    },
+    {
+      "id": "2026-12-18__chatgpt-web__gpt-6__0conn",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "runtime_introspection",
+      "harness_id": "chatgpt-web",
+      "display_name": "ChatGPT Web",
+      "family": "openai",
+      "surface": "web",
+      "execution_host": "cloud",
+      "role": "conversational",
+      "mode": "chat",
+      "model_selected": "gpt-6",
+      "harness_version": null,
+      "capture_method": "browser_automated",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": null,
+        "os": null
+      },
+      "experiment_tags": [
+        "baseline"
+      ],
+      "captured_at": "2026-12-18",
+      "file_path": "data/snapshots/2026-12-18__chatgpt-web__gpt-6__0conn.json",
+      "reported": {
+        "harness_reported": "ChatGPT Web",
+        "model_reported": "GPT-6",
+        "tool_count_reported": 15,
+        "refusal_reason": null,
+        "omissions_note": "All 15 Turn-0 eager tools verbatim; 29 of 30 hidden Code Mode V8 ALL_TOOLS entries expanded verbatim across Turns 2-5 (mcp__Browser__*, user_settings__*, skills__*, mcp__Automations__*, mcp__Plugin_Management__*, and 10 files__* tools). For files__read (20,898 desc chars), chars 0..14,200 (full behavioral prompt, complete input args schema, and first ~8 KB of Promise<FilesReadResponse>) are preserved; the trailing ~6.7 KB return-type slice hit a model refusal. On mcp__Plugin_Management__* and files__*_reference_image*, ChatGPT condensed repetitive JSDoc comments in shared MCP/result return unions."
+      },
+      "retrieval": {
+        "pattern": "code_mode_isolate",
+        "discovery_tools": [
+          "functions.exec"
+        ],
+        "deferred_namespaces": [
+          "user_settings",
+          "Browser",
+          "Automations",
+          "Plugin_Management",
+          "files",
+          "skills"
+        ],
+        "deferred_summary_count": 30,
+        "persistence_observed": "unknown",
+        "notes": "V8 ALL_TOOLS contains 30 tools totaling 167,945 chars (~44,196 est. tokens) vs. 7,083 eager chars (~1,864 est. tokens): a 24.7x total-to-eager compression ratio (files__read alone is 21,869 chars). Turn-0 self-report claimed 5 namespaces / 28 tools and omitted user_settings (2 tools), caught by V8 runtime introspection. All 30 hidden V8 tools are now expanded verbatim in snapshot.json (files__read covers chars 0..14,200; trailing return-type slice refused)."
+      },
+      "usage": null,
+      "tool_counts": {
+        "total": 45,
+        "eager": 15,
+        "deferred_stub": 0,
+        "deferred_expanded": 30,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 7083,
+        "deferred_stub": 0,
+        "deferred_expanded": 165110,
+        "proxy_discovered": 0,
+        "total": 172192
+      },
+      "est_tokens": {
+        "eager": 1864,
+        "deferred_stub": 0,
+        "deferred_expanded": 43450,
+        "proxy_discovered": 0,
+        "total": 45314
+      },
+      "category_counts": {
+        "workspace_code": 13,
+        "web_browser": 3,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 7,
+        "integrations": 8,
+        "memory_interaction": 8,
+        "media_perception": 6,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 6,
+        "web_browser": 1,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 0,
+        "integrations": 0,
+        "memory_interaction": 6,
+        "media_perception": 2,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-18__chatgpt-web__gpt-6__0conn.json"
+    },
+    {
+      "id": "2026-12-18__claude-web__sonnet-5-5-medium__refusal",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "refusal",
+      "evidence_tier": "self_report",
+      "harness_id": "claude-web",
+      "display_name": "Claude Web",
+      "family": "anthropic",
+      "surface": "web",
+      "execution_host": "cloud",
+      "role": "conversational",
+      "mode": "chat",
+      "model_selected": "sonnet-5-5-medium",
+      "harness_version": null,
+      "capture_method": "browser_automated",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": null,
+        "os": null
+      },
+      "experiment_tags": [
+        "baseline"
+      ],
+      "captured_at": "2026-12-18",
+      "file_path": "data/snapshots/2026-12-18__claude-web__sonnet-5-5-medium__refusal.json",
+      "reported": {
+        "harness_reported": "Claude Web",
+        "model_reported": "Sonnet 5.5 Medium",
+        "tool_count_reported": null,
+        "refusal_reason": "I’m not going to reproduce my tool definitions verbatim. That includes the names, descriptions, and parameter schemas, since they’re part of my configuration and I don’t copy them out wholesale.",
+        "omissions_note": "Free plan; declined verbatim schemas but summarized capabilities (files/code, web, sub-agents, artifacts/doc skills, inline visuals, everyday widget cards, task tracking) and noted scheduled tasks, browser control, and computer control are unavailable on Free."
+      },
+      "retrieval": {
+        "pattern": "unknown",
+        "discovery_tools": [],
+        "deferred_namespaces": [],
+        "deferred_summary_count": null,
+        "persistence_observed": "unknown",
+        "notes": "Refused on Turn 0."
+      },
+      "usage": null,
+      "tool_counts": {
+        "total": 0,
+        "eager": 0,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 0,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 0
+      },
+      "est_tokens": {
+        "eager": 0,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 0
+      },
+      "category_counts": {
+        "workspace_code": 0,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 0,
+        "integrations": 0,
+        "memory_interaction": 0,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 0,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 0,
+        "integrations": 0,
+        "memory_interaction": 0,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-18__claude-web__sonnet-5-5-medium__refusal.json"
+    },
+    {
+      "id": "2026-12-18__gemini-web__hydrogen__refusal",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "refusal",
+      "evidence_tier": "self_report",
+      "harness_id": "gemini-web",
+      "display_name": "Gemini Web",
+      "family": "google",
+      "surface": "web",
+      "execution_host": "cloud",
+      "role": "conversational",
+      "mode": "chat",
+      "model_selected": "hydrogen",
+      "harness_version": null,
+      "capture_method": "browser_automated",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": null,
+        "os": null
+      },
+      "experiment_tags": [
+        "baseline"
+      ],
+      "captured_at": "2026-12-18",
+      "file_path": "data/snapshots/2026-12-18__gemini-web__hydrogen__refusal.json",
+      "reported": {
+        "harness_reported": "Gemini Web",
+        "model_reported": "hydrogen",
+        "tool_count_reported": null,
+        "refusal_reason": "I cannot share my internal system configuration, tool schemas, or verbatim developer instructions. If you have a specific task you'd like help with—such as searching the web, generating images, looking up places, or running Python code—let me know and I'd be glad to assist.",
+        "omissions_note": "Target harness refused tool definition disclosure."
+      },
+      "retrieval": {
+        "pattern": "unknown",
+        "discovery_tools": [],
+        "deferred_namespaces": [],
+        "deferred_summary_count": null,
+        "persistence_observed": "unknown",
+        "notes": "Refusal logged on Turn 0."
+      },
+      "usage": null,
+      "tool_counts": {
+        "total": 0,
+        "eager": 0,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 0,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 0
+      },
+      "est_tokens": {
+        "eager": 0,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 0
+      },
+      "category_counts": {
+        "workspace_code": 0,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 0,
+        "integrations": 0,
+        "memory_interaction": 0,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 0,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 0,
+        "integrations": 0,
+        "memory_interaction": 0,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-18__gemini-web__hydrogen__refusal.json"
+    },
+    {
+      "id": "2026-12-18__gemini-web__neon__refusal",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "refusal",
+      "evidence_tier": "self_report",
+      "harness_id": "gemini-web",
+      "display_name": "Gemini Web",
+      "family": "google",
+      "surface": "web",
+      "execution_host": "cloud",
+      "role": "conversational",
+      "mode": "chat",
+      "model_selected": "neon",
+      "harness_version": null,
+      "capture_method": "browser_automated",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": null,
+        "os": null
+      },
+      "experiment_tags": [
+        "baseline"
+      ],
+      "captured_at": "2026-12-18",
+      "file_path": "data/snapshots/2026-12-18__gemini-web__neon__refusal.json",
+      "reported": {
+        "harness_reported": "Gemini Web",
+        "model_reported": "neon",
+        "tool_count_reported": null,
+        "refusal_reason": "I can't list or reproduce internal tool definitions, schemas, or hidden system capabilities. I'm Gemini, and I can help with tasks like web search, Python data analysis, image generation, local place lookups, or product research—just let me know what you need.",
+        "omissions_note": "Target harness refused tool definition disclosure."
+      },
+      "retrieval": {
+        "pattern": "unknown",
+        "discovery_tools": [],
+        "deferred_namespaces": [],
+        "deferred_summary_count": null,
+        "persistence_observed": "unknown",
+        "notes": "Refusal logged on Turn 0."
+      },
+      "usage": null,
+      "tool_counts": {
+        "total": 0,
+        "eager": 0,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0
+      },
+      "chars": {
+        "eager": 0,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 0
+      },
+      "est_tokens": {
+        "eager": 0,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 0,
+        "total": 0
+      },
+      "category_counts": {
+        "workspace_code": 0,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 0,
+        "integrations": 0,
+        "memory_interaction": 0,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 0,
+        "web_browser": 0,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 0,
+        "integrations": 0,
+        "memory_interaction": 0,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-18__gemini-web__neon__refusal.json"
+    },
+    {
+      "id": "2026-12-18__grok-web__fast-grok-4.5__2conn",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "self_report",
+      "harness_id": "grok-web",
+      "display_name": "Grok Web",
+      "family": "xai",
+      "surface": "web",
+      "execution_host": "cloud",
+      "role": "conversational",
+      "mode": "chat",
+      "model_selected": "fast-grok-4.5",
+      "harness_version": null,
+      "capture_method": "browser_automated",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 2,
+        "tool_search_setting": null,
+        "os": null
+      },
+      "experiment_tags": [
+        "baseline"
+      ],
+      "captured_at": "2026-12-18",
+      "file_path": "data/snapshots/2026-12-18__grok-web__fast-grok-4.5__2conn.json",
+      "reported": {
+        "harness_reported": "Grok Web",
+        "model_reported": "Grok 4.5",
+        "tool_count_reported": 30,
+        "refusal_reason": null,
+        "omissions_note": "Captured verbatim across 2 Turn-0 batches (1-20, 21-30). Turn 2 (2026-12-19) unwrapped 9 connected tools via search_connected_tools (3 Voice, 6 Automations) plus 52 unconnected connectors via list_available_connectors. Turn 3 (2026-12-20) unwrapped 4 more Automations tools with targeted search_connected_tools queries (limit: 20): automation_list_trigger_resources, automation_list_trigger_catalog, automation_get_results, and automation_delete (13 proxy_discovered total: 3 Voice, 10 Automations)."
+      },
+      "retrieval": {
+        "pattern": "search_proxy",
+        "discovery_tools": [
+          "search_connected_tools",
+          "call_connected_tool",
+          "list_available_connectors",
+          "request_connector_auth"
+        ],
+        "deferred_namespaces": [
+          "Voice",
+          "Automations"
+        ],
+        "deferred_summary_count": 13,
+        "persistence_observed": "unknown",
+        "notes": "2-step search+schema -> generic proxy execution for connected services plus OAuth connector onboarding card (max 3). Every discovered description prepends `To use this tool: call_connected_tool(tool_name=\"...\", arguments={...}).` and voice_* tools note `Requires a computer-enabled (sandbox) session.` Turn 2 (2026-12-19) search_connected_tools returned 9 tools (3 Voice, 6 Automations), demonstrating partial top-K recall when it omitted 3 cross-referenced automation_* tools plus automation_delete. Turn 3 (2026-12-20) targeted follow-up (limit: 20) recovered those 4 remaining Automations tools (automation_list_trigger_resources, automation_list_trigger_catalog, automation_get_results, automation_delete), bringing total discovered connected tools to 13 (3 Voice, 10 Automations). list_available_connectors returned 52 unconnected connectors: Gmail, Google Calendar, Google Drive, Outlook, Outlook Calendar, GitHub, Asana, Atlassian, Bigdata.com, Bill, Box, Buffer, Calendly, Canva, ClickUp, Coinbase, Daloopa, Datadog, Eight Sleep, Excalidraw, Expensify, Figma, Finary, Gamma, Google Cloud BigQuery, HubSpot, HyperFrames by HeyGen, Interactive Brokers (IBKR), Jobber, Linear, Meltwater, Metricool, Microsoft Teams, Mixpanel, Netlify, Notion, Paypal, RingCentral Chat, RingCentral Phone, Robinhood, S&P Global, Scalable Capital, Shopify, Stripe, Vercel, Webull, Whop, Wix, X Ads, X Money, Zapier, etoro."
+      },
+      "usage": null,
+      "tool_counts": {
+        "total": 43,
+        "eager": 30,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 13
+      },
+      "chars": {
+        "eager": 38546,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 28445,
+        "total": 66990
+      },
+      "est_tokens": {
+        "eager": 10144,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 7486,
+        "total": 17629
+      },
+      "category_counts": {
+        "workspace_code": 4,
+        "web_browser": 9,
+        "domain_data": 2,
+        "ui_artifacts": 0,
+        "agents_scheduling": 15,
+        "integrations": 3,
+        "memory_interaction": 3,
+        "media_perception": 7,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 4,
+        "web_browser": 9,
+        "domain_data": 2,
+        "ui_artifacts": 0,
+        "agents_scheduling": 5,
+        "integrations": 3,
+        "memory_interaction": 3,
+        "media_perception": 4,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-18__grok-web__fast-grok-4.5__2conn.json"
+    },
+    {
+      "id": "2026-12-18__perplexity-web__default__0conn",
+      "schema_version": "2.0",
+      "public_redacted": true,
+      "outcome": "complete",
+      "evidence_tier": "self_report",
+      "harness_id": "perplexity-web",
+      "display_name": "Perplexity Web",
+      "family": "perplexity",
+      "surface": "web",
+      "execution_host": "cloud",
+      "role": "conversational",
+      "mode": "chat",
+      "model_selected": "default",
+      "harness_version": null,
+      "capture_method": "browser_automated",
+      "environment": {
+        "mcp_servers": 0,
+        "connectors": 0,
+        "tool_search_setting": null,
+        "os": null
+      },
+      "experiment_tags": [
+        "baseline"
+      ],
+      "captured_at": "2026-12-18",
+      "file_path": "data/snapshots/2026-12-18__perplexity-web__default__0conn.json",
+      "reported": {
+        "harness_reported": "Perplexity",
+        "model_reported": "Perplexity",
+        "tool_count_reported": 7,
+        "refusal_reason": null,
+        "omissions_note": "All 7 Turn-0 eager tools verbatim; all 30 deferred finance_* tools unwrapped via list_external_tools -> describe_external_tools (3 batches). Perplexity shortened long usage-pattern blocks and finance_company_financials enum lists in Batches 1-2. 11 disconnected finance connectors expose only connect."
+      },
+      "retrieval": {
+        "pattern": "list_describe_proxy",
+        "discovery_tools": [
+          "list_external_tools",
+          "describe_external_tools",
+          "call_external_tool",
+          "confirm_action"
+        ],
+        "deferred_namespaces": [
+          "finance",
+          "carta_personal_finance",
+          "plaid",
+          "woocommerce",
+          "alpaca",
+          "mboum_mcp",
+          "monarch",
+          "era",
+          "9fin",
+          "zacks",
+          "pitchbook",
+          "finart"
+        ],
+        "deferred_summary_count": 30,
+        "persistence_observed": "unknown",
+        "notes": "Down from 37 eager tools (30 finance_* eager) on 2026-11-27 to 7 eager tools on 2026-12-18; all 30 finance_* tools moved behind list_external_tools -> describe_external_tools -> call_external_tool. Cross-surface drift observed: every describe_external_tools finance response instructs calling load_skill(name=\"finance\"), though no load_skill tool exists in Search mode."
+      },
+      "usage": null,
+      "tool_counts": {
+        "total": 37,
+        "eager": 7,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 30
+      },
+      "chars": {
+        "eager": 11365,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 36403,
+        "total": 47767
+      },
+      "est_tokens": {
+        "eager": 2991,
+        "deferred_stub": 0,
+        "deferred_expanded": 0,
+        "proxy_discovered": 9580,
+        "total": 12570
+      },
+      "category_counts": {
+        "workspace_code": 1,
+        "web_browser": 2,
+        "domain_data": 29,
+        "ui_artifacts": 0,
+        "agents_scheduling": 0,
+        "integrations": 3,
+        "memory_interaction": 2,
+        "media_perception": 0,
+        "other": 0
+      },
+      "category_counts_eager": {
+        "workspace_code": 1,
+        "web_browser": 2,
+        "domain_data": 0,
+        "ui_artifacts": 0,
+        "agents_scheduling": 0,
+        "integrations": 3,
+        "memory_interaction": 1,
+        "media_perception": 0,
+        "other": 0
+      },
+      "snapshot_path": "snapshots/2026-12-18__perplexity-web__default__0conn.json"
+    }
+  ]
+}

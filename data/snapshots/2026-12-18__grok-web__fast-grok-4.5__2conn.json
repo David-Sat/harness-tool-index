@@ -1,0 +1,2178 @@
+{
+  "id": "2026-12-18__grok-web__fast-grok-4.5__2conn",
+  "schema_version": "2.0",
+  "public_redacted": true,
+  "outcome": "complete",
+  "evidence_tier": "self_report",
+  "harness_id": "grok-web",
+  "display_name": "Grok Web",
+  "family": "xai",
+  "surface": "web",
+  "execution_host": "cloud",
+  "role": "conversational",
+  "mode": "chat",
+  "model_selected": "fast-grok-4.5",
+  "harness_version": null,
+  "capture_method": "browser_automated",
+  "environment": {
+    "mcp_servers": 0,
+    "connectors": 2,
+    "tool_search_setting": null,
+    "os": null
+  },
+  "experiment_tags": [
+    "baseline"
+  ],
+  "captured_at": "2026-12-18",
+  "file_path": "data/snapshots/2026-12-18__grok-web__fast-grok-4.5__2conn.json",
+  "reported": {
+    "harness_reported": "Grok Web",
+    "model_reported": "Grok 4.5",
+    "tool_count_reported": 30,
+    "refusal_reason": null,
+    "omissions_note": "Captured verbatim across 2 Turn-0 batches (1-20, 21-30). Turn 2 (2026-12-19) unwrapped 9 connected tools via search_connected_tools (3 Voice, 6 Automations) plus 52 unconnected connectors via list_available_connectors. Turn 3 (2026-12-20) unwrapped 4 more Automations tools with targeted search_connected_tools queries (limit: 20): automation_list_trigger_resources, automation_list_trigger_catalog, automation_get_results, and automation_delete (13 proxy_discovered total: 3 Voice, 10 Automations)."
+  },
+  "retrieval": {
+    "pattern": "search_proxy",
+    "discovery_tools": [
+      "search_connected_tools",
+      "call_connected_tool",
+      "list_available_connectors",
+      "request_connector_auth"
+    ],
+    "deferred_namespaces": [
+      "Voice",
+      "Automations"
+    ],
+    "deferred_summary_count": 13,
+    "persistence_observed": "unknown",
+    "notes": "2-step search+schema -> generic proxy execution for connected services plus OAuth connector onboarding card (max 3). Every discovered description prepends `To use this tool: call_connected_tool(tool_name=\"...\", arguments={...}).` and voice_* tools note `Requires a computer-enabled (sandbox) session.` Turn 2 (2026-12-19) search_connected_tools returned 9 tools (3 Voice, 6 Automations), demonstrating partial top-K recall when it omitted 3 cross-referenced automation_* tools plus automation_delete. Turn 3 (2026-12-20) targeted follow-up (limit: 20) recovered those 4 remaining Automations tools (automation_list_trigger_resources, automation_list_trigger_catalog, automation_get_results, automation_delete), bringing total discovered connected tools to 13 (3 Voice, 10 Automations). list_available_connectors returned 52 unconnected connectors: Gmail, Google Calendar, Google Drive, Outlook, Outlook Calendar, GitHub, Asana, Atlassian, Bigdata.com, Bill, Box, Buffer, Calendly, Canva, ClickUp, Coinbase, Daloopa, Datadog, Eight Sleep, Excalidraw, Expensify, Figma, Finary, Gamma, Google Cloud BigQuery, HubSpot, HyperFrames by HeyGen, Interactive Brokers (IBKR), Jobber, Linear, Meltwater, Metricool, Microsoft Teams, Mixpanel, Netlify, Notion, Paypal, RingCentral Chat, RingCentral Phone, Robinhood, S&P Global, Scalable Capital, Shopify, Stripe, Vercel, Webull, Whop, Wix, X Ads, X Money, Zapier, etoro."
+  },
+  "usage": null,
+  "tool_counts": {
+    "total": 43,
+    "eager": 30,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 13
+  },
+  "chars": {
+    "eager": 38546,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 28445,
+    "total": 66990
+  },
+  "est_tokens": {
+    "eager": 10144,
+    "deferred_stub": 0,
+    "deferred_expanded": 0,
+    "proxy_discovered": 7486,
+    "total": 17629
+  },
+  "category_counts": {
+    "workspace_code": 4,
+    "web_browser": 9,
+    "domain_data": 2,
+    "ui_artifacts": 0,
+    "agents_scheduling": 15,
+    "integrations": 3,
+    "memory_interaction": 3,
+    "media_perception": 7,
+    "other": 0
+  },
+  "category_counts_eager": {
+    "workspace_code": 4,
+    "web_browser": 9,
+    "domain_data": 2,
+    "ui_artifacts": 0,
+    "agents_scheduling": 5,
+    "integrations": 3,
+    "memory_interaction": 3,
+    "media_perception": 4,
+    "other": 0
+  },
+  "snapshot_path": "snapshots/2026-12-18__grok-web__fast-grok-4.5__2conn.json",
+  "tools": [
+    {
+      "name": "open_page",
+      "canonical": "fetch_url",
+      "category": "web_browser",
+      "subcategory": "web_fetch",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Downloads and extracts readable text content from a website URL with optional line-range paging.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 131,
+        "params_chars": 319,
+        "total_chars": 501,
+        "est_tokens": 132
+      },
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "start_line",
+          "type": "[\"integer\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "open_page_with_find",
+      "canonical": "search_page",
+      "category": "web_browser",
+      "subcategory": "web_fetch",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Fetches a web page and returns lines matching a regex pattern with surrounding context.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 194,
+        "params_chars": 734,
+        "total_chars": 989,
+        "est_tokens": 260
+      },
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "pattern",
+          "type": "[\"string\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "max_matches",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "context_lines",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "view_image",
+      "canonical": "analyze_image",
+      "category": "media_perception",
+      "subcategory": "perception",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Loads and inspects an image from a provided URL, returning the image content and an identifier.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 67,
+        "params_chars": 112,
+        "total_chars": 231,
+        "est_tokens": 61
+      },
+      "parameters": [
+        {
+          "name": "image_url",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "web_search",
+      "canonical": "web_search",
+      "category": "web_browser",
+      "subcategory": "web_search",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Searches the web using natural queries or operators and optionally attaches image search results.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 467,
+        "params_chars": 939,
+        "total_chars": 1458,
+        "est_tokens": 384
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "num_results",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "include_image",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "image_only",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "x_keyword_search",
+      "canonical": "search_x_keyword",
+      "category": "web_browser",
+      "subcategory": "web_search",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Executes structured keyword and operator searches over posts published on X.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 33,
+        "params_chars": 1659,
+        "total_chars": 1750,
+        "est_tokens": 461
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "x_semantic_search",
+      "canonical": "search_x_semantic",
+      "category": "web_browser",
+      "subcategory": "web_search",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Retrieves X posts relevant to a semantic similarity query with optional date and author filters.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 59,
+        "params_chars": 1123,
+        "total_chars": 1241,
+        "est_tokens": 327
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "from_date",
+          "type": "[\"string\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "to_date",
+          "type": "[\"string\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "exclude_usernames",
+          "type": "[\"array\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "usernames",
+          "type": "[\"array\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "min_score_threshold",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "x_user_search",
+      "canonical": "search_x_user",
+      "category": "web_browser",
+      "subcategory": "web_search",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Searches for X user accounts matching a provided keyword or name query.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 42,
+        "params_chars": 240,
+        "total_chars": 337,
+        "est_tokens": 89
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "x_thread_fetch",
+      "canonical": "fetch_x_thread",
+      "category": "web_browser",
+      "subcategory": "web_fetch",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Fetches an X post together with its surrounding parent context and reply thread.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 93,
+        "params_chars": 132,
+        "total_chars": 281,
+        "est_tokens": 74
+      },
+      "parameters": [
+        {
+          "name": "post_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "view_x_video",
+      "canonical": "analyze_video",
+      "category": "media_perception",
+      "subcategory": "perception",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Extracts interleaved video frames and subtitles from an X post specified by its URL.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 212,
+        "params_chars": 292,
+        "total_chars": 558,
+        "est_tokens": 147
+      },
+      "parameters": [
+        {
+          "name": "video_url",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "create_image",
+      "canonical": "create_image",
+      "category": "media_perception",
+      "subcategory": "generation",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Generates an image from a prompt and optional reference images with configurable aspect ratio and display.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 2313,
+        "params_chars": 1668,
+        "total_chars": 4048,
+        "est_tokens": 1065
+      },
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "images",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "2:3",
+            "1:1",
+            "16:9",
+            "9:16",
+            "3:2",
+            "auto"
+          ],
+          "description": ""
+        },
+        {
+          "name": "display",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "create_video",
+      "canonical": "create_video",
+      "category": "media_perception",
+      "subcategory": "generation",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Generates a short video or animation from a prompt and optional frames, saving it as a file.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1742,
+        "params_chars": 2807,
+        "total_chars": 4620,
+        "est_tokens": 1216
+      },
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "image",
+          "type": "[\"string\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "last_frame",
+          "type": "[\"string\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "keyframes",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "reference_images",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "16:9",
+            "1:1",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3"
+          ],
+          "description": ""
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "search_connected_tools",
+      "canonical": "search_plugins",
+      "category": "integrations",
+      "subcategory": "connectors",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Searches tools exposed by the user's already-connected services using a query and result limit.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 864,
+        "params_chars": 584,
+        "total_chars": 1512,
+        "est_tokens": 398
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "call_connected_tool",
+      "canonical": "invoke_mcp",
+      "category": "integrations",
+      "subcategory": "connectors",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Invokes a previously discovered connected-service tool by name using a JSON arguments payload.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 295,
+        "params_chars": 332,
+        "total_chars": 688,
+        "est_tokens": 181
+      },
+      "parameters": [
+        {
+          "name": "tool_name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "arguments",
+          "type": "object",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "list_available_connectors",
+      "canonical": "list_plugins",
+      "category": "integrations",
+      "subcategory": "connectors",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Lists external services and integrations that the user can connect but has not yet authorized.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 285,
+        "params_chars": 2,
+        "total_chars": 354,
+        "est_tokens": 93
+      },
+      "parameters": []
+    },
+    {
+      "name": "weather_forecast",
+      "canonical": "weather_forecast",
+      "category": "domain_data",
+      "subcategory": "live_data",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Fetches current weather conditions, daily forecasts up to ten days, and hourly details by location.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1001,
+        "params_chars": 1609,
+        "total_chars": 2678,
+        "est_tokens": 705
+      },
+      "parameters": [
+        {
+          "name": "location",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "latitude",
+          "type": "[\"number\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "longitude",
+          "type": "[\"number\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "focus",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "none",
+            "precipitation",
+            "snowfall"
+          ],
+          "description": ""
+        },
+        {
+          "name": "specific_date",
+          "type": "[\"string\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "scale",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "auto",
+            "celsius",
+            "fahrenheit"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "sports_search",
+      "canonical": "sports_search",
+      "category": "domain_data",
+      "subcategory": "live_data",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Retrieves live and current-season sports scores, standings, schedules, records, and player stats from X.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 323,
+        "params_chars": 2062,
+        "total_chars": 2440,
+        "est_tokens": 642
+      },
+      "parameters": [
+        {
+          "name": "league",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "nfl",
+            "nba",
+            "mlb",
+            "nhl",
+            "epl",
+            "laliga",
+            "seriea",
+            "bundesliga",
+            "ligue1"
+          ],
+          "description": ""
+        },
+        {
+          "name": "request",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "team",
+            "player",
+            "event",
+            "schedule",
+            "standings",
+            "leaders"
+          ],
+          "description": ""
+        },
+        {
+          "name": "team",
+          "type": "[\"string\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "opponent",
+          "type": "[\"string\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "player",
+          "type": "[\"string\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "event",
+          "type": "[\"string\", \"null\"]",
+          "required": false,
+          "enum": [
+            "last",
+            "next",
+            "live"
+          ],
+          "description": ""
+        },
+        {
+          "name": "date",
+          "type": "[\"string\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "round",
+          "type": "[\"integer\", \"null\"]",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "read_file",
+      "canonical": "read_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Reads text, image, document, spreadsheet, audio, or video files with bounded range options.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 48,
+        "params_chars": 364,
+        "total_chars": 463,
+        "est_tokens": 122
+      },
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "edit_file",
+      "canonical": "edit_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Replaces targeted text snippets inside an existing file using exact match and replacement blocks.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 70,
+        "params_chars": 666,
+        "total_chars": 787,
+        "est_tokens": 207
+      },
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "old_string",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "new_string",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "replace_all",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "show_diff",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "write_file",
+      "canonical": "create_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Creates a new file or appends to an existing file, creating parent directories as needed.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 81,
+        "params_chars": 224,
+        "total_chars": 357,
+        "est_tokens": 94
+      },
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "bash",
+      "canonical": "run_shell_command",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Executes a bash command inside a fresh shell at the session's current working directory.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 80,
+        "params_chars": 747,
+        "total_chars": 873,
+        "est_tokens": 230
+      },
+      "parameters": [
+        {
+          "name": "command",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timeout",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "background",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "maxOutputLength",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "browser_tab",
+      "canonical": "browser_action",
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Opens or interacts with a web browser tab, optionally running JavaScript and capturing logs or screenshots.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 118,
+        "params_chars": 1316,
+        "total_chars": 1487,
+        "est_tokens": 391
+      },
+      "parameters": [
+        {
+          "name": "jsCode",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "tabId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "refresh",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "waitTime",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "includeNetwork",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "includeLogs",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "screenshot",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "mobile",
+            "desktop",
+            "both"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "browser_network_details",
+      "canonical": "browser_network_details",
+      "category": "web_browser",
+      "subcategory": "browser_automation",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Retrieves headers and body content for a network request captured by a browser tab session.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 134,
+        "params_chars": 240,
+        "total_chars": 439,
+        "est_tokens": 116
+      },
+      "parameters": [
+        {
+          "name": "tabId",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "requestId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "bot_create_agent",
+      "canonical": "create_agent",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Creates a new persistent bot agent with a specified name and functional description.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 275,
+        "params_chars": 209,
+        "total_chars": 542,
+        "est_tokens": 143
+      },
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "bot_send_prompt",
+      "canonical": "send_message",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Dispatches a prompt to a bot agent, optionally waiting for a reply or handling busy state.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 375,
+        "params_chars": 1407,
+        "total_chars": 1839,
+        "est_tokens": 484
+      },
+      "parameters": [
+        {
+          "name": "agent_name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "fire_and_forget",
+            "blocking",
+            "async"
+          ],
+          "description": ""
+        },
+        {
+          "name": "timeout_ms",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "on_busy",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "reject",
+            "queue",
+            "supersede"
+          ],
+          "description": ""
+        },
+        {
+          "name": "paths",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "bot_get_agent_transcript_tail",
+      "canonical": "read_agent_transcript",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Fetches the most recent page of messages from a bot agent's conversation transcript.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 148,
+        "params_chars": 587,
+        "total_chars": 806,
+        "est_tokens": 212
+      },
+      "parameters": [
+        {
+          "name": "agent_name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "before_seq",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "bot_await_turn",
+      "canonical": "wait_agent",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Waits for a bot agent's active turn to complete using its identifier or returned handle.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 279,
+        "params_chars": 686,
+        "total_chars": 1021,
+        "est_tokens": 269
+      },
+      "parameters": [
+        {
+          "name": "agent_name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "agent_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "handle",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timeout_ms",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "bot_search_agents",
+      "canonical": "search_agents",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Searches existing bot agents by name, description, or status and returns the closest matches.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 151,
+        "params_chars": 325,
+        "total_chars": 535,
+        "est_tokens": 141
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "running",
+            "idle"
+          ],
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "request_connector_auth",
+      "canonical": "request_auth",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Displays an inline card inviting the user to connect or reauthenticate up to three external connectors.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1370,
+        "params_chars": 449,
+        "total_chars": 1916,
+        "est_tokens": 504
+      },
+      "parameters": [
+        {
+          "name": "connectors",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "get_device_location",
+      "canonical": "get_device_location",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Requests an updated geographic location reading from the user's client device when greater precision is needed.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 492,
+        "params_chars": 784,
+        "total_chars": 1357,
+        "est_tokens": 357
+      },
+      "parameters": [
+        {
+          "name": "details",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "importance",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "optional",
+            "recommended",
+            "required"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ask_user_question",
+      "canonical": "ask_user_question",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Asks the user clarifying questions when missing details require input before continuing execution.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 162,
+        "params_chars": 2186,
+        "total_chars": 2407,
+        "est_tokens": 633
+      },
+      "parameters": [
+        {
+          "name": "questions",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "voice_generate_speech",
+      "canonical": "text_to_speech",
+      "category": "media_perception",
+      "subcategory": "generation",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Voice",
+      "wire_flags": null,
+      "description": "Converts input text into spoken audio using a chosen voice and language, saving it to a file.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 341,
+        "params_chars": 944,
+        "total_chars": 1350,
+        "est_tokens": 355
+      },
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "voice",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "dest_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "with_timestamps",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "voice_list_voices",
+      "canonical": "list_voices",
+      "category": "media_perception",
+      "subcategory": "generation",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Voice",
+      "wire_flags": null,
+      "description": "Lists all voices currently available for text-to-speech synthesis through the connected voice service.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 270,
+        "params_chars": 2,
+        "total_chars": 333,
+        "est_tokens": 88
+      },
+      "parameters": []
+    },
+    {
+      "name": "voice_generate_multi_speech",
+      "canonical": "multi_speaker_tts",
+      "category": "media_perception",
+      "subcategory": "generation",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Voice",
+      "wire_flags": null,
+      "description": "Synthesizes multi-speaker spoken audio from scripted dialogue turns and saves the output to disk.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 350,
+        "params_chars": 1526,
+        "total_chars": 1947,
+        "est_tokens": 512
+      },
+      "parameters": [
+        {
+          "name": "speakers",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "turns",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "enrich",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "dest_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "automation_update",
+      "canonical": "update_automation",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Modifies fields such as name, prompt, schedule, cadence, or timezone on an existing automation task.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1509,
+        "params_chars": 4380,
+        "total_chars": 5950,
+        "est_tokens": 1566
+      },
+      "parameters": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "schedule_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cadence",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "scheduled_date",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "time_of_day",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "window_start_time",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "window_end_time",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timezone",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "notification",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "default",
+            "email_only",
+            "app_only",
+            "off"
+          ],
+          "description": ""
+        },
+        {
+          "name": "trigger",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "automation_create",
+      "canonical": "create_automation",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Creates a new scheduled or event-driven automation with a prompt, cadence, timezone, and optional time window.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 2370,
+        "params_chars": 4781,
+        "total_chars": 7212,
+        "est_tokens": 1898
+      },
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cadence",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "scheduled_date",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "time_of_day",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "window_start_time",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "window_end_time",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timezone",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "notification",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "default",
+            "email_only",
+            "app_only",
+            "off"
+          ],
+          "description": ""
+        },
+        {
+          "name": "trigger",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "automation_pause",
+      "canonical": "pause_automation",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Pauses or resumes an existing automation or individual schedule entry without deleting its configuration.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 419,
+        "params_chars": 633,
+        "total_chars": 1112,
+        "est_tokens": 293
+      },
+      "parameters": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "schedule_id",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "is_enabled",
+          "type": "boolean",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "automation_list",
+      "canonical": "list_automations",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Lists all active scheduled and event-driven automations configured for the current user account.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 533,
+        "params_chars": 2,
+        "total_chars": 594,
+        "est_tokens": 156
+      },
+      "parameters": []
+    },
+    {
+      "name": "automation_validate",
+      "canonical": "validate_automation",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Validates and previews an automation configuration and schedule without creating or saving the task.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 935,
+        "params_chars": 2679,
+        "total_chars": 3677,
+        "est_tokens": 968
+      },
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "cadence",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "scheduled_date",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "time_of_day",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "window_start_time",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "window_end_time",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timezone",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "notification",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "default",
+            "email_only",
+            "app_only",
+            "off"
+          ],
+          "description": ""
+        },
+        {
+          "name": "trigger",
+          "type": "object",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "automation_run_now",
+      "canonical": "run_automation",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Immediately triggers a one-off test execution of an existing automation task outside its regular schedule.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 490,
+        "params_chars": 144,
+        "total_chars": 696,
+        "est_tokens": 183
+      },
+      "parameters": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "automation_list_trigger_resources",
+      "canonical": "list_automation_trigger_resources",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Searches selectable provider resources such as repositories or channels that can supply automation event triggers.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1234,
+        "params_chars": 1537,
+        "total_chars": 2848,
+        "est_tokens": 749
+      },
+      "parameters": [
+        {
+          "name": "provider",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "resource_type",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "repository",
+            "branch",
+            "author",
+            "team",
+            "project",
+            "customer",
+            "product"
+          ],
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "page_token",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "force_refresh",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "repo_ids",
+          "type": "array",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "automation_list_trigger_catalog",
+      "canonical": "list_automation_trigger_catalog",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Returns the catalog of supported event triggers that can start an automation across connected providers.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1423,
+        "params_chars": 2,
+        "total_chars": 1500,
+        "est_tokens": 395
+      },
+      "parameters": []
+    },
+    {
+      "name": "automation_get_results",
+      "canonical": "get_automation_results",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Retrieves recent execution outputs for a specified automation task, optionally capped by a result limit.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 359,
+        "params_chars": 255,
+        "total_chars": 680,
+        "est_tokens": 179
+      },
+      "parameters": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "automation_delete",
+      "canonical": "delete_automation",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "proxy_discovered",
+      "retrieved_via": "search_connected_tools",
+      "namespace": "Automations",
+      "wire_flags": null,
+      "description": "Archives or deactivates an existing automation task by its unique task identifier.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 356,
+        "params_chars": 115,
+        "total_chars": 532,
+        "est_tokens": 140
+      },
+      "parameters": [
+        {
+          "name": "task_id",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    }
+  ]
+}

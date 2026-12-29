@@ -1,0 +1,664 @@
+{
+  "id": "2026-12-20__claude-code-cli__default__0mcp",
+  "schema_version": "2.0",
+  "public_redacted": true,
+  "outcome": "complete",
+  "evidence_tier": "wire_capture",
+  "harness_id": "claude-code-cli",
+  "display_name": "Claude Code (CLI)",
+  "family": "anthropic",
+  "surface": "cli",
+  "execution_host": "local",
+  "role": "coding",
+  "mode": "code",
+  "model_selected": "default",
+  "harness_version": "2.1.309 (Claude Code)",
+  "capture_method": "wire_proxy",
+  "environment": {
+    "mcp_servers": 0,
+    "connectors": 0,
+    "tool_search_setting": "default",
+    "os": "darwin"
+  },
+  "experiment_tags": [
+    "3p-instance"
+  ],
+  "captured_at": "2026-12-20",
+  "file_path": "data/snapshots/2026-12-20__claude-code-cli__default__0mcp.json",
+  "reported": {
+    "harness_reported": "claude-code-cli",
+    "model_reported": "claude-opus-5-5",
+    "tool_count_reported": 11,
+    "refusal_reason": null,
+    "omissions_note": "System prompt text omitted for privacy (5815 chars on wire); all 12 Turn-0 tool declarations preserved verbatim."
+  },
+  "retrieval": {
+    "pattern": "native_tool_search",
+    "discovery_tools": [
+      "ToolSearch"
+    ],
+    "deferred_namespaces": [],
+    "deferred_summary_count": 1,
+    "persistence_observed": "append_only",
+    "notes": "Wire Turn 0 declared 11 eager tools and 1 defer_loading=true tools."
+  },
+  "usage": [
+    {
+      "turn": 1,
+      "model": "claude-opus-5-5",
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 19021,
+      "output_tokens": 4,
+      "thinking_tokens": null
+    }
+  ],
+  "tool_counts": {
+    "total": 12,
+    "eager": 11,
+    "deferred_stub": 0,
+    "deferred_expanded": 1,
+    "proxy_discovered": 0
+  },
+  "chars": {
+    "eager": 27629,
+    "deferred_stub": 0,
+    "deferred_expanded": 152,
+    "proxy_discovered": 0,
+    "total": 27780
+  },
+  "est_tokens": {
+    "eager": 7271,
+    "deferred_stub": 0,
+    "deferred_expanded": 40,
+    "proxy_discovered": 0,
+    "total": 7311
+  },
+  "category_counts": {
+    "workspace_code": 4,
+    "web_browser": 0,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 5,
+    "integrations": 2,
+    "memory_interaction": 1,
+    "media_perception": 0,
+    "other": 0
+  },
+  "category_counts_eager": {
+    "workspace_code": 4,
+    "web_browser": 0,
+    "domain_data": 0,
+    "ui_artifacts": 0,
+    "agents_scheduling": 5,
+    "integrations": 1,
+    "memory_interaction": 1,
+    "media_perception": 0,
+    "other": 0
+  },
+  "snapshot_path": "snapshots/2026-12-20__claude-code-cli__default__0mcp.json",
+  "tools": [
+    {
+      "name": "Agent",
+      "canonical": "spawn_subagent",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Spawns a delegated subagent to carry out a complex multi-step task with scoped capabilities and options.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3227,
+        "params_chars": 2003,
+        "total_chars": 5305,
+        "est_tokens": 1396
+      },
+      "parameters": [
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "subagent_type",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "sonnet",
+            "opus",
+            "haiku",
+            "fable"
+          ],
+          "description": ""
+        },
+        {
+          "name": "effort",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "description": ""
+        },
+        {
+          "name": "run_in_background",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "isolation",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "worktree",
+            "remote"
+          ],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Bash",
+      "canonical": "run_shell_command",
+      "category": "workspace_code",
+      "subcategory": "execution",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Executes a shell command and returns stdout and stderr with optional timeout and background execution.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1688,
+        "params_chars": 1759,
+        "total_chars": 3506,
+        "est_tokens": 923
+      },
+      "parameters": [
+        {
+          "name": "command",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "run_in_background",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "dangerouslyDisableSandbox",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Edit",
+      "canonical": "edit_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Applies an exact string replacement inside an existing file with optional replace-all behavior.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 360,
+        "params_chars": 509,
+        "total_chars": 919,
+        "est_tokens": 242
+      },
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "old_string",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "new_string",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "replace_all",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ListAgents",
+      "canonical": "list_agents",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Lists reachable subagents, teammates, and local sessions that can receive messages from the current agent.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 777,
+        "params_chars": 239,
+        "total_chars": 1072,
+        "est_tokens": 282
+      },
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Read",
+      "canonical": "read_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Reads local file contents from an absolute path with optional line offset, limit, or page selection.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 790,
+        "params_chars": 1021,
+        "total_chars": 1867,
+        "est_tokens": 491
+      },
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "pages",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "allow_large",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ReportFindings",
+      "canonical": "report_findings",
+      "category": "memory_interaction",
+      "subcategory": "interaction",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Submits structured code-review findings as a typed list for rendering inside the host interface.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 574,
+        "params_chars": 283,
+        "total_chars": 913,
+        "est_tokens": 240
+      },
+      "parameters": [
+        {
+          "name": "level",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "description": ""
+        },
+        {
+          "name": "findings",
+          "type": "array",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ScheduleWakeup",
+      "canonical": "schedule_wakeup",
+      "category": "agents_scheduling",
+      "subcategory": "scheduling",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Sets the delay and prompt for resuming self-paced work during a dynamic loop session.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3396,
+        "params_chars": 1455,
+        "total_chars": 4947,
+        "est_tokens": 1302
+      },
+      "parameters": [
+        {
+          "name": "delaySeconds",
+          "type": "number",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "stop",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "noop",
+          "type": "boolean",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Skill",
+      "canonical": "invoke_skill",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Invokes a packaged skill containing specialized instructions and workflows configured for a task type.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 1417,
+        "params_chars": 260,
+        "total_chars": 1734,
+        "est_tokens": 456
+      },
+      "parameters": [
+        {
+          "name": "skill",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "args",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ToolSearch",
+      "canonical": "tool_search",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Searches deferred tools and loads their complete input schemas into context so they can be invoked.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 953,
+        "params_chars": 312,
+        "total_chars": 1344,
+        "est_tokens": 354
+      },
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "max_results",
+          "type": "number",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Workflow",
+      "canonical": "workflow_execution",
+      "category": "agents_scheduling",
+      "subcategory": "orchestration",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Executes a deterministic background workflow script that orchestrates multiple subagents and accepts resume IDs.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 3480,
+        "params_chars": 1877,
+        "total_chars": 5455,
+        "est_tokens": 1436
+      },
+      "parameters": [
+        {
+          "name": "script",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "args",
+          "type": "unknown",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "scriptPath",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "resumeFromRunId",
+          "type": "string",
+          "required": false,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "DeferredToolPlaceholder",
+      "canonical": "deferred_tool_placeholder",
+      "category": "integrations",
+      "subcategory": "plugins",
+      "loading": "deferred_expanded",
+      "retrieved_via": "ToolSearch",
+      "namespace": null,
+      "wire_flags": {
+        "defer_loading": true
+      },
+      "description": "Acts as a non-callable sentinel placeholder that keeps deferred tool loading enabled on the wire.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 83,
+        "params_chars": 2,
+        "total_chars": 150,
+        "est_tokens": 39
+      },
+      "parameters": []
+    },
+    {
+      "name": "Write",
+      "canonical": "create_file",
+      "category": "workspace_code",
+      "subcategory": "file_ops",
+      "loading": "eager",
+      "retrieved_via": null,
+      "namespace": null,
+      "wire_flags": null,
+      "description": "Writes full content to a local file path, creating parent directories or replacing existing content.",
+      "description_source": "rewritten_summary",
+      "schema_metrics": {
+        "description_chars": 240,
+        "params_chars": 266,
+        "total_chars": 555,
+        "est_tokens": 146
+      },
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "enum": null,
+          "description": ""
+        }
+      ]
+    }
+  ]
+}
